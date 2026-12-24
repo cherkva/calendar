@@ -1,0 +1,39 @@
+.gitignore
+  s_bbb2d462a8b685::t_263502fa4af773 1-3
+FEASTS.md
+  s_bbb2d462a8b685::t_14c8e75faef58a 1-567
+NAMES.md
+  s_bbb2d462a8b685::t_43673f038a4efb 1-275
+README.md
+  s_bbb2d462a8b685::t_1038f12ef2df11 1-79
+bg-orthodox-calendar.js
+  s_bbb2d462a8b685::t_a492dc4f7e6c57 1-1315
+cli.js
+  s_bbb2d462a8b685::t_b5bff0673af707 1-130
+index.d.ts
+  s_bbb2d462a8b685::t_c0f52c4f0be20e 1-50
+index.html
+  s_bbb2d462a8b685::t_5c40b42f5fe450 1-263
+package.json
+  s_bbb2d462a8b685::t_2974c56aaca8f5 1-12
+test/calendar.test.js
+  s_bbb2d462a8b685::t_7b0019501bee5b 1-196
+test/published-2009-2026.json
+  s_bbb2d462a8b685::t_ed051e4e476fc7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66399929b7e2391d6f286fdf6a03f207379d2c91",
+  "prompts": {},
+  "sessions": {
+    "s_bbb2d462a8b685": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed33ed97-0d47-4c27-be94-42c340cb6b62",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Nikolay Kolev <nikolay@users.noreply.github.com>"
+    }
+  }
+}
