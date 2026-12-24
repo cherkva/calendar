@@ -194,3 +194,16 @@ test('names corrected after checking them against other sources (see NAMES.md)',
     ['11-18', 'Св. мъченици Платон, Роман дякон и Варул отрок = Martyrs Plato, Romanus the Deacon and the child Barulas']
   ]) assert.ok(names[date].includes(name), `${date}: ${name}`);
 });
+
+test('days on which the Typikon allows fish but the calendar keeps oil carry a note', () => {
+  const noted = d => d.notes.some(n => n.en.startsWith('The Typikon'));
+  for (const date of ['2026-01-14', '2026-06-10', '2026-12-02']) { // weekly, Apostles' and Nativity Fasts
+    assert.equal(cal.day(date).fasting.level, 'oil', date);
+    assert.ok(noted(cal.day(date)), date);
+  }
+  // Tuesday, Lent, Dormition Fast, Nativity Fast before 22 November and after 19 December, 14 September, a feast with fish, old style
+  for (const date of ['2026-01-13', '2026-03-11', '2026-08-05', '2026-11-18', '2026-12-23', '2025-09-14', '2026-05-06', '1960-01-13']) {
+    assert.ok(!noted(cal.day(date)), date);
+  }
+  assert.equal(cal.year(2026).days.filter(noted).length, 70);
+});
