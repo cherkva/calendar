@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Church calendar and fasts of the Bulgarian Orthodox Church, for any year from 1583 to 2799",
   "repository": { "type": "git", "url": "git+https://github.com/cherkva/calendar.git" },
+  "license": "MIT",
   "main": "bg-orthodox-calendar.js",
   "types": "index.d.ts",
   "bin": { "bg-orthodox-calendar": "cli.js" },

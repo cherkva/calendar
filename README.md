@@ -77,3 +77,7 @@ Known limits:
 - Calendars: <https://bg-patriarshia.bg/calendar>. Nativity and Dormition fasts: <https://bg-patriarshia.bg/birth-post>, <https://bg-patriarshia.bg/mary-post>
 - Degrees of fasting: <https://www.pravoslavieto.com/docs/post/postite_v_BPC.htm>
 - 1968 calendar change: <https://bulgarian-orthodox-church.org/BOOCC-intro-en.html>
+
+## License
+
+[MIT](LICENSE)
