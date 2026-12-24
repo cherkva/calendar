@@ -5,6 +5,8 @@ export type ObservanceType = 'sunday' | 'movable' | 'fixed' | 'memorial' | 'fore
 
 /** Every name is given in both languages. */
 export interface Name { bg: string; en: string }
+/** A place in the Typikon, such as "Типик, 21 май, т. 2", and its permanent address. */
+export interface Citation extends Name { url: string }
 export interface Options {
   /** 'auto' (default): fixed feasts are old style before 20 December 1968 and new style from then on. */
   calendar?: CalendarMode;
@@ -27,7 +29,9 @@ export interface Day {
   title: Name;
   observances: Observance[];
   fasting: { level: FastingLevel; isFast: boolean; name: Name; period: { id: string; name: Name } | null };
-  notes: Name[];
+  notes: (Name & { url?: string })[];
+  /** What the Typikon (Sofia, 1980) says about this day in this year, most particular first. Empty for old style days. */
+  typikon: Citation[];
 }
 export interface Feast { date: string; weekday: Weekday; movable: boolean; name: Name; id?: string; rank?: 'great' | 'feast'; folk?: Name }
 export interface FastPeriod { id: string; name: Name; start: string; end: string; days: number; isFast: boolean }

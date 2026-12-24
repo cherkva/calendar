@@ -26,6 +26,8 @@ const cal = require('./bg-orthodox-calendar.js');   // or: import cal from './bg
 cal.pascha(2027);                           // '2027-05-02'
 cal.day('2027-03-25').fasting.level;        // 'fish'
 cal.day('2027-12-06').observances[0].folk;  // { bg: 'Никулден', en: "Nikulden, St Nicholas' Day" }
+cal.day('2023-05-21').typikon[0];           // { bg: 'Типик, 21 май, т. 2', en: 'Typikon, 21 May, case 2',
+                                            //   url: 'https://cherkva.org/typikon/may/21/#2' }
 cal.range('2027-03-15', '2027-05-02');      // one object per day
 cal.year(2027).feasts;                      // great and movable feasts with dates
 ```
@@ -55,6 +57,17 @@ Levels, from lightest to strictest: `none`, `dairy` (no meat), `fish`, `oil`, `s
 | Cheesefare Week | no meat |
 | No fast, even on Wednesday and Friday | 25 December – 4 January, 6 January, week of the Publican and Pharisee, Bright Week, week after Pentecost |
 
+## The Typikon
+
+Each new style day names the places in the Typikon (*Типик или църковен устав*, 2nd ed., Sofia 1980) that hold for it in that year, with links to <https://cherkva.org/typikon/>.
+On 21 May 2023, the Sunday of the Blind Man, that is case 2 for 21 May and the page of that Sunday.
+
+- When the Typikon moves a service to another day, both days name it. So 3 May 2027, Bright Monday, also has the services of St Mark, St James and St Boris.
+- St George is kept on 6 May, but the Typikon has him under 23 April, so 6 May links there. The case is chosen by how far 6 May is from Pascha.
+- A day the Typikon says nothing particular about links to the general rule for such a day.
+- Where the choice is the parish's, such as its patronal feast, the link goes to the ordinary case.
+- `test/typikon-addresses.txt` is a copy of the site's address list without the numbered paragraphs. The tests check every link of 1969–2199 against it, and that every numbered case is reached in some year.
+
 ## What it was checked against
 
 `npm test` compares the result with facts taken from all 18 calendars on <https://bg-patriarshia.bg/calendar> (2009–2026, 6,574 days):
@@ -67,7 +80,7 @@ Folk names are given in English as the Bulgarian name in Latin letters and its m
 Known limits:
 
 - The Patriarchate prints "fast", "strict fast", "fish" and "no fast" on particular days, but not whether oil is allowed on ordinary fast days. That detail comes from a summary of the Bulgarian Typikon and from the Sofia Metropolis.
-- The Typikon (*Типик или църковен устав*, 2nd ed., Sofia 1980, p. 512) allows fish on ordinary Wednesdays and Fridays, including those in the Apostles' Fast and from 22 November to 19 December. The calendar keeps oil, because the Patriarchate's calendars mark fish on Wednesdays and Fridays almost only on feasts. From 1969 each of these days carries a note about it.
+- The Typikon ([Appendix 13, г](https://cherkva.org/typikon/appendix/13/#g)) allows fish on ordinary Wednesdays and Fridays, including those in the Apostles' Fast and from 22 November to 19 December. The calendar keeps oil, because the Patriarchate's calendars mark fish on Wednesdays and Fridays almost only on feasts. From 1969 each of these days carries a note about it.
 - Two fish days (17 January 2014, 30 November 2022) and the Sunday order of early 2025 were printed once against the usual practice. They are stored as exceptions for those dates only.
 - Fixed feasts are old style before 20 December 1968, when the Bulgarian Church changed its calendar. For early years the dates are right, but the list of saints is today's.
 - When St George (6 May) falls on Pascha or the two days before it, as in 1983, the service may be moved. No published calendar covers that case, so the day carries a note.

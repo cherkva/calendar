@@ -48,6 +48,8 @@ header button,header input{border-color:transparent}
 #fast ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-weight:600}
 #fast s{opacity:.75;font-weight:400}
 #note{margin-top:12px;font-weight:600}
+#typikon{margin-top:12px}#typikon li{padding-block:6px}
+#note a,#typikon a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 section{border-top:1px solid var(--line);padding-block:32px}
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -96,6 +98,7 @@ footer{background:var(--stone);color:#fff;font-size:15px}footer .in{padding-bloc
     <ul id="names"></ul>
     <p id="note"></p>
     <div id="fast"></div>
+    <ul id="typikon"></ul>
   </div>
 </div>
 <section><div class="in">
@@ -145,6 +148,7 @@ const L = n => n[lang] || n.bg, year = () => +sel.slice(0, 4), month = () => +se
 const data = y => cache[y] || (cache = { [y]: C.year(y) })[y];
 const long = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]} ${y}`; };
 const short = iso => { const [, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]}`; };
+const link = n => `<a href="${esc(n.url)}" hreflang="bg">${esc(L(n))}</a>`;
 const withFolk = o => esc(L(o.name)) + (o.folk ? ` (${esc(L(o.folk))})` : '');
 
 function drawWheel() {
@@ -179,7 +183,8 @@ function drawDay() {
   const main = d.observances.find(o => o.name === d.title);
   $('title').innerHTML = withFolk(main); $('title').className = d.red ? 'redday' : '';
   $('names').innerHTML = d.observances.filter(o => o !== main).map(o => `<li class="${o.rank === 'great' ? 'g' : o.rank === 'feast' ? 'f' : ''}">${withFolk(o)}</li>`).join('');
-  $('note').textContent = d.notes.map(L).join(' ');
+  $('note').innerHTML = d.notes.map(n => n.url ? link(n) : esc(L(n))).join(' ');
+  $('typikon').innerHTML = d.typikon.map(t => `<li>${link(t)}</li>`).join('');
   $('fast').className = lv;
   const foods = T[lang].foods.slice(0, lv === 'strict' || lv === 'abstain' ? 5 : 4);
   $('fast').innerHTML = `<h3>${esc(L(d.fasting.name))}</h3>${d.fasting.period ? `<p>${esc(L(d.fasting.period.name))}</p>` : ''}` +
