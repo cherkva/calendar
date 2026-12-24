@@ -1157,6 +1157,12 @@
     }
 
     var f = fasting(ctx), published = !old && PUBLISHED_FASTING[ctx.date], level = published || f[0], p = f[1];
+    // Typikon (Sofia, 1980), p. 512: fish on these days. The calendar keeps oil, the stricter current practice.
+    if (!old && level === 'oil' && (ctx.wd === 3 || ctx.wd === 5) &&
+        (p === 'weekly-fast' || p === 'apostles-fast' || (p === 'nativity-fast' && ctx.md >= '11-22' && ctx.md <= '12-19'))) {
+      notes.push(names('Типикът (София, 1980, стр. 512) разрешава риба в този ден.',
+        'The Typikon (Sofia, 1980, p. 512) allows fish on this day.'));
+    }
     var main = null, best = -1, weight = { sunday: 6, movable: 2, memorial: 2, fixed: 1 };
     for (i = 0; i < list.length; i++) {
       var o = list[i], w = (o.rank === 'great' ? 10 : o.rank === 'feast' ? 4 : 0) + (weight[o.type] || 0);

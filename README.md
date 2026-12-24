@@ -67,6 +67,7 @@ Folk names are given in English as the Bulgarian name in Latin letters and its m
 Known limits:
 
 - The Patriarchate prints "fast", "strict fast", "fish" and "no fast" on particular days, but not whether oil is allowed on ordinary fast days. That detail comes from a summary of the Bulgarian Typikon and from the Sofia Metropolis.
+- The Typikon (*Типик или църковен устав*, 2nd ed., Sofia 1980, p. 512) allows fish on ordinary Wednesdays and Fridays, including those in the Apostles' Fast and from 22 November to 19 December. The calendar keeps oil, because the Patriarchate's calendars mark fish on Wednesdays and Fridays almost only on feasts. From 1969 each of these days carries a note about it.
 - Two fish days (17 January 2014, 30 November 2022) and the Sunday order of early 2025 were printed once against the usual practice. They are stored as exceptions for those dates only.
 - Fixed feasts are old style before 20 December 1968, when the Bulgarian Church changed its calendar. For early years the dates are right, but the list of saints is today's.
 - When St George (6 May) falls on Pascha or the two days before it, as in 1983, the service may be moved. No published calendar covers that case, so the day carries a note.
