@@ -1075,6 +1075,239 @@
     return ['none', null];
   }
 
+  // ----------------------------------------------------------- Typikon ---
+
+  // The Typikon (Sofia, 1980) at cherkva.org/typikon has a permanent address for every day and case.
+  // These tables say which of them hold on a date. They follow the wording of the book, case by case.
+  var TYPIKON = 'https://cherkva.org/typikon/';
+  var MONTH_NAMES = {
+    slug: ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'],
+    bg: ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'],
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  };
+
+  // Days with a page of their own. Each rule is "when:case", and the first that fits is taken; without one the whole page is.
+  // "when" is a list of days from Pascha (21, 28..35, ..0) and weekdays (sun, fri), or * for any day.
+  // "when>day:case" moves the service to another day: prev, next, or a day from Pascha. "case/case" gives the second one there.
+  var S = 'sun:sunday', TYPIKON_FIXED = {
+    '01-01': S, '01-02': 'sun:-', '01-04': S + ' fri:friday', '01-06': '', '01-07': S, '01-11': S, '01-14': S, '01-16': S, '01-17': S,
+    '01-18': 'sun:2 *:1', '01-20': S, '01-25': '-70:3 sun:2 *:1', '01-27': '-70:3 sun:2 *:1', '01-30': '-70:3 sun:2 *:1',
+    '02-01': '-70,-63:3 sun:2 *:1', '02-02': '-70,-63:3 sun:2 *:1', '02-06': '', '02-09': '-70,-63,-56:3 sun:2 *:1',
+    '02-10': '-57>prev:3/4 -58:4 -70,-63,-56:5 sun:2 -53:6 *:1', '02-11': '', '02-14': '',
+    '02-24': '-70,-63,-56,-49:2 -57>prev:3 -50:4 -48>prev:5 -43:7 -42:8 -41:9 -47..:6 *:1',
+    '03-09': '-57>prev:2 -56,-49:3 -50:4 -48>prev:5 -43:7 -42,-28:8 -41,-34,-27:9 -36,-29:10 -35:11 -47..:6 *:1',
+    '03-25': '-44:2 -43:3 -42:4 -37,-30,-23:5 -36,-29:6 -35,-21:7 -28:8 -22:9 -18:10 -17:11 -16:12 -15:13 -14:14 -13:15 thu:1',
+    '04-06': '-7..-1>-9:holy-week 0>1:bright-week 1..6:bright-week',
+    '04-25': '..0>1:1 1..7,13,14:2 20:4 21:5 *:3', '04-30': '..0>1:1 23:3 24:4 *:2',
+    '05-02': '..0>1:i-1 1..4,6:i-1 5,7,13,14,20:i-2 21,28:i-2-later-sundays 24:i-3 *:i-4',
+    '05-06': '..0>1:1 1..4,6:1 5:2 7:3 13:4 14:6 8..19:5',
+    '05-08': '0>1:1 1..4,6:1 5:2 7:3 13:5 14,21,28:6 20: 23:7 24:8 31:9 34:10 *:4',
+    '05-09': '1..7:1 13,14,20,21,23,28,34,35:3 24,31:4 *:2',
+    '05-11': '1..4,6:1 5:2 7:3 13:5 14,21,28,35:6 20:leavetakings-a 23:leavetakings-b 34:leavetakings-v 24:7 31:8 37:9 *:4',
+    '05-17': '13,14,20,21,23,24,28,31,34,35,37:sundays-and-leavetakings 38,39,42:ascension',
+    '05-21': '13:1 14,20,21,23,28,34,35:2 24:4 31:4-leavetaking 37:5 38:6 39:7 42:9 47:10 48>prev:10-saturday 40..46:8 *:3',
+    '05-25': '21,28,35:1 20:2-a 23:2-b 31:2-v 34:2-g 37:2-d 38:2-e 24,39,42,47:3 48>prev:4 49>next:5 50:5 51:6', '05-26': '',
+    '06-20': '48>prev:1 49>next:1 55,56:1-leavetaking 63: sun:2 *:1',
+    '06-24': '47:1 48>prev:2 49>next:3 50:3 51..54:4 55:5 56:6 63:8 fri:9 sat:10 sun:11 *:7',
+    '06-29': '52..54:1 55:2 56:3 63:4 sun:6 *:5', '06-30': '53,54:1 55:2 56:3 63:5 sun:6 *:4',
+    '07-01': '54:1 55:2 56:3 63:4 sun:6 *:5', '07-02': '56:2 63:3 sun:4 *:1', '07-05': '63:2 sun:1', '07-07': '63:2 sun:3 *:1',
+    '07-11': 'sun:1', '07-13': 'sun>next:sunday', '07-15': 'sun:2 *:1', '07-17': 'sun:2 *:1', '07-20': S, '07-25': 'sun:2 *:1', '07-27': S,
+    '08-01': 'sun:2 *:1', '08-02': S, '08-05': 'sat:saturday ' + S, '08-06': '', '08-09': S, '08-13': S, '08-14': S, '08-15': S, '08-16': S,
+    '08-18': S, '08-23': S, '08-29': S, '08-30': S, '08-31': S,
+    '09-01': S, '09-05': S, '09-06': S, '09-07': S, '09-08': S, '09-09': S, '09-12': S, '09-13': S, '09-14': '', '09-21': S, '09-23': S,
+    '09-25': S, '09-26': S, '09-28': S, '10-01': 'sun:2 *:1', '10-06': S, '10-09': S, '10-14': S, '10-18': S, '10-19': S, '10-21': S, '10-23': S,
+    '10-26': 'sat:2 sun:3 *:1', '10-28': S, '11-08': 'sun:2 *:1', '11-11': S, '11-13': S, '11-14': S, '11-16': S, '11-20': S, '11-21': S,
+    '11-24': S, '11-25': S, '11-27': S, '11-30': S, '12-04': S, '12-05': S, '12-06': S, '12-09': S, '12-12': S, '12-15': S, '12-17': S,
+    '12-20': 'sun>prev:sunday', '12-23': S + ' fri:friday', '12-25': '', '12-26': S, '12-27': S, '12-31': S
+  };
+  // St George is kept on 6 May; the book has him under 23 April.
+  var TYPIKON_UNDER = { '05-06': ['04-23', ' (Гергьовден)', ' (St George)'] };
+
+  // Saturdays, Sundays and weekdays within fixed dates: [weekdays, first, last, page, bg, en, dates with a page of their own].
+  var TYPIKON_WITHIN = [
+    ['sat', '09-15', '09-20', 'september/saturday-after-exaltation/', 'Събота след Въздвижение', 'Saturday after the Exaltation'],
+    ['sun', '09-15', '09-17', 'september/sunday-after-exaltation/#1', 'Неделя след Въздвижение', 'Sunday after the Exaltation'],
+    ['sun', '09-18', '09-19', 'september/sunday-after-exaltation/#2', 'Неделя след Въздвижение', 'Sunday after the Exaltation'],
+    ['sun', '09-20', '09-20', 'september/sunday-after-exaltation/#1', 'Неделя след Въздвижение', 'Sunday after the Exaltation'],
+    ['sun', '10-11', '10-17', 'october/sunday-of-the-fathers/', 'Неделя на св. отци от Седмия вселенски събор', 'Sunday of the Fathers of the Seventh Ecumenical Council', '10-14'],
+    ['sat', '11-01', '11-07', 'november/memorial-saturday/', 'Задушница преди Архангеловден', 'Memorial Saturday before the Synaxis of the Archangels'],
+    ['sun', '12-11', '12-17', 'december/sunday-of-the-forefathers/', 'Неделя на св. праотци', 'Sunday of the Holy Forefathers', '12-12 12-15 12-17'],
+    ['sun', '12-18', '12-19', 'december/sunday-before-nativity/#1', 'Неделя пред Рождество Христово', 'Sunday before the Nativity of Christ'],
+    ['sun', '12-20', '12-23', 'december/sunday-before-nativity/#2', 'Неделя пред Рождество Христово', 'Sunday before the Nativity of Christ'],
+    ['sun', '12-24', '12-24', 'december/sunday-before-nativity/#3', 'Неделя пред Рождество Христово', 'Sunday before the Nativity of Christ'],
+    ['fri', '12-22', '12-23', 'december/royal-hours/', 'Царски часове в навечерието на Рождество Христово', 'Royal Hours on the eve of the Nativity of Christ'],
+    ['mon tue wed thu fri', '12-24', '12-24', 'december/royal-hours/', 'Царски часове в навечерието на Рождество Христово', 'Royal Hours on the eve of the Nativity of Christ'],
+    ['sun', '12-28', '12-30', 'december/sunday-after-nativity/', 'Неделя след Рождество Христово', 'Sunday after the Nativity of Christ'],
+    ['sun', '01-02', '01-03', 'january/sunday-before-theophany/', 'Неделя пред Богоявление', 'Sunday before Theophany'],
+    ['sun', '01-05', '01-05', 'january/sunday-before-theophany/#january-5', 'Неделя пред Богоявление', 'Sunday before Theophany'],
+    ['fri', '01-03', '01-04', 'january/royal-hours/', 'Царски часове в навечерието на Богоявление', 'Royal Hours on the eve of Theophany'],
+    ['mon tue wed thu fri', '01-05', '01-05', 'january/royal-hours/', 'Царски часове в навечерието на Богоявление', 'Royal Hours on the eve of Theophany'],
+    ['sun', '01-08', '01-13', 'january/sunday-after-theophany/', 'Неделя след Богоявление', 'Sunday after Theophany', '01-11'],
+    ['sun', '07-13', '07-19', 'july/sunday-of-the-fathers/', 'Неделя на св. отци от шестте вселенски събори', 'Sunday of the Fathers of the Six Ecumenical Councils', '07-15 07-17'],
+    ['sat', '08-07', '08-12', 'august/saturday-after-transfiguration/', 'Събота след Преображение Господне', 'Saturday after the Transfiguration'],
+    ['sun', '08-07', '08-12', 'august/sunday-after-transfiguration/', 'Неделя след Преображение Господне', 'Sunday after the Transfiguration', '08-09'],
+    ['sat', '08-17', '08-22', 'august/saturday-after-dormition/', 'Събота след Успение Богородично', 'Saturday after the Dormition', '08-18'],
+    ['sun', '08-17', '08-22', 'august/sunday-after-dormition/', 'Неделя след Успение Богородично', 'Sunday after the Dormition', '08-18']
+  ];
+
+  // Days of the Triodion and the Pentecostarion: [first, last day from Pascha, page, bg, en].
+  var TYPIKON_MOVABLE = [
+    [-70, -70, 'triodion/publican-and-pharisee/', 'Неделя на митаря и фарисея', 'Sunday of the Publican and the Pharisee'],
+    [-63, -63, 'triodion/prodigal-son/', 'Неделя на блудния син', 'Sunday of the Prodigal Son'],
+    [-57, -57, 'triodion/meatfare-saturday/', 'Месопустна събота (Задушница)', 'Meatfare Saturday (Memorial Saturday)'],
+    [-56, -56, 'triodion/meatfare-sunday/', 'Месопустна неделя', 'Meatfare Sunday'],
+    [-53, -53, 'triodion/cheesefare-week/#wednesday-and-friday', 'Сирна седмица', 'Cheesefare Week'],
+    [-51, -51, 'triodion/cheesefare-week/#wednesday-and-friday', 'Сирна седмица', 'Cheesefare Week'],
+    [-50, -50, 'triodion/cheesefare-week/#saturday', 'Сирна седмица', 'Cheesefare Week'],
+    [-55, -51, 'triodion/cheesefare-week/', 'Сирна седмица', 'Cheesefare Week'],
+    [-49, -49, 'triodion/cheesefare-sunday/', 'Сиропустна неделя', 'Cheesefare Sunday'],
+    [-48, -48, 'triodion/week-1-monday/', 'Понеделник на първата седмица', 'Monday of the first week'],
+    [-46, -46, 'triodion/week-1-wednesday/', 'Сряда на първата седмица', 'Wednesday of the first week'],
+    [-44, -44, 'triodion/week-1-friday/', 'Петък на първата седмица', 'Friday of the first week'],
+    [-43, -43, 'triodion/theodore-saturday/', 'Тодоровден', "Todorovden, St Theodore's Saturday"],
+    [-42, -42, 'triodion/sunday-of-orthodoxy/', 'Първа неделя — Неделя Православна', 'First Sunday: the Sunday of Orthodoxy'],
+    [-39, -39, 'triodion/sunday-of-orthodoxy/#wednesday-and-friday', 'Втора седмица', 'Second week'],
+    [-37, -37, 'triodion/sunday-of-orthodoxy/#wednesday-and-friday', 'Втора седмица', 'Second week'],
+    [-36, -36, 'triodion/week-2-saturday/', 'Събота на втората седмица', 'Saturday of the second week'],
+    [-35, -35, 'triodion/gregory-palamas/', 'Втора неделя — св. Григорий Палама', 'Second Sunday: St Gregory Palamas'],
+    [-29, -29, 'triodion/week-2-saturday/', 'Събота на втората седмица', 'Saturday of the second week'],
+    [-28, -28, 'triodion/veneration-of-the-cross/', 'Трета неделя — Кръстопоклонна', 'Third Sunday: the Veneration of the Cross'],
+    [-25, -25, 'triodion/week-4-wednesday/', 'Сряда на четвъртата седмица', 'Wednesday of the fourth week'],
+    [-23, -23, 'triodion/week-4-wednesday/#friday', 'Четвърта седмица', 'Fourth week'],
+    [-22, -22, 'triodion/week-2-saturday/', 'Събота на втората седмица', 'Saturday of the second week'],
+    [-21, -21, 'triodion/john-of-the-ladder/', 'Четвърта неделя — преподобни Иоан Лествичник', 'Fourth Sunday: St John of the Ladder'],
+    [-18, -17, 'triodion/week-5-wednesday/', 'Сряда на петата седмица', 'Wednesday of the fifth week'],
+    [-16, -16, 'triodion/week-5-friday/', 'Петък на петата седмица', 'Friday of the fifth week'],
+    [-15, -15, 'triodion/week-5-saturday/', 'Събота на петата седмица', 'Saturday of the fifth week'],
+    [-14, -14, 'triodion/mary-of-egypt/', 'Пета неделя — преподобна Мария Египетска', 'Fifth Sunday: St Mary of Egypt'],
+    [-11, -11, 'triodion/week-6-wednesday/', 'Сряда на шестата седмица', 'Wednesday of the sixth week'],
+    [-9, -9, 'triodion/week-6-friday/', 'Петък на шестата седмица', 'Friday of the sixth week'],
+    [-8, -8, 'triodion/lazarus-saturday/', 'Лазарова събота', 'Lazarus Saturday'],
+    [-7, -7, 'triodion/palm-sunday/', 'Връбница (Цветница)', 'Palm Sunday (Vrabnitsa, Tsvetnitsa)'],
+    [-6, -6, 'triodion/great-monday/', 'Велики понеделник', 'Great Monday'],
+    [-5, -5, 'triodion/great-tuesday/', 'Велики вторник', 'Great Tuesday'],
+    [-4, -4, 'triodion/great-wednesday/', 'Велика сряда', 'Great Wednesday'],
+    [-3, -3, 'triodion/great-thursday/', 'Велики четвъртък', 'Great Thursday'],
+    [-2, -2, 'triodion/great-friday/', 'Велики петък', 'Great Friday'],
+    [-1, -1, 'triodion/great-saturday/', 'Велика събота', 'Great Saturday'],
+    [0, 0, 'pentecostarion/pascha/', 'Пасха (Великден)', 'Pascha (Velikden)'],
+    [5, 5, 'pentecostarion/bright-friday/', 'Светли петък — Живоприемен източник', 'Bright Friday: the Life-giving Spring'],
+    [1, 6, 'pentecostarion/bright-week/', 'Светла седмица', 'Bright Week'],
+    [7, 7, 'pentecostarion/thomas-sunday/', 'Томина неделя', 'Thomas Sunday'],
+    [13, 13, 'pentecostarion/thomas-sunday-leavetaking/', 'Отдание на Томина неделя', 'Leavetaking of Thomas Sunday'],
+    [14, 14, 'pentecostarion/myrrh-bearing-women/', 'Неделя на мироносиците', 'Sunday of the Myrrh-bearing Women'],
+    [20, 20, 'pentecostarion/myrrh-bearing-women-leavetaking/', 'Отдание на Неделя на мироносиците', 'Leavetaking of the Sunday of the Myrrh-bearing Women'],
+    [21, 21, 'pentecostarion/paralytic/', 'Неделя на разслабения', 'Sunday of the Paralytic'],
+    [23, 23, 'pentecostarion/paralytic-leavetaking/', 'Отдание на Неделя на разслабения', 'Leavetaking of the Sunday of the Paralytic'],
+    [24, 24, 'pentecostarion/mid-pentecost/', 'Преполовение', 'Mid-Pentecost'],
+    [28, 28, 'pentecostarion/samaritan-woman/', 'Неделя на самарянката', 'Sunday of the Samaritan Woman'],
+    [31, 31, 'pentecostarion/mid-pentecost-leavetaking/', 'Отдание на Преполовение', 'Leavetaking of Mid-Pentecost'],
+    [34, 34, 'pentecostarion/samaritan-woman-leavetaking/', 'Отдание на Неделя на самарянката', 'Leavetaking of the Sunday of the Samaritan Woman'],
+    [35, 35, 'pentecostarion/blind-man/', 'Неделя на слепия', 'Sunday of the Blind Man'],
+    [37, 37, 'pentecostarion/blind-man-leavetaking/', 'Отдание на Неделя на слепия', 'Leavetaking of the Sunday of the Blind Man'],
+    [38, 38, 'pentecostarion/pascha-leavetaking/', 'Отдание на Пасха', 'Leavetaking of Pascha'],
+    [39, 39, 'pentecostarion/ascension/', 'Възнесение Господне (Спасовден)', 'Ascension of the Lord (Spasovden)'],
+    [42, 42, 'pentecostarion/holy-fathers/', 'Неделя на св. отци от Първия вселенски събор', 'Sunday of the Fathers of the First Ecumenical Council'],
+    [47, 47, 'pentecostarion/ascension-leavetaking/', 'Отдание на Възнесение', 'Leavetaking of the Ascension'],
+    [48, 48, 'pentecostarion/memorial-saturday/', 'Задушница пред Петдесетница', 'Memorial Saturday before Pentecost'],
+    [49, 49, 'pentecostarion/pentecost/', 'Петдесетница', 'Pentecost'],
+    [50, 50, 'pentecostarion/holy-spirit/', 'Понеделник — Св. Дух', 'Monday of the Holy Spirit'],
+    [55, 55, 'pentecostarion/pentecost-leavetaking/', 'Отдание на Петдесетница', 'Leavetaking of Pentecost'],
+    [56, 56, 'pentecostarion/all-saints/', 'Неделя на всички светии', 'Sunday of All Saints'],
+    [63, 63, 'pentecostarion/bulgarian-saints/', 'Неделя на всички български светии', 'Sunday of All Saints of Bulgaria']
+  ];
+
+  // Forefeast to leavetaking of the great feasts with a fixed date, when weekday services are from the Menaion alone.
+  var FEAST_DAYS = [['01-02', '01-14'], ['02-01', '02-09'], ['08-05', '08-13'], ['08-14', '08-23'], ['09-07', '09-12'], ['09-13', '09-21'],
+    ['11-20', '11-25'], ['12-20', '12-31']];
+  var WEEKDAY_CODES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+  var DAY_CASES = { 'sunday': ['в неделя', 'on a Sunday'], 'saturday': ['в събота', 'on a Saturday'], 'friday': ['в петък', 'on a Friday'],
+    'wednesday-and-friday': ['в сряда и петък', 'on Wednesday and Friday'] };
+
+  // 'may/2/#i-2' is case 2 of part I. An address with no number and no weekday is named by its page.
+  function citation(path, bg, en) {
+    var anchor = path.split('#')[1] || '', m = /^(?:(i+)-)?(\d+)(?:-|$)/.exec(anchor), part = m && m[1] ? ', ' + m[1].toUpperCase() : '';
+    var tail = m ? [part + ', т. ' + m[2], part + ', case ' + m[2]]
+      : DAY_CASES[anchor] ? [', ' + DAY_CASES[anchor][0], ', ' + DAY_CASES[anchor][1]] : ['', ''];
+    return { bg: 'Типик, ' + bg + tail[0], en: 'Typikon, ' + en + tail[1], url: TYPIKON + path };
+  }
+
+  function fits(when, off, wd) {
+    return when.split(',').some(function (w) {
+      var r = w.split('..');
+      if (w === '*' || w === WEEKDAY_CODES[wd]) return true;
+      return r.length === 2 ? (r[0] === '' || off >= +r[0]) && (r[1] === '' || off <= +r[1]) : off === +w;
+    });
+  }
+
+  // The case of a fixed day: { here: what to cite, moved: the day its service is held instead (from Pascha), there: what to cite on that day }.
+  function fixedCase(md, off, wd) {
+    var rules = TYPIKON_FIXED[md], under = TYPIKON_UNDER[md] || [md, '', ''], m = +under[0].slice(0, 2) - 1, d = +under[0].slice(3), i;
+    if (rules === undefined) return null;
+    function at(anchor) {
+      return citation(MONTH_NAMES.slug[m] + '/' + d + '/' + (anchor ? '#' + anchor : ''), d + ' ' + MONTH_NAMES.bg[m] + under[1], d + ' ' + MONTH_NAMES.en[m] + under[2]);
+    }
+    rules = rules ? rules.split(' ') : [];
+    for (i = 0; i < rules.length; i++) {
+      var r = /^([^:>]+)(?:>([^:]+))?:([^/]*)(?:\/(.+))?$/.exec(rules[i]);
+      if (!fits(r[1], off, wd)) continue;
+      if (r[3] === '-') return null;
+      var to = r[2] === undefined ? undefined : r[2] === 'prev' ? off - 1 : r[2] === 'next' ? off + 1 : +r[2];
+      // St James gives way when St George is kept on Bright Monday too.
+      if (md === '04-30' && to === 1 && off <= -6) to = 2;
+      var there = at(r[4] || r[3]);
+      return { here: at(r[3]), moved: to, there: { bg: there.bg + ' (преместена служба)', en: there.en + ' (service moved here)', url: there.url } };
+    }
+    return { here: at('') };
+  }
+  // The services of one year that are held on another day than their date, by the day they are held.
+  var MOVING = Object.keys(TYPIKON_FIXED).filter(function (md) { return TYPIKON_FIXED[md].indexOf('>') > 0; }), movedYear, movedTo;
+  function movedIn(year, off) {
+    if (movedYear !== year) {
+      var p = paschaJdn(year);
+      movedYear = year;
+      movedTo = {};
+      MOVING.forEach(function (md) {
+        var j = toJdn(year, +md.slice(0, 2), +md.slice(3)), c = fixedCase(md, j - p, weekday(j));
+        if (c && c.moved !== undefined) (movedTo[c.moved] = movedTo[c.moved] || []).push(c.there);
+      });
+    }
+    return movedTo[off] || [];
+  }
+
+  function typikon(ctx, year) {
+    if (ctx.old) return [];
+    var off = ctx.off, wd = ctx.wd, md = ctx.md, out = movedIn(year, off).slice(), last = [], i;
+    var own = fixedCase(md, off, wd);
+    if (own) (own.moved === undefined ? out : last).push(own.here);
+    TYPIKON_WITHIN.forEach(function (w) {
+      if (md >= w[1] && md <= w[2] && w[0].indexOf(WEEKDAY_CODES[wd]) >= 0 && (w[6] || '').indexOf(md) < 0) out.push(citation(w[3], w[4], w[5]));
+    });
+    if (wd === 0 && md >= '02-03' && md <= '02-08') {
+      out.push(off === -70 || off === -63 || off === -56 ? citation('february/2/#4', '2 февруари', '2 February')
+        : citation('february/sunday-after-meeting/', 'Неделя след Сретение Господне', 'Sunday after the Meeting of the Lord'));
+    }
+    for (i = 0; i < TYPIKON_MOVABLE.length; i++) {
+      var t = TYPIKON_MOVABLE[i];
+      if (off >= t[0] && off <= t[1]) { out.push(citation(t[2], t[3], t[4])); break; }
+    }
+    out = out.concat(last);
+    return out.length ? out : [generalRule(ctx)];
+  }
+
+  // For a day the Typikon says nothing particular about.
+  function generalRule(ctx) {
+    var off = ctx.off, triodion = ['Делнично богослужение през триода', 'Weekday services in the Triodion'];
+    var weekdays = ['Делнично богослужение вън от триода', 'Weekday services outside the Triodion'];
+    if (ctx.wd === 0) return citation('general/sundays/#sunday', 'Празнично и възкресно богослужение', 'Festal and Sunday services');
+    if (off > -48 && off < 0) return citation('general/weekdays-in-triodion/#lent', triodion[0], triodion[1]);
+    if (off > 7 && off < 55) return citation('general/weekdays-in-triodion/#pentecostarion', triodion[0], triodion[1]);
+    if (ctx.rank !== 'ordinary') return citation('general/saints/', 'Празници на светии', 'Feasts of saints');
+    var menaion = FEAST_DAYS.some(function (f) { return ctx.md >= f[0] && ctx.md <= f[1]; });
+    return citation('general/weekdays/#' + (menaion ? 'menaion-only' : ctx.wd === 6 ? 'saturday' : 'weekday'), weekdays[0], weekdays[1]);
+  }
+
   function names(bg, en) { var o = { bg: bg }; if (en) o.en = en; return o; }
 
   // The commemorations of one church date: [{ bg, en, since? }].
@@ -1157,11 +1390,11 @@
     }
 
     var f = fasting(ctx), published = !old && PUBLISHED_FASTING[ctx.date], level = published || f[0], p = f[1];
-    // Typikon (Sofia, 1980), p. 512: fish on these days. The calendar keeps oil, the stricter current practice.
+    // The Typikon allows fish on these days. The calendar keeps oil, the stricter current practice.
     if (!old && level === 'oil' && (ctx.wd === 3 || ctx.wd === 5) &&
         (p === 'weekly-fast' || p === 'apostles-fast' || (p === 'nativity-fast' && ctx.md >= '11-22' && ctx.md <= '12-19'))) {
-      notes.push(names('Типикът (София, 1980, стр. 512) разрешава риба в този ден.',
-        'The Typikon (Sofia, 1980, p. 512) allows fish on this day.'));
+      notes.push({ bg: 'Типикът (Приложение 13, т. г) разрешава риба в този ден.', en: 'The Typikon (Appendix 13, g) allows fish on this day.',
+        url: TYPIKON + 'appendix/13/#g' });
     }
     var main = null, best = -1, weight = { sunday: 6, movable: 2, memorial: 2, fixed: 1 };
     for (i = 0; i < list.length; i++) {
@@ -1186,7 +1419,8 @@
         name: names(LEVELS[level][0], LEVELS[level][1]),
         period: p ? { id: p, name: names(PERIODS[p][0], PERIODS[p][1]) } : null
       },
-      notes: notes
+      notes: notes,
+      typikon: typikon(ctx, g.y)
     };
   }
 

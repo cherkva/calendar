@@ -71,7 +71,8 @@ function run(argv) {
     `${d.weekday[L]}, ${longDate(d.date)} (${longDate(d.julianDate)}, ${W.oldStyle})`,
     ...d.observances.map(x => `  ${mark(x.rank)} ${say(x.name)}${folk(x)}`),
     `  ${say(d.fasting.name)}${d.fasting.period ? ` – ${say(d.fasting.period.name)}` : ''}`,
-    ...d.notes.map(n => `  ! ${say(n)}`)
+    ...d.notes.map(n => `  ! ${say(n)}${n.url ? ` ${n.url}` : ''}`),
+    ...d.typikon.map(t => `  ${say(t)}: ${t.url}`)
   ].join('\n') + '\n';
 
   const rangeText = days => days.map(d => {
