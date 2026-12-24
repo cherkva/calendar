@@ -1,0 +1,23 @@
+LICENSE
+  s_bbb2d462a8b685::t_f0a2aec3be1c29 1-21
+README.md
+  s_bbb2d462a8b685::t_0431ee560bedb0 80-83
+package.json
+  s_bbb2d462a8b685::t_89ae1950c3977d 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d41a15ac0f1d85c6c2bdafb572626579aa54708",
+  "prompts": {},
+  "sessions": {
+    "s_bbb2d462a8b685": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed33ed97-0d47-4c27-be94-42c340cb6b62",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Nikolay Kolev <nikolay@users.noreply.github.com>"
+    }
+  }
+}
