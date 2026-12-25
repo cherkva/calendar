@@ -230,7 +230,7 @@ Each folk name is written in Latin letters and then explained. The Latin letters
 | 8 November | Архангеловден | Arhangelovden | Archangel's Day | Archangel’s day | Could be plural, Archangels’ Day, since the feast is of Michael and all the angels. |
 | 30 November | Андреевден | Andreevden | St Andrew's Day | Andrey’s day | None. |
 | 6 December | Никулден | Nikulden | St Nicholas' Day | Nikola’s day | None. |
-| 20 December | Игнажден | Ignazhden | St Ignatius' Day | Ignat’s day | None. In three years the calendar prints it on 19 December. |
+| 20 December | Игнажден | Ignazhden | St Ignatius' Day | Ignat’s day | None. When 20 December is a Sunday, the feast is on Saturday 19 December (see [DECISIONS.md](DECISIONS.md#st-ignatius)). |
 | 24 December | Бъдни вечер | Badni Vecher | Christmas Eve | Eve of the Yule log, or of keeping watch | “Christmas Eve” is the English equivalent, not a translation. Often spelled Budni Vecher. |
 | 27 December | Стефановден | Stefanovden | St Stephen's Day | Stefan’s day | None. |
 | Cheesefare (Forgiveness) Sunday | Прошка | Proshka | day of asking forgiveness | Forgiveness | Printed only once, in 2018. “Forgiveness Day” would be shorter. |

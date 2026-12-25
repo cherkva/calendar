@@ -207,3 +207,85 @@ test('days on which the Typikon allows fish but the calendar keeps oil carry a n
   }
   assert.equal(cal.year(2026).days.filter(noted).length, 70);
 });
+
+const DECISIONS = 'https://cherkva.org/calendar/decisions/';
+const noteAt = (date, id) => cal.day(date).notes.filter(n => n.url === DECISIONS + '#' + id);
+const namesOn = date => cal.day(date).observances.map(o => o.name.en);
+
+test('St Ignatius is kept on Saturday when 20 December is a Sunday', () => {
+  const IGNATIUS = 'Hieromartyr Ignatius the God-bearer';
+  const ours = [...days.values()].filter(d => d.observances.some(o => o.name.en === IGNATIUS)).map(d => d.date);
+  // The calendar of 2009 printed him on the Sunday; those of 2015, 2020 and 2026 on the Saturday, as the Typikon says.
+  assert.deepEqual(published.movable.ignatius.filter(d => !ours.includes(d)), ['2009-12-20']);
+  assert.deepEqual(ours.filter(d => !published.movable.ignatius.includes(d)), ['2009-12-19']);
+
+  const saturday = cal.day('2026-12-19'), sunday = cal.day('2026-12-20');
+  assert.equal(saturday.title.en, IGNATIUS);
+  assert.equal(saturday.rank, 'feast');
+  assert.deepEqual(namesOn('2026-12-19'), ['Martyr Boniface', 'St Gregory, Bishop of the Himyarites', IGNATIUS]);
+  assert.deepEqual(saturday.observances.filter(o => o.folk).map(o => `${o.name.en}: ${o.folk.bg}`), [`${IGNATIUS}: Игнажден`]);
+  assert.equal(sunday.rank, 'ordinary');
+  assert.ok(sunday.red);
+  assert.deepEqual(namesOn('2026-12-20'), ['Sunday before the Nativity of Christ', 'St John of Kronstadt', 'Forefeast of the Nativity of Christ']);
+  assert.ok(!sunday.observances.some(o => o.folk));
+  assert.equal(noteAt('2026-12-19', 'st-ignatius').length, 1);
+  assert.equal(noteAt('2026-12-20', 'st-ignatius').length, 1);
+
+  // Any other weekday, and the old calendar, keep the date.
+  assert.equal(cal.day('2027-12-20').title.en, IGNATIUS);
+  assert.deepEqual(cal.day('2027-12-20').notes, []);
+  assert.equal(cal.day('1955-01-01').title.en, 'Martyr Boniface');
+  assert.equal(cal.day('1955-01-02').julianDate, '1954-12-20');
+  assert.ok(namesOn('1955-01-02').includes(IGNATIUS));
+});
+
+test('the days of Holy Week and Clean Monday come before the saint of the date', () => {
+  for (const [date, title] of [
+    ['2026-04-06', 'Great Monday: Joseph the All-comely'],
+    ['2015-04-06', 'Great Monday: Joseph the All-comely'],
+    ['2018-04-06', 'Great Friday: the Passion of the Lord'],
+    ['1983-05-06', 'Great Friday: the Passion of the Lord'],
+    ['2026-02-23', 'Great Lent begins (Clean Monday)'],
+    ['2020-03-02', 'Great Lent begins (Clean Monday)'],
+    ['1931-04-07', 'Annunciation'] // 25 March old style, on Great Tuesday
+  ]) assert.equal(cal.day(date).title.en, title, date);
+  for (const y of YEARS) {
+    const p = Date.parse(cal.pascha(y));
+    for (const off of [-48, -6, -5, -4, -3, -2, -1]) {
+      const d = days.get(new Date(p + off * 864e5).toISOString().slice(0, 10));
+      assert.equal(d.observances.find(o => o.name === d.title).type, 'movable', d.date);
+    }
+  }
+  // Every other fast still begins under the name of its saint, and the saints of the day stay in the list.
+  assert.equal(cal.day('2026-08-01').title.en, cal.day('2026-08-01').observances.find(o => o.type === 'fixed' && !o.id).name.en);
+  assert.ok(namesOn('2026-04-06').includes('Repose of St Methodius, Teacher of the Slavs'));
+  assert.equal(cal.day('2026-04-06').rank, 'feast');
+});
+
+test('a feast whose service the Typikon moves carries a note on both days', () => {
+  const moved = date => { const n = noteAt(date, 'moved-feasts'); assert.equal(n.length, 1, date); return n[0]; };
+  assert.equal(moved('2026-04-06').en, 'By the Typikon, the service of this feast (Repose of St Methodius, Teacher of the Slavs) is held on Friday 3 April this year. ' +
+    "The Patriarchate's calendar does not always follow this.");
+  assert.equal(moved('2026-04-06').bg, 'Според Типика службата на този празник (Успение на св. Методий Славянобългарски) тази година се извършва в петък, 3 април. ' +
+    'Календарът на Патриаршията невинаги следва това.');
+  assert.equal(moved('2026-04-03').en, 'By the Typikon, the service moved from 6 April (Repose of St Methodius, Teacher of the Slavs) is also held today.');
+  assert.equal(moved('2026-04-03').bg, 'Според Типика днес се извършва и службата, преместена от 6 април (Успение на св. Методий Славянобългарски).');
+  assert.match(moved('2027-05-02').en, /St Boris.* is held on Monday 3 May this year/);
+  assert.match(moved('2027-04-30').bg, /Яков Зеведеев\) тази година се извършва в понеделник, 3 май\./);
+  assert.match(moved('2027-05-03').en, /^By the Typikon, the services moved from 25 April \(.*Mark.*\), 30 April \(.*James.*\) and 2 May \(.*Boris.*\) are also held today\.$/);
+  assert.match(moved('2027-05-03').bg, /^Според Типика днес се извършват и службите, преместени от 25 април \(.*\), 30 април \(.*\) и 2 май \(.*\)\.$/);
+  assert.match(moved('2021-06-20').en, /Naum of Ohrid.* is held on Monday 21 June/);
+  assert.match(moved('1983-04-30').bg, /във вторник, 10 май/); // St James gives way to St George
+  assert.match(moved('1983-05-06').en, /St George the Victorious\) is held on Monday 9 May/);
+
+  // As many notes as moved services, on the day and on the new day, in every year of the new calendar.
+  for (let y = 1969; y <= 2199; y++) {
+    for (const d of cal.year(y).days) {
+      const here = d.typikon.filter(t => / \(service moved here\)$/.test(t.en) && !/20 December/.test(t.en)).length;
+      const notes = d.notes.filter(n => n.url === DECISIONS + '#moved-feasts' && / also held today\.$/.test(n.en));
+      assert.equal(notes.length, here ? 1 : 0, d.date);
+    }
+  }
+  // The old calendar has no Typikon rules here, only the general warning for St George.
+  assert.deepEqual(cal.year(1950).days.flatMap(d => d.notes.filter(n => n.url)), []);
+});

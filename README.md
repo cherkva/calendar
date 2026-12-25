@@ -62,11 +62,21 @@ Levels, from lightest to strictest: `none`, `dairy` (no meat), `fish`, `oil`, `s
 Each new style day names the places in the Typikon (*Типик или църковен устав*, 2nd ed., Sofia 1980) that hold for it in that year, with links to <https://cherkva.org/typikon/>.
 On 21 May 2023, the Sunday of the Blind Man, that is case 2 for 21 May and the page of that Sunday.
 
-- When the Typikon moves a service to another day, both days name it. So 3 May 2027, Bright Monday, also has the services of St Mark, St James and St Boris.
+- When the Typikon moves a service to another day, both days name it and carry a note. So 3 May 2027, Bright Monday, also has the services of St Mark, St James and St Boris. The saints themselves stay on their usual dates, because the Patriarchate does not always choose the Typikon's day.
+- St Ignatius (20 December) is the one feast that the calendar itself moves: to Saturday 19 December when the 20th is a Sunday.
 - St George is kept on 6 May, but the Typikon has him under 23 April, so 6 May links there. The case is chosen by how far 6 May is from Pascha.
 - A day the Typikon says nothing particular about links to the general rule for such a day.
 - Where the choice is the parish's, such as its patronal feast, the link goes to the ordinary case.
 - `test/typikon-addresses.txt` is a copy of the site's address list without the numbered paragraphs. The tests check every link of 1969–2199 against it, and that every numbered case is reached in some year.
+
+## Decisions
+
+Where the Typikon and the Patriarchate's calendars disagree or are silent, this calendar has to choose.
+Every such case, with what each source says, what this calendar shows and why, is on a public page in Bulgarian and English:
+<https://cherkva.org/calendar/decisions/>. [DECISIONS.md](DECISIONS.md) has the same text in English.
+
+A new decision goes into both files, `decisions/index.html` and `DECISIONS.md`. Keep the ids: notes in the calendar and other pages link to them.
+The tests compare the two files, the two languages of the page, and its table of moved feasts with the calendar's own result.
 
 ## What it was checked against
 
@@ -77,13 +87,14 @@ The Patriarchate publishes them in Bulgarian only. The English names are a trans
 Folk names are given in English as the Bulgarian name in Latin letters and its meaning.
 [NAMES.md](NAMES.md) lists every name whose identity, spelling or translation is in doubt.
 
-Known limits:
+Known limits (the choices behind them are in [DECISIONS.md](DECISIONS.md)):
 
 - The Patriarchate prints "fast", "strict fast", "fish" and "no fast" on particular days, but not whether oil is allowed on ordinary fast days. That detail comes from a summary of the Bulgarian Typikon and from the Sofia Metropolis.
 - The Typikon ([Appendix 13, г](https://cherkva.org/typikon/appendix/13/#g)) allows fish on ordinary Wednesdays and Fridays, including those in the Apostles' Fast and from 22 November to 19 December. The calendar keeps oil, because the Patriarchate's calendars mark fish on Wednesdays and Fridays almost only on feasts. From 1969 each of these days carries a note about it.
 - Two fish days (17 January 2014, 30 November 2022) and the Sunday order of early 2025 were printed once against the usual practice. They are stored as exceptions for those dates only.
 - Fixed feasts are old style before 20 December 1968, when the Bulgarian Church changed its calendar. For early years the dates are right, but the list of saints is today's.
-- When St George (6 May) falls on Pascha or the two days before it, as in 1983, the service may be moved. No published calendar covers that case, so the day carries a note.
+- When a feast falls on a day from which the Typikon moves its service, as St George did in 1983, the day carries a note with the Typikon's day. The Patriarchate may choose another. Old style days, which the Typikon of 1980 does not cover, have only a general note when St George falls on Pascha or the two days before it.
+- The title of a day is the first of these that it has: the day of Holy Week, a great feast, Clean Monday, the Sunday, the leading saint. On Clean Monday the Patriarchate prints the saint first.
 - Input dates are always Gregorian. Bulgaria's own civil calendar was Julian until 1916; each day also shows its old-style date.
 
 ## Sources

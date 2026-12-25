@@ -67,7 +67,7 @@ section{border-top:1px solid var(--line);padding-block:32px}
 .cols{columns:2;column-gap:40px}.cols li{break-inside:avoid;display:grid;grid-template-columns:122px minmax(0,1fr);gap:12px;padding-block:5px}
 .cols time{font-weight:600}.cols .g{font-weight:700}
 label{font-weight:600}
-footer{background:var(--stone);color:#fff;font-size:15px}footer .in{padding-block:22px}footer p{max-width:80ch}footer a{color:#fff}
+footer{background:var(--stone);color:#fff;font-size:15px}footer .in{padding-block:22px}footer p{max-width:80ch}footer p+p{margin-top:8px}footer a{color:#fff}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:16px 28px}
   .cols{columns:1}.row{grid-template-columns:minmax(0,1fr) auto}.row p{grid-column:1/-1}
   .grid{gap:3px}.grid button{min-height:58px;padding:6px 4px;align-items:center}.grid button i{display:none}.grid button b{font-size:26px}.grid .great b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}.grid span{text-align:center;padding:0}}
@@ -121,6 +121,7 @@ footer{background:var(--stone);color:#fff;font-size:15px}footer .in{padding-bloc
 </div></section>
 </main>
 <footer><div class="in"><p data-en="Unofficial. Rules and names were derived from the calendars the Bulgarian Patriarchate published for 2009–2026. Oil and fish on ordinary fast days follow a summary of the Bulgarian Typikon. For health or personal reasons, ask your priest.">Неофициален календар. Правилата и имената са изведени от календарите на Българската патриаршия за 2009–2026 г. Олиото и рибата в обикновените постни дни следват обобщение на българския Типик. При болест или друга лична причина се посъветвайте със свещеник.</p>
+<p><a href="decisions/" data-en="Decisions, and differences from the Typikon and the Patriarchate's calendar">Решения и разлики с Типика и с календара на Патриаршията</a></p>
 <p><a href="https://bg-patriarshia.bg/calendar">bg-patriarshia.bg/calendar</a></p></div></footer>
 <script src="bg-orthodox-calendar.js"></script>
 <script>
@@ -142,13 +143,18 @@ const T = {
 };
 const LEVELS = C.fastingLevels.map(l => l.id), FIRST_FOOD = { none: 0, dairy: 1, fish: 2, oil: 3, strict: 4, abstain: 5 };
 let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('bgcal') || '{}'); } catch {}
-let lang = saved.lang === 'en' ? 'en' : 'bg', sel = todayIso, cache = {};
+// The language: ?lang= in the address, else the last choice on cherkva.org, which keeps it under the same key.
+// On Back or a reload the last choice is the newer one.
+const isLang = l => l === 'bg' || l === 'en', keptLang = () => { try { return localStorage.getItem('lang'); } catch {} };
+const langs = [new URLSearchParams(location.search).get('lang'), keptLang()];
+if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') langs.reverse();
+let lang = langs.find(isLang) || 'bg', sel = todayIso, cache = {};
 const ok = iso => { try { C.day(iso); return true; } catch { return false; } };
 const L = n => n[lang] || n.bg, year = () => +sel.slice(0, 4), month = () => +sel.slice(5, 7);
 const data = y => cache[y] || (cache = { [y]: C.year(y) })[y];
 const long = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]} ${y}`; };
 const short = iso => { const [, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]}`; };
-const link = n => `<a href="${esc(n.url)}" hreflang="bg">${esc(L(n))}</a>`;
+const link = n => `<a href="${esc(n.url)}"${n.url.includes('/typikon/') ? ' hreflang="bg"' : ''}>${esc(L(n))}</a>`;
 const withFolk = o => esc(L(o.name)) + (o.folk ? ` (${esc(L(o.folk))})` : '');
 
 function drawWheel() {
@@ -183,7 +189,7 @@ function drawDay() {
   const main = d.observances.find(o => o.name === d.title);
   $('title').innerHTML = withFolk(main); $('title').className = d.red ? 'redday' : '';
   $('names').innerHTML = d.observances.filter(o => o !== main).map(o => `<li class="${o.rank === 'great' ? 'g' : o.rank === 'feast' ? 'f' : ''}">${withFolk(o)}</li>`).join('');
-  $('note').innerHTML = d.notes.map(n => n.url ? link(n) : esc(L(n))).join(' ');
+  $('note').innerHTML = d.notes.map(n => n.url ? link(n) : esc(L(n))).join('<br>');
   $('typikon').innerHTML = d.typikon.map(t => `<li>${link(t)}</li>`).join('');
   $('fast').className = lv;
   const foods = T[lang].foods.slice(0, lv === 'strict' || lv === 'abstain' ? 5 : 4);
@@ -215,7 +221,7 @@ function drawYear() {
   $('key').innerHTML = LEVELS.map((l, i) => `<li class="${l}">${T[lang].key[i]}</li>`).join('');
 }
 
-function save() { try { sessionStorage.setItem('bgcal', JSON.stringify({ lang, from: $('from').value, to: $('to').value })); } catch {} }
+function save() { try { sessionStorage.setItem('bgcal', JSON.stringify({ from: $('from').value, to: $('to').value })); } catch {} }
 
 let drawn = '';
 function go(iso, force) {
@@ -231,6 +237,10 @@ function setLang() {
   document.querySelectorAll('[data-en]').forEach(e => { e.dataset.bg ??= e.textContent; e.textContent = e.dataset[lang]; });
   document.querySelectorAll('[data-en-label]').forEach(e => { e.dataset.bgLabel ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', e.dataset[lang + 'Label']); });
   $('lang').textContent = lang === 'bg' ? 'English' : 'Български'; $('lang').lang = lang === 'bg' ? 'en' : 'bg';
+  document.title = document.querySelector('h1').textContent;
+  const u = new URL(location);
+  if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); try { history.replaceState(null, '', u); } catch {} }
+  try { localStorage.setItem('lang', lang); } catch {}
 }
 // Same day in another month or year; the 31st or 29 February falls back to the last day there is.
 function jump(y, m) {
@@ -251,7 +261,9 @@ $('year').onchange = e => { jump(+e.target.value, month()); e.target.value = yea
 $('date').onchange = e => go(e.target.value);
 $('today').onclick = () => go(todayIso);
 $('from').onchange = $('to').onchange = drawRange;
-$('lang').onclick = () => { lang = lang === 'bg' ? 'en' : 'bg'; setLang(); go(sel, true); drawRange(); };
+const relang = l => { lang = l; setLang(); go(sel, true); drawRange(); };
+$('lang').onclick = () => relang(lang === 'bg' ? 'en' : 'bg');
+addEventListener('pageshow', e => { if (e.persisted && isLang(keptLang()) && keptLang() !== lang) relang(keptLang()); }); // Back to a page kept in memory
 $('ics').onclick = () => {
   const url = URL.createObjectURL(new Blob([C.toICS(C.range($('from').value, $('to').value), { lang })], { type: 'text/calendar' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: `calendar-${$('from').value}-${$('to').value}.ics` });
