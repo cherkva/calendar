@@ -142,18 +142,21 @@ test('citations are named in both languages', () => {
   assert.deepEqual(days.filter(d => d.typikon.some(t => !t.bg || !t.en || /undefined/.test(t.bg + t.en))).map(d => d.date), []);
 });
 
-test('the note about fish leads to the rule itself', () => {
+test('the note about fish leads to the decision, and the decision to the rule itself', () => {
   const note = cal.day('2026-01-14').notes.find(n => n.url);
   assert.deepEqual(note, {
-    bg: 'Типикът (Приложение 13, т. г) разрешава риба в този ден.',
-    en: 'The Typikon (Appendix 13, g) allows fish on this day.',
-    url: SITE + 'appendix/13/#g'
+    about: 'fasting',
+    bg: 'Показваме по-строгата практика. Типикът разрешава и риба.',
+    en: 'We show the stricter practice. The Typikon also allows fish.',
+    url: 'https://cherkva.org/calendar/decisions/#fish-wednesday-friday'
   });
+  const decision = readFileSync(join(__dirname, '../decisions/index.html'), 'utf8').split('<tr id="fish-wednesday-friday">')[1].split('</tr>')[0];
+  assert.ok(decision.includes(`href="${SITE}appendix/13/#g"`));
   assert.ok(addresses.has('appendix/13/#g'));
 });
 
 test('the command line prints the places with their addresses', () => {
   const run = (...args) => execFileSync(process.execPath, [join(__dirname, '../cli.js'), ...args], { encoding: 'utf8' });
   assert.match(run('2023-05-21'), /^  Типик, 21 май, т\. 2: https:\/\/cherkva\.org\/typikon\/may\/21\/#2$/m);
-  assert.match(run('2026-01-14', '--lang', 'en'), /^  ! The Typikon \(Appendix 13, g\) allows fish on this day\. https:\/\/cherkva\.org\/typikon\/appendix\/13\/#g$/m);
+  assert.match(run('2026-01-14', '--lang', 'en'), /^  ! We show the stricter practice\. The Typikon also allows fish\. https:\/\/cherkva\.org\/calendar\/decisions\/#fish-wednesday-friday$/m);
 });

@@ -38,16 +38,20 @@
   --bg:#ffffff;--ink:#1d1113;--soft:#6a5558;--line:#e3d5d3;
   --red:#a8161c;--band:#a8161c;--stone:#1d1113;--plaster:#fff;
   --none:#f6dd95;--dairy:#eda71f;--fish:#2877ad;--oil:#527c28;--strict:#5b2a83;--abstain:#1d1113;--focus:#0b57d0}
-@media(prefers-color-scheme:dark){:root{--bg:#240c0e;--ink:#fdf0ea;--soft:#d3b5ae;--line:#54292c;--red:#ff8a80;--stone:#0d0405;--abstain:#fdf0ea;--focus:#ffd27a}}
+@media(prefers-color-scheme:dark){:root{--bg:#240c0e;--ink:#fdf0ea;--soft:#d3b5ae;--line:#54292c;--red:#ff8a80;--stone:#0d0405;--strict:#8c5abb;--abstain:#fdf0ea;--focus:#ffd27a}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif}
 /* The parts below the day stay out of sight until the day is there, or it would push them down. */
-main{min-height:100vh}.wait .key,.wait section{visibility:hidden}
+main{min-height:100vh}.wait .ring,.wait section{visibility:hidden}
 h1,h2,h3,.num,svg text{font-family:"Sofia Sans Extra Condensed","Sofia Sans Extra Condensed Stand-in","Arial Narrow",sans-serif}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 .in{max-width:1240px;margin:auto;padding-inline:16px}
 header{background:var(--band);color:#fff}
-header .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+header div.in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+header nav{display:flex;gap:20px;font-weight:600}header nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;text-underline-offset:3px}header nav a:hover{text-decoration:underline}
+header .bar{flex:1 1 100%}h1{margin-inline-end:auto}
+#yearError{font-weight:600}#yearError:not(:empty){padding-bottom:14px}#rangeError{color:var(--red);font-weight:600}
+[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--red)}
 h1{font-size:clamp(2rem,5vw,2.875rem);line-height:1;font-weight:800}
 h2{font-size:clamp(1.875rem,4vw,2.5rem);line-height:1.05;font-weight:800}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -57,25 +61,28 @@ header button,header input{border-color:transparent}
 .step{min-width:44px;padding:0;font-size:1.375rem;line-height:1}
 #year{width:5.75rem;text-align:center;font-weight:700}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}header :focus-visible{outline-color:#fff}
-.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:24px 36px}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;padding-block:28px 36px}
+.ring{grid-area:1/1}#day{grid-area:1/2;scroll-margin-top:16px}
 #wheel{display:block;width:100%;max-width:620px;margin:auto;touch-action:manipulation}
-#wheel .d{cursor:pointer}#wheel .d:hover{opacity:.7}
+#wheel .d,#wheel .m{cursor:pointer}#wheel .d:hover{opacity:.7}#wheel .m:hover text{text-decoration:underline}
 #wheel text{fill:var(--ink);font-size:21px;font-weight:600;text-anchor:middle}
 #wheel .yr{font-size:66px;font-weight:800}#wheel .pa{fill:var(--red);font-weight:800;font-size:23px}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:.9375rem;margin-top:12px}
 .key li::before{content:"";display:inline-block;width:14px;height:14px;margin-inline-end:6px;vertical-align:-2px;background:var(--c);forced-color-adjust:none}
 .sign{width:1rem;height:1rem;fill:currentColor;flex:none}.key .sign{margin-inline-end:5px;vertical-align:-3px}
-.when{display:flex;gap:16px;align-items:center}
-.num{font-size:clamp(6rem,12vw,9.375rem);line-height:.8;font-weight:800;font-variant-numeric:lining-nums}
+.when{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.num{flex:none;font-size:clamp(6rem,12vw,9.375rem);line-height:.8;font-weight:800;font-variant-numeric:lining-nums}
 .redday{color:var(--red)}
-.when p{line-height:1.3}.when b{display:block;font-size:1.25rem}.soft{color:var(--soft)}
-#title{margin-block:20px 10px}
+.when .bar{flex:none;margin-inline-start:auto}.when p{flex:1 1 7rem;line-height:1.3}.when b{display:block;font-size:1.25rem}.soft{color:var(--soft)}
+#title{margin-block:20px 0}#title:focus{outline-offset:6px}
 #names li{padding-block:3px}#names .g{font-weight:700;color:var(--red)}#names .f{font-weight:700}
-#fast{margin-top:20px;padding:16px 18px;background:var(--c);color:#fff}
-#fast.none,#fast.dairy{color:#1d1113}#fast.abstain{color:var(--bg)}
+#fast,.chosen{padding:16px 18px;background:var(--c);color:#fff}
+#fast.none,#fast.dairy,.chosen.none,.chosen.dairy{color:#1d1113}#fast.abstain,.chosen.abstain{color:var(--bg)}
+#fast{margin-block:16px 12px}#fast :focus-visible,.chosen :focus-visible{outline-color:currentColor}
 #fast h3{font-size:1.75rem;line-height:1.1;font-weight:800}
 #fast ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-weight:600}
 #fast s{font-weight:400}
+#fast ul+p{margin-top:8px}#fast a{color:inherit;text-underline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #down{padding-block:48px;font-size:1.25rem}.down main>:not(#down),.down .bar{display:none}
 #note{margin-top:12px;font-weight:600}
@@ -83,28 +90,36 @@ header button,header input{border-color:transparent}
 #note a,#typikon a,#sheets a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 section{border-top:1px solid var(--line);padding-block:32px}
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:16px}
-.grid,.grid div{display:grid;gap:4px}.grid div{grid-template-columns:repeat(7,minmax(0,1fr))}
+/* What the chosen day is, next to the month: above it, and on a phone under the week of the day. */
+.chosen{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}
+.chosen>:first-child{flex:1 1 24rem}.chosen h3{font-size:1.625rem;line-height:1.1;font-weight:800}.chosen p::first-letter{text-transform:uppercase}
+.chosen .rule{display:flex;gap:8px;align-items:center;font-weight:600}.chosen>:last-child{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.chosen button{border-color:currentColor;background:none;color:inherit}
+#chosen{position:sticky;top:0;z-index:1;margin-bottom:12px}#chosen .chosen{min-height:5.75rem}#chosen:empty{display:none}
+.grid,.grid>div{display:grid;gap:4px}.grid>div{grid-template-columns:repeat(7,minmax(0,1fr))}
 .grid span{font-size:.9375rem;color:var(--soft);padding:2px 6px}
-.grid button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;padding:8px;border:0;border-bottom:8px solid var(--c);text-align:start;font-weight:400;line-height:1.25;overflow:hidden;scroll-margin:8px;
+.grid .day{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;padding:8px;border:0;border-bottom:8px solid var(--c);text-align:start;font-weight:400;line-height:1.25;overflow:hidden;scroll-margin:6.5rem 8px 8px;
   background:color-mix(in oklab,var(--c) 14%,var(--bg))}
-.grid button b{font:800 1.875rem/1 "Sofia Sans Extra Condensed","Sofia Sans Extra Condensed Stand-in","Arial Narrow",sans-serif}
-.grid button i{max-width:100%;font-style:normal;font-size:.875rem;overflow-wrap:break-word;hyphens:auto;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.grid .day b{font:800 1.875rem/1 "Sofia Sans Extra Condensed","Sofia Sans Extra Condensed Stand-in","Arial Narrow",sans-serif}
+.grid .day i{max-width:100%;font-style:normal;font-size:.875rem;overflow-wrap:break-word;hyphens:auto;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .grid .great i{font-weight:700}
-.grid .sign{position:absolute;inset:14px 8px auto auto}
+.grid .day .sign{position:absolute;inset:14px 8px auto auto}
+.grid .today b{padding-inline:6px;border-radius:3px;background:var(--ink);color:var(--bg)}.grid .today .redday{background:var(--red)}
 .grid [aria-selected=true]{outline:3px solid var(--ink);outline-offset:-1px}
-.grid button:focus-visible{outline-color:var(--focus);outline-offset:1px}
+.grid .day:focus-visible{outline-color:var(--focus);outline-offset:1px}
 .none{--c:var(--none)}.dairy{--c:var(--dairy)}.fish{--c:var(--fish)}.oil{--c:var(--oil)}.strict{--c:var(--strict)}.abstain{--c:var(--abstain)}
 .row{display:grid;grid-template-columns:8rem 8rem minmax(0,1fr);gap:4px 14px;padding-block:9px;border-bottom:1px solid var(--line)}
 .row em{font-style:normal;font-size:.9375rem}.row em::before{content:"";display:inline-block;width:12px;height:12px;margin-inline-end:6px;background:var(--c);forced-color-adjust:none}
-.row time{font-weight:700}
+.row time{font-weight:700}.row a,.cols a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}.redday a{text-decoration-color:currentColor}
 .cols{columns:2;column-gap:40px}.cols li{break-inside:avoid;display:grid;grid-template-columns:min(7.625rem,40%) minmax(0,1fr);gap:12px;padding-block:5px;overflow-wrap:break-word;hyphens:auto}
 .cols time{font-weight:600}.cols .g{font-weight:700}
-label{font-weight:600}
+label{font-weight:600}.pair{display:flex;gap:8px;align-items:center}
 footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-block:22px}footer p{max-width:80ch}footer p+p{margin-top:8px}footer a{color:#fff}
-@media(max-width:51.25em){.top{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:16px 28px}
+@media(max-width:51.25em){header h1{flex:1 1 100%}header div.in{column-gap:12px}header nav{gap:14px}.top{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:20px 28px}.ring,#day{grid-area:auto}
   .cols{columns:1}.row{grid-template-columns:minmax(0,1fr) auto}.row p{grid-column:1/-1}
-  .grid,.grid div{gap:3px}.grid button{min-height:66px;padding:6px 4px;align-items:center}.grid .sign{position:static}
-  .grid button i{position:absolute;width:1px;height:1px;clip-path:inset(50%)}.grid button b{font-size:1.625rem}.grid .great b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}.grid span{text-align:center;padding:0}}
+  .grid,.grid>div{gap:3px}.grid .day{min-height:66px;padding:6px 4px;align-items:center;scroll-margin:8px}.grid .day .sign{position:static}
+  .grid [role=gridcell][aria-colspan]{grid-column:1/-1}.chosen{padding:12px 14px}.grid .chosen{margin-block:1px 4px}
+  .grid .day i{position:absolute;width:1px;height:1px;clip-path:inset(50%)}.grid .day b{font-size:1.625rem}.grid .today b{padding-inline:4px}.grid .great b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}.grid span{text-align:center;padding:0}}
 @media(prefers-reduced-motion:no-preference){#hand{transition:transform .35s ease-out}}
 /* Icons: class="i i-print". They take the colour and the size of the text, and stay when a script changes the words beside them. */
 .i::before{content:"";display:inline-block;flex:none;width:1.125em;height:1.125em;margin-inline-end:.45em;vertical-align:-.19em;background:var(--ic,currentColor);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;forced-color-adjust:none}
@@ -116,6 +131,7 @@ footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-
 .i-scales{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.2 1h1.6v1.4h4.7v1.5H8.8v9.6H12V15H4v-1.5h3.2V3.9H2.5V2.4h4.7zM3 4.6 5.7 10a2.7 2.3 0 0 1-5.4 0zM13 4.6 15.7 10a2.7 2.3 0 0 1-5.4 0z'/%3E%3C/svg%3E")}
 .i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 1h2v1h5V1h2v1H15v3.5H1V2h2.5zM1 6.5h14V15H1zM3.5 8.5v1.7h2V8.5zm3.5 0v1.7h2V8.5zm3.5 0v1.7h2V8.5zm-7 3v1.7h2v-1.7zm3.5 0v1.7h2v-1.7z'/%3E%3C/svg%3E")}
 .i-book{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.3 3.7Q4.5 1.8 .8 2.3V12.9Q4.5 12.4 7.3 14.3zM8.7 3.7Q11.5 1.8 15.2 2.3V12.9Q11.5 12.4 8.7 14.3z'/%3E%3C/svg%3E")}
+.i-church{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1 9V8a7 7 0 0 1 14 0v1h-4V8a3 3 0 0 0-6 0v1zM1 10h4v2.3H1zM11 10h4v2.3h-4zM1 13.3h4V16H1zM11 13.3h4V16h-4z'/%3E%3C/svg%3E")}
 .i-facebook{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z'/%3E%3C/svg%3E")}
 .i-viber{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z'/%3E%3C/svg%3E")}
 .i-link{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.7' d='M6 10l4-4M7 4.5l1.7-1.7a3.2 3.2 0 0 1 4.5 4.5L11.5 9M9 11.5l-1.7 1.7a3.2 3.2 0 0 1-4.5-4.5L4.5 7'/%3E%3C/svg%3E")}
@@ -131,45 +147,49 @@ footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-
 <body>
 <header><div class="in">
   <h1 data-en="Bulgarian Orthodox calendar">Български православен календар</h1>
+  <nav aria-label="Сайт" data-en-label="Site"><a class="i i-book" href="https://cherkva.org/typikon/" hreflang="bg" data-en="Typikon">Типик</a> <a class="i i-church" href="https://cherkva.org/" data-en="Cherkva">Черква</a></nav>
+  <button id="lang" class="i i-globe" lang="en">English</button>
   <div class="bar">
     <button class="step" id="prevYear" aria-label="Предишна година" data-en-label="Previous year">‹</button>
     <input id="year" type="number" inputmode="numeric" min="1583" max="2799" aria-label="Година" data-en-label="Year">
     <button class="step" id="nextYear" aria-label="Следваща година" data-en-label="Next year">›</button>
     <input id="date" type="date" min="1583-01-01" max="2799-12-31" aria-label="Ден" data-en-label="Day">
     <button id="today" class="i i-today" data-en="Today">Днес</button>
-    <button id="lang" class="i i-globe" lang="en">English</button>
   </div>
-</div></header>
+</div><p class="in" id="yearError" role="alert"></p></header>
 <main class="wait">
 <noscript><p class="in" style="padding-block:24px">Включете JavaScript, за да видите календара. <span lang="en">Turn on JavaScript to see the calendar.</span></p></noscript>
 <div class="in" id="down" role="alert" hidden><p>Календарът не можа да се зареди. Опитайте отново след малко.</p><p lang="en">The calendar could not be loaded. Please try again shortly.</p></div>
 <div class="in top">
-  <div>
-    <svg id="wheel" viewBox="-262 -262 524 524" role="img"></svg>
-    <ul class="key" id="key"></ul>
-  </div>
-  <div>
+  <div id="day">
   <div aria-live="polite">
-    <div class="when"><span class="num" id="num"></span><p id="when"></p></div>
-    <h2 id="title"></h2>
+    <div class="when"><span class="num" id="num"></span><p id="when"></p><div class="bar">
+      <button class="step" id="prevDay" aria-label="Предишен ден" data-en-label="Previous day">‹</button>
+      <button class="step" id="nextDay" aria-label="Следващ ден" data-en-label="Next day">›</button></div></div>
+    <h2 id="title" tabindex="-1"></h2>
+    <div id="fast"></div>
     <ul id="names"></ul>
     <p id="note"></p>
-    <div id="fast"></div>
     <ul id="typikon"></ul>
   </div>
   <details class="share" id="share" hidden><summary class="i i-share" data-en="Share this day">Сподели деня</summary></details>
   </div>
+  <div class="ring">
+    <svg id="wheel" viewBox="-262 -262 524 524" role="img"></svg>
+    <ul class="key" id="key"></ul>
+  </div>
 </div>
-<section><div class="in">
+<section id="month"><div class="in">
   <div class="head"><h2 id="monthName"></h2><div class="bar">
     <button class="step" id="prevMonth" aria-label="Предишен месец" data-en-label="Previous month">‹</button>
     <button class="step" id="nextMonth" aria-label="Следващ месец" data-en-label="Next month">›</button></div></div>
+  <div id="chosen"></div>
   <div class="grid" id="grid" role="grid" aria-labelledby="monthName"></div>
 </div></section>
 <section><div class="in">
   <div class="head"><h2 data-en="Any range of days">Дни от – до</h2><div class="bar">
-    <label for="from" data-en="From">От</label><input id="from" type="date" min="1583-01-01" max="2799-12-31">
-    <label for="to" data-en="To">До</label><input id="to" type="date" min="1583-01-01" max="2799-12-31">
+    <span class="pair"><label for="from" data-en="From">От</label><input id="from" type="date" min="1583-01-01" max="2799-12-31"></span>
+    <span class="pair"><label for="to" data-en="To">До</label><input id="to" type="date" min="1583-01-01" max="2799-12-31"></span>
     <button id="ics" class="i i-download" hidden data-en="Download for my calendar (.ics)">Изтегли за календара ми (.ics)</button></div></div>
   <p id="rangeError" role="alert"></p>
   <div id="list"></div>
@@ -195,12 +215,14 @@ const utc = iso => Date.parse(iso + 'T00:00:00Z'), shift = (iso, n) => new Date(
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const T = {
   bg: { months: ['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'], wd: ['пн','вт','ср','чт','пт','сб','нд'],
-    foods: ['Месо','Яйца и млечни','Риба','Олио и вино','Храна'], not: 'Не се разрешава: ', old: 'стар стил', pascha: 'Великден', feasts: 'Празници през', wheel: 'Годината като кръг, оцветен според поста',
-    key: ['Блажи се','Без месо','Риба','Олио','Строг пост','Без храна'], bad: 'Изберете начална дата преди крайната, най-много 366 дни.',
+    foods: ['Месо','Яйца и млечни','Риба','Олио и вино'], last: { strict: 'Растителна храна без олио', abstain: 'Храна' }, not: 'Не се разрешава: ', whole: 'Покажи целия ден', old: 'стар стил', pascha: 'Великден', feasts: 'Празници през', wheel: 'Годината като кръг, оцветен според поста',
+    key: ['Блажи се','Без месо','Пост, с риба','Пост, с олио','Строг пост','Без храна'], bad: 'Изберете начална дата преди крайната, най-много 366 дни.',
+    years: 'Календарът е за годините от 1583 до 2799.',
     arcs: { 'great-lent': ['Велики','пост'], 'apostles-fast': ['Петров','пост'], 'dormition-fast': ['Богородичен','пост'], 'nativity-fast': ['Рождественски','пост'] } },
   en: { months: ['January','February','March','April','May','June','July','August','September','October','November','December'], wd: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
-    foods: ['Meat','Eggs and dairy','Fish','Oil and wine','Food'], not: 'Not allowed: ', old: 'old style', pascha: 'Pascha', feasts: 'Feasts in', wheel: 'The year as a wheel, coloured by fasting rule',
-    key: ['No fast','No meat','Fish','Oil','Strict fast','No food'], bad: 'Choose a first day before the last, at most 366 days.',
+    foods: ['Meat','Eggs and dairy','Fish','Oil and wine'], last: { strict: 'Plant food without oil', abstain: 'Food' }, not: 'Not allowed: ', whole: 'Show the whole day', old: 'old style', pascha: 'Pascha', feasts: 'Feasts in', wheel: 'The year as a wheel, coloured by fasting rule',
+    key: ['No fast','No meat','Fast, with fish','Fast, with oil','Strict fast','No food'], bad: 'Choose a first day before the last, at most 366 days.',
+    years: 'The calendar is for the years from 1583 to 2799.',
     arcs: { 'great-lent': ['Great','Lent'], 'apostles-fast': ["Apostles'",'Fast'], 'dormition-fast': ['Dormition','Fast'], 'nativity-fast': ['Nativity','Fast'] } }
 };
 // A sign for each fast, so that the colour is not the only thing that tells them apart: cheese, fish, a drop, a leaf, an empty plate.
@@ -221,11 +243,13 @@ const langs = [new URLSearchParams(location.search).get('lang'), keptLang()];
 if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') langs.reverse();
 let lang = langs.find(isLang) || 'bg', sel = todayIso(), cache = {};
 const ok = iso => { try { C.day(iso); return true; } catch { return false; } };
+const phone = matchMedia('(max-width:51.25em)');
 const L = n => n[lang] || n.bg, year = () => +sel.slice(0, 4), month = () => +sel.slice(5, 7);
 const data = y => cache[y] || (cache = { [y]: C.year(y) })[y];
 const long = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]} ${y}`; };
 const short = iso => { const [, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]}`; };
 const link = n => `<a href="${esc(n.url)}"${n.url.includes('/typikon/') ? ' hreflang="bg"' : ''}>${esc(L(n))}</a>`;
+const dayLink = (iso, text) => `<a href="#${iso}"><time datetime="${iso}">${text}</time></a>`;
 const withFolk = o => esc(L(o.name)) + (o.folk ? ` (${esc(L(o.folk))})` : '');
 
 function drawWheel() {
@@ -236,8 +260,8 @@ function drawWheel() {
   let s = '';
   T[lang].months.forEach((name, m) => {
     const a = first[m], b = first[m + 1], low = m > 2 && m < 9, [fill, ink] = stones[m % 3], r = low ? 245 : 231;
-    s += `<path d="${wedge(a, b, 222, 256)}" fill="${fill}" stroke="#1d1113"/>` +
-      `<path id="m${m}" fill="none" d="${low ? `M${at(r, b)}A${r} ${r} 0 0 0 ${at(r, a)}` : `M${at(r, a)}A${r} ${r} 0 0 1 ${at(r, b)}`}"/><text style="fill:${ink}"><textPath href="#m${m}" startOffset="50%">${name}</textPath></text>`;
+    s += `<g class="m" data-m="${m + 1}"><path d="${wedge(a, b, 222, 256)}" fill="${fill}" stroke="#1d1113"/>` +
+      `<path id="m${m}" fill="none" d="${low ? `M${at(r, b)}A${r} ${r} 0 0 0 ${at(r, a)}` : `M${at(r, a)}A${r} ${r} 0 0 1 ${at(r, b)}`}"/><text style="fill:${ink}"><textPath href="#m${m}" startOffset="50%">${name}</textPath></text></g>`;
   });
   y.days.forEach((d, i) => {
     s += `<path class="d" data-i="${i}" d="${wedge(i, i + 1.06, 150, 200)}" fill="var(--${d.fasting.level})"/>`;
@@ -248,7 +272,7 @@ function drawWheel() {
     T[lang].arcs[f.id].forEach((w, k) => { s += `<text x="${x.toFixed(1)}" y="${(yy + k * 19).toFixed(1)}">${w}</text>`; });
   });
   s += `<text class="yr" y="16">${y.year}</text><text class="pa" y="42">${T[lang].pascha} ${short(y.pascha)}</text>`;
-  s += `<g id="hand"><path d="M0 -150L-7 -136H7Z" fill="var(--ink)"/><path d="M0 -150V-200" stroke="var(--ink)" stroke-width="3.5"/></g>`;
+  s += `<g id="hand"><path d="M0 -149L-8 -133H8Z" fill="var(--ink)"/></g>`;
   $('wheel').innerHTML = s; $('wheel').setAttribute('aria-label', T[lang].wheel);
 }
 
@@ -260,21 +284,29 @@ function drawDay() {
   const main = d.observances.find(o => o.name === d.title);
   $('title').innerHTML = withFolk(main); $('title').className = d.red ? 'redday' : '';
   $('names').innerHTML = d.observances.filter(o => o !== main).map(o => `<li class="${o.rank === 'great' ? 'g' : o.rank === 'feast' ? 'f' : ''}">${withFolk(o)}</li>`).join('');
-  $('note').innerHTML = d.notes.map(n => n.url ? link(n) : esc(L(n))).join('<br>');
+  const note = n => n.url ? link(n) : esc(L(n));
+  $('note').innerHTML = d.notes.filter(n => n.about !== 'fasting').map(note).join('<br>');
   $('typikon').innerHTML = d.typikon.map(t => `<li class="i i-book">${link(t)}</li>`).join('');
   $('fast').className = lv;
-  const foods = T[lang].foods.slice(0, lv === 'strict' || lv === 'abstain' ? 5 : 4);
+  const foods = T[lang].foods.concat(T[lang].last[lv] || []);
   $('fast').innerHTML = `<h3>${esc(L(d.fasting.name))}</h3>${d.fasting.period ? `<p>${esc(L(d.fasting.period.name))}</p>` : ''}` +
-    (lv === 'none' ? '' : `<ul>${foods.map((f, j) => `<li>${j < k ? `<span class="vh">${T[lang].not}</span><s>${f}</s>` : f}</li>`).join('')}</ul>`);
+    (lv === 'none' ? '' : `<ul>${foods.map((f, j) => `<li>${j < k ? `<span class="vh">${T[lang].not}</span><s>${f}</s>` : f}</li>`).join('')}</ul>`) + d.notes.filter(n => n.about === 'fasting').map(n => `<p>${note(n)}</p>`).join('');
+  $('prevDay').disabled = !ok(shift(sel, -1)); $('nextDay').disabled = !ok(shift(sel, 1));
 }
 
 function drawMonth() {
   const y = data(year()), m = pad(month()), days = y.days.filter(d => d.date.slice(5, 7) === m), col = d => (d.weekday.index + 6) % 7 + 1;
+  const today = todayIso(), weeks = [], chosen = days.find(d => d.date === sel);
   $('monthName').textContent = `${T[lang].months[month() - 1]} ${y.year}`;
+  days.forEach((d, i) => { if (!i || col(d) === 1) weeks.push([]); weeks[weeks.length - 1].push(d); });
   // One Tab stop for the whole month: the selected day. The arrow keys move from it.
-  $('grid').innerHTML = `<div role="row">${T[lang].wd.map(w => `<span role="columnheader">${w}</span>`).join('')}</div><div role="row">` + days.map((d, i) =>
-    `${i && col(d) === 1 ? '</div><div role="row">' : ''}<button role="gridcell" aria-colindex="${col(d)}" aria-selected="${d.date === sel}" tabindex="${d.date === sel ? 0 : -1}" class="${d.fasting.level} ${d.rank}" data-date="${d.date}"${i ? '' : ` style="grid-column:${col(d)}"`}>` +
-    `<b class="${d.red ? 'redday' : ''}">${+d.date.slice(8)}</b> ${sign(d.fasting.level)}<i>${esc(L(d.title))}</i><span class="vh">, ${esc(L(d.fasting.name))}</span></button>`).join('') + '</div>';
+  const cell = d => `<button role="gridcell" aria-colindex="${col(d)}" aria-selected="${d.date === sel}" tabindex="${d.date === sel ? 0 : -1}" class="day ${d.fasting.level} ${d.rank}${d.date === today ? ' today" aria-current="date' : ''}" data-date="${d.date}"${d === days[0] ? ` style="grid-column:${col(d)}"` : ''}>` +
+    `<b class="${d.red ? 'redday' : ''}">${+d.date.slice(8)}</b> ${sign(d.fasting.level)}<i>${esc(L(d.title))}</i><span class="vh">, ${esc(L(d.fasting.name))}</span></button>`;
+  const lv = chosen.fasting.level, box = `<div class="chosen ${lv}"><div><p>${esc(chosen.weekday[lang])}, ${short(sel)}</p><h3>${withFolk(chosen.observances.find(o => o.name === chosen.title))}</h3></div>` +
+    `<div><p class="rule">${sign(lv)}${esc(L(chosen.fasting.name))}</p><button type="button">${T[lang].whole}</button></div></div>`;
+  $('grid').innerHTML = `<div role="row">${T[lang].wd.map(w => `<span role="columnheader">${w}</span>`).join('')}</div>` + weeks.map(w => `<div role="row">${w.map(cell).join('')}</div>` +
+    (phone.matches && w.includes(chosen) ? `<div role="row"><div role="gridcell" aria-colspan="7">${box}</div></div>` : '')).join('');
+  $('chosen').innerHTML = phone.matches ? '' : box;
 }
 
 function drawRange() {
@@ -283,7 +315,7 @@ function drawRange() {
   for (const e of [$('from'), $('to')]) { e.setAttribute('aria-invalid', !good); good ? e.removeAttribute('aria-describedby') : e.setAttribute('aria-describedby', 'rangeError'); }
   $('ics').hidden = !good || window.top !== window.self; // downloads are blocked inside a frame
   const when = a.slice(0, 4) === b.slice(0, 4) ? short : long; // the year only when there are two
-  $('list').innerHTML = !good ? '' : C.range(a, b).map(d => `<div class="row"><time datetime="${d.date}" class="${d.red ? 'redday' : ''}">${T[lang].wd[(d.weekday.index + 6) % 7]}, ${when(d.date)}</time>` +
+  $('list').innerHTML = !good ? '' : C.range(a, b).map(d => `<div class="row"><span class="${d.red ? 'redday' : ''}">${dayLink(d.date, `${T[lang].wd[(d.weekday.index + 6) % 7]}, ${when(d.date)}`)}</span>` +
     `<em class="${d.fasting.level}">${T[lang].key[LEVELS.indexOf(d.fasting.level)]}</em><p>${d.observances.map(o => o.rank === 'great' ? `<b>${withFolk(o)}</b>` : withFolk(o)).join('; ')}</p></div>`).join('');
   save();
 }
@@ -292,18 +324,24 @@ function drawYear() {
   const y = data(year());
   $('sheets').innerHTML = [y.year, y.year + 1].filter(n => n <= C.MAX_YEAR).map(n => `<a href="print/?year=${n}">${n}</a>`).join(', ');
   $('feastsName').textContent = `${T[lang].feasts} ${y.year}`;
-  $('feasts').innerHTML = y.feasts.map(f => `<li class="${f.rank === 'great' ? 'g' : ''}"><time datetime="${f.date}">${short(f.date)}</time><span>${withFolk(f)}</span></li>`).join('');
+  $('feasts').innerHTML = y.feasts.map(f => `<li class="${f.rank === 'great' ? 'g' : ''}">${dayLink(f.date, short(f.date))}<span>${withFolk(f)}</span></li>`).join('');
   $('key').innerHTML = LEVELS.map((l, i) => `<li class="${l}">${sign(l)}${T[lang].key[i]}</li>`).join('');
 }
 
 function save() { try { sessionStorage.setItem('bgcal', JSON.stringify({ from: $('from').value, to: $('to').value })); } catch {} }
+
+// Says which years there are when the chosen one is not among them. The next day that is there takes the message away.
+function refuse(input) {
+  $('yearError').textContent = input ? T[lang].years : '';
+  for (const e of [$('year'), $('date')]) { e.setAttribute('aria-invalid', e === input); e === input ? e.setAttribute('aria-describedby', 'yearError') : e.removeAttribute('aria-describedby'); }
+}
 
 let drawn = '';
 function go(iso, force) {
   if (!ok(iso)) return;
   sel = iso;
   if (force || drawn !== year() + lang) { drawn = year() + lang; drawWheel(); drawYear(); }
-  $('year').value = year(); $('date').value = sel;
+  $('year').value = year(); $('date').value = sel; refuse();
   drawDay(); drawMonth();
   if (location.hash.slice(1) !== sel) try { history.replaceState(null, '', '#' + sel); } catch {}
 }
@@ -324,19 +362,40 @@ function jump(y, m) {
   go(`${pad(y, 4)}-${pad(m)}-${pad(Math.min(+sel.slice(8), last))}`);
 }
 
-$('wheel').addEventListener('click', e => { const i = e.target.dataset.i; if (i) go(data(year()).days[i].date); });
-const focusDay = () => { const b = $('grid').querySelector('[aria-selected=true]'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); };
-$('grid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { go(b.dataset.date); focusDay(); } });
-$('grid').addEventListener('keydown', e => {
-  const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
-  if (!n || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; // Alt or Cmd with an arrow is the browser's Back
-  const to = shift(e.target.dataset.date, n);
-  if (ok(to)) { e.preventDefault(); go(to); focusDay(); }
+// Does something that can make the page above longer or shorter, and keeps the element where it is in the window.
+function still(find, act) {
+  const y = find()?.getBoundingClientRect().top; act();
+  const e = find(); if (e && y !== undefined) scrollBy({ top: e.getBoundingClientRect().top - y, behavior: 'instant' });
+}
+const cellOf = iso => () => $('grid').querySelector(`[data-date="${iso}"]`);
+const showDay = () => { $('day').scrollIntoView(); $('title').focus({ preventScroll: true }); };
+$('wheel').addEventListener('click', e => {
+  const { i } = e.target.dataset, m = e.target.closest('.m');
+  if (i) still(() => $('wheel'), () => go(data(year()).days[i].date));
+  if (m) { jump(year(), +m.dataset.m); $('month').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
 });
+const choose = iso => {
+  still(cellOf(iso), () => go(iso));
+  const b = cellOf(iso)(); b.focus({ preventScroll: true });
+  if (phone.matches) $('grid').querySelector('.chosen').scrollIntoView({ block: 'nearest' });
+  b.scrollIntoView({ block: 'nearest' });
+};
+$('month').addEventListener('click', e => { const b = e.target.closest('.day'); if (b) choose(b.dataset.date); else if (e.target.closest('.chosen button')) showDay(); });
+$('grid').addEventListener('keydown', e => {
+  const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], from = e.target.dataset.date;
+  if (!n || !from || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; // Alt or Cmd with an arrow is the browser's Back
+  const to = shift(from, n);
+  if (ok(to)) { e.preventDefault(); choose(to); }
+});
+phone.addEventListener('change', drawMonth);
+$('prevDay').onclick = () => go(shift(sel, -1)); $('nextDay').onclick = () => go(shift(sel, 1));
 $('prevYear').onclick = () => jump(year() - 1, month()); $('nextYear').onclick = () => jump(year() + 1, month());
-$('prevMonth').onclick = () => jump(year(), month() - 1); $('nextMonth').onclick = () => jump(year(), month() + 1);
-$('year').onchange = e => { jump(+e.target.value, month()); e.target.value = year(); };
+const inMonth = n => still(() => $('monthName'), () => jump(year(), month() + n));
+$('prevMonth').onclick = () => inMonth(-1); $('nextMonth').onclick = () => inMonth(1);
+$('year').onchange = e => { const y = +e.target.value; ok(`${pad(y, 4)}-01-01`) ? jump(y, month()) : refuse(e.target); };
+// While a year is typed into the date, it is 2, 20 and 202 first. So the message waits until the field is left.
 $('date').onchange = e => go(e.target.value);
+$('date').onblur = e => { if (!e.target.value) e.target.value = sel; else if (!ok(e.target.value)) refuse(e.target); };
 $('today').onclick = () => go(todayIso());
 $('from').onchange = $('to').onchange = drawRange;
 const relang = l => { lang = l; setLang(); go(sel, true); drawRange(); };
@@ -347,7 +406,14 @@ $('ics').onclick = () => {
   const a = Object.assign(document.createElement('a'), { href: url, download: `calendar-${$('from').value}-${$('to').value}.ics` });
   a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-addEventListener('hashchange', () => go(location.hash.slice(1)));
+// The dates in the lists are links to their day. The address changes with them, so Back returns to the list.
+let follow = false;
+for (const id of ['list', 'feasts']) $(id).addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (a.hash === location.hash) { e.preventDefault(); showDay(); } else follow = true;
+});
+addEventListener('hashchange', () => { go(location.hash.slice(1)); if (follow) showDay(); follow = false; });
 
 // A shared day is ?day= in the address, because Facebook drops what is after a #. Here it becomes the # that the page keeps up to date.
 const address = new URL(location), shared = address.searchParams.get('day');

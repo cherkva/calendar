@@ -32,8 +32,8 @@
 /* These two stand in until the fonts arrive. They are as wide as the fonts, so that few lines break differently afterwards. */
 @font-face{font-family:"Sofia Sans Stand-in";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:98%;ascent-override:91.8%;descent-override:30.6%;line-gap-override:0%}
 @font-face{font-family:"Sofia Sans Extra Condensed Stand-in";src:local("Arial Bold"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto");font-weight:700;size-adjust:66%;ascent-override:136.4%;descent-override:45.5%;line-gap-override:0%}
-:root{color-scheme:light dark;--bg:#f3eae8;--ink:#1d1113;--field:#fff;--band:#a8161c;--focus:#0b57d0}
-@media(prefers-color-scheme:dark){:root{--bg:#240c0e;--ink:#fdf0ea;--field:#240c0e;--focus:#ffd27a}}
+:root{color-scheme:light dark;--bg:#f3eae8;--ink:#1d1113;--field:#fff;--band:#a8161c;--red:#a8161c;--focus:#0b57d0}
+@media(prefers-color-scheme:dark){:root{--bg:#240c0e;--ink:#fdf0ea;--field:#240c0e;--red:#ff8a80;--focus:#ffd27a}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif}
 h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
@@ -41,7 +41,9 @@ h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
 .tools{background:var(--band);color:#fff}
 .tools .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
 .tools a{color:#fff;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:3px}
+.tools nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#yearError{padding-block:0;font-weight:600}#yearError:not(:empty){padding-bottom:14px}#year[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--red)}
 button,input{font:600 1rem/1.2 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;min-height:44px;border-radius:4px;border:0;background:var(--field);color:var(--ink);padding:0 14px}
 button{cursor:pointer}
 .step{min-width:44px;padding:0;font-size:1.375rem;line-height:1}
@@ -95,6 +97,8 @@ noscript p{padding-block:24px}
 /* Icons: class="i i-print". They take the colour and the size of the text, and stay when a script changes the words beside them. */
 .i::before{content:"";display:inline-block;flex:none;width:1.125em;height:1.125em;margin-inline-end:.45em;vertical-align:-.19em;background:var(--ic,currentColor);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;forced-color-adjust:none}
 .i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 1h2v1h5V1h2v1H15v3.5H1V2h2.5zM1 6.5h14V15H1zM3.5 8.5v1.7h2V8.5zm3.5 0v1.7h2V8.5zm3.5 0v1.7h2V8.5zm-7 3v1.7h2v-1.7zm3.5 0v1.7h2v-1.7z'/%3E%3C/svg%3E")}
+.i-book{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.3 3.7Q4.5 1.8 .8 2.3V12.9Q4.5 12.4 7.3 14.3zM8.7 3.7Q11.5 1.8 15.2 2.3V12.9Q11.5 12.4 8.7 14.3z'/%3E%3C/svg%3E")}
+.i-church{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1 9V8a7 7 0 0 1 14 0v1h-4V8a3 3 0 0 0-6 0v1zM1 10h4v2.3H1zM11 10h4v2.3h-4zM1 13.3h4V16H1zM11 13.3h4V16h-4z'/%3E%3C/svg%3E")}
 .i-globe{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cellipse cx='8' cy='8' rx='2.8' ry='6.5'/%3E%3Cpath d='M1.5 8h13'/%3E%3C/g%3E%3C/svg%3E")}
 .i-print{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4 1h8v3.5H4zM2 5.5h12a1 1 0 0 1 1 1V12h-2V9.5H3V12H1V6.5a1 1 0 0 1 1-1zM4.2 10.7h7.6V15H4.2z'/%3E%3C/svg%3E")}
 .i-share{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.6' d='M12.3 3.2 3.7 8l8.6 4.8'/%3E%3Ccircle cx='12.5' cy='3.2' r='2.4'/%3E%3Ccircle cx='3.5' cy='8' r='2.4'/%3E%3Ccircle cx='12.5' cy='12.8' r='2.4'/%3E%3C/svg%3E")}
@@ -108,7 +112,7 @@ noscript p{padding-block:24px}
 .share li a,.share li button{display:flex;align-items:center;width:100%;min-height:44px;margin:0;padding:0 10px;border:0;border-radius:2px;background:none;color:inherit;font:600 1rem/1.2 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;text-decoration:none}
 .share li :hover{background:color-mix(in oklab,var(--ink) 9%,var(--field))}.share div :focus-visible{outline-color:var(--focus);outline-offset:-3px}.share [role=status]{padding-inline:10px;font-size:.9375rem;line-height:1.3}.share [role=status]:not(:empty){padding-block:4px 8px}
 .tools .share{margin-inline-end:auto}.tools .share a{color:inherit}
-@media(max-width:51.25em){.tools .share{margin-inline:auto 0}.share div{inset-inline:auto 0}}
+@media(max-width:51.25em){.tools nav{gap:0 14px}.tools nav .i::before{display:none}.tools .share{margin-inline:auto 0}.share div{inset-inline:auto 0}}
 
 @page{size:A4;margin:0}
 @media print{
@@ -120,7 +124,7 @@ noscript p{padding-block:24px}
 </head>
 <body>
 <div class="tools"><div class="in">
-  <a class="i i-calendar" href="../" data-en="Calendar">Календар</a>
+  <nav aria-label="Сайт" data-en-label="Site"><a class="i i-calendar" href="../" data-en="Calendar">Календар</a> <a class="i i-book" href="https://cherkva.org/typikon/" hreflang="bg" data-en="Typikon">Типик</a> <a class="i i-church" href="https://cherkva.org/" data-en="Cherkva">Черква</a></nav>
   <details class="share" id="share" hidden><summary class="i i-share" data-en="Share">Сподели</summary></details>
   <div class="bar">
     <button class="step" id="prevYear" aria-label="Предишна година" data-en-label="Previous year">‹</button>
@@ -129,7 +133,7 @@ noscript p{padding-block:24px}
     <button id="lang" class="i i-globe" lang="en">English</button>
     <button id="print" class="i i-print" data-en="Print or save as PDF">Отпечатай или запази като PDF</button>
   </div>
-</div></div>
+</div><p class="in" id="yearError" role="alert"></p></div>
 <main>
   <p class="in hint" data-en="One A4 page. For a file, choose “Save as PDF” instead of a printer.">Един лист А4. За файл изберете „Запазване като PDF“ вместо принтер.</p>
   <noscript><p class="in">Включете JavaScript, за да видите календара. <span lang="en">Turn on JavaScript to see the calendar.</span></p></noscript>
@@ -170,11 +174,17 @@ function setLang() {
   try { localStorage.setItem('lang', lang); } catch {}
   draw();
 }
-const go = y => { if (valid(y)) year = y; draw(); };
+// Says which years there are when the chosen one is not among them.
+const go = y => {
+  const good = valid(y); if (good) year = y;
+  $('yearError').textContent = good ? '' : lang === 'bg' ? `Календарът е за годините от ${C.MIN_YEAR} до ${C.MAX_YEAR}.` : `The calendar is for the years from ${C.MIN_YEAR} to ${C.MAX_YEAR}.`;
+  $('year').setAttribute('aria-invalid', !good); good ? $('year').removeAttribute('aria-describedby') : $('year').setAttribute('aria-describedby', 'yearError');
+  if (good) draw();
+};
 $('year').min = C.MIN_YEAR; $('year').max = C.MAX_YEAR;
 $('prevYear').onclick = () => go(year - 1); $('nextYear').onclick = () => go(year + 1);
 $('year').onchange = e => go(+e.target.value);
-$('lang').onclick = () => { lang = lang === 'bg' ? 'en' : 'bg'; setLang(); };
+$('lang').onclick = () => { lang = lang === 'bg' ? 'en' : 'bg'; setLang(); go(year); };
 $('print').onclick = () => document.fonts.ready.then(() => print());
 addEventListener('pageshow', e => { if (e.persisted && isLang(keptLang()) && keptLang() !== lang) { lang = keptLang(); setLang(); } }); // Back to a page kept in memory
 setLang();

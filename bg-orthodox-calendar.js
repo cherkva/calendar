@@ -1447,8 +1447,8 @@
     // The Typikon allows fish on these days. The calendar keeps oil, the stricter current practice.
     if (!old && level === 'oil' && (ctx.wd === 3 || ctx.wd === 5) &&
         (p === 'weekly-fast' || p === 'apostles-fast' || (p === 'nativity-fast' && ctx.md >= '11-22' && ctx.md <= '12-19'))) {
-      notes.push({ bg: 'Типикът (Приложение 13, т. г) разрешава риба в този ден.', en: 'The Typikon (Appendix 13, g) allows fish on this day.',
-        url: TYPIKON + 'appendix/13/#g' });
+      notes.push({ about: 'fasting', bg: 'Показваме по-строгата практика. Типикът разрешава и риба.', en: 'We show the stricter practice. The Typikon also allows fish.',
+        url: DECISIONS + '#fish-wednesday-friday' });
     }
     var main = null, best = -1, weight = { sunday: 6, movable: 2, memorial: 2, fixed: 1 };
     for (i = 0; i < list.length; i++) {

@@ -202,7 +202,7 @@ test('names corrected after checking them against other sources (see NAMES.md)',
 });
 
 test('days on which the Typikon allows fish but the calendar keeps oil carry a note', () => {
-  const noted = d => d.notes.some(n => n.en.startsWith('The Typikon'));
+  const noted = d => d.notes.some(n => n.about === 'fasting');
   for (const date of ['2026-01-14', '2026-06-10', '2026-12-02']) { // weekly, Apostles' and Nativity Fasts
     assert.equal(cal.day(date).fasting.level, 'oil', date);
     assert.ok(noted(cal.day(date)), date);

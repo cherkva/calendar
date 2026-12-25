@@ -45,8 +45,10 @@ html[lang=bg] .e,html[lang=en] .b{display:none}
 a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}header :focus-visible,footer :focus-visible{outline-color:#fff}
 header{background:var(--band);color:#fff}
-header .in{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+header .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:14px}
 header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-color:currentColor}
+header nav{display:flex;gap:20px;margin-inline-start:auto}
+@media(max-width:51.25em){header .in>a{flex:1 1 100%}header nav{margin-inline-start:0}}
 button{font:600 1rem/1.2 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#fff;color:#1d1113;cursor:pointer;flex:none}
 h1{font-size:clamp(2.5rem,6vw,4rem);line-height:1;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(1.875rem,4vw,2.5rem);line-height:1.05;font-weight:800;text-wrap:balance}
@@ -87,12 +89,15 @@ html[lang=en]{--c2:"In the Typikon";--c3:"In the Patriarchate's calendar";--c4:"
 /* Icons: class="i i-print". They take the colour and the size of the text, and stay when a script changes the words beside them. */
 .i::before{content:"";display:inline-block;flex:none;width:1.125em;height:1.125em;margin-inline-end:.45em;vertical-align:-.19em;background:var(--ic,currentColor);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;forced-color-adjust:none}
 .i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 1h2v1h5V1h2v1H15v3.5H1V2h2.5zM1 6.5h14V15H1zM3.5 8.5v1.7h2V8.5zm3.5 0v1.7h2V8.5zm3.5 0v1.7h2V8.5zm-7 3v1.7h2v-1.7zm3.5 0v1.7h2v-1.7z'/%3E%3C/svg%3E")}
+.i-book{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.3 3.7Q4.5 1.8 .8 2.3V12.9Q4.5 12.4 7.3 14.3zM8.7 3.7Q11.5 1.8 15.2 2.3V12.9Q11.5 12.4 8.7 14.3z'/%3E%3C/svg%3E")}
+.i-church{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1 9V8a7 7 0 0 1 14 0v1h-4V8a3 3 0 0 0-6 0v1zM1 10h4v2.3H1zM11 10h4v2.3h-4zM1 13.3h4V16H1zM11 13.3h4V16h-4z'/%3E%3C/svg%3E")}
 .i-globe{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cellipse cx='8' cy='8' rx='2.8' ry='6.5'/%3E%3Cpath d='M1.5 8h13'/%3E%3C/g%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
 <header><div class="in">
   <a class="i i-calendar" href="../"><span class="b" lang="bg">Български православен календар</span><span class="e" lang="en">Bulgarian Orthodox calendar</span></a>
+  <nav aria-label="Сайт"><a class="i i-book" href="https://cherkva.org/typikon/" hreflang="bg"><span class="b" lang="bg">Типик</span><span class="e" lang="en">Typikon</span></a> <a class="i i-church" href="https://cherkva.org/"><span class="b" lang="bg">Черква</span><span class="e" lang="en">Cherkva</span></a></nav>
   <button id="lang" class="i i-globe" type="button">English</button>
 </div></header>
 <main>
