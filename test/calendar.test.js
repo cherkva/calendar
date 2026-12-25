@@ -117,7 +117,7 @@ test('fixed feasts follow the old calendar until 20 December 1968', () => {
 test('the title is the great feast, else the Sunday, else the leading saint', () => {
   assert.equal(cal.day('2027-05-09').title.en, 'Thomas Sunday');
   assert.equal(cal.day('2027-08-15').title.en, 'Dormition of the Theotokos');
-  assert.equal(cal.day('2027-05-06').title.en, 'St George the Victorious');
+  assert.equal(cal.day('2026-05-06').title.en, 'St George the Victorious');
   assert.equal(cal.day('2027-05-17').title.en, 'St Nicholas of Sofia, New Martyr');
   assert.equal(cal.day('2027-04-30').title.en, 'Great Friday: the Passion of the Lord');
 });
@@ -239,7 +239,7 @@ test('St Ignatius is kept on Saturday when 20 December is a Sunday', () => {
   assert.ok(namesOn('1955-01-02').includes(IGNATIUS));
 });
 
-test('the days of Holy Week and Clean Monday come before the saint of the date', () => {
+test('the days of Holy Week, Bright Week and Clean Monday come before the saint of the date', () => {
   for (const [date, title] of [
     ['2026-04-06', 'Great Monday: Joseph the All-comely'],
     ['2015-04-06', 'Great Monday: Joseph the All-comely'],
@@ -247,11 +247,15 @@ test('the days of Holy Week and Clean Monday come before the saint of the date',
     ['1983-05-06', 'Great Friday: the Passion of the Lord'],
     ['2026-02-23', 'Great Lent begins (Clean Monday)'],
     ['2020-03-02', 'Great Lent begins (Clean Monday)'],
-    ['1931-04-07', 'Annunciation'] // 25 March old style, on Great Tuesday
+    ['1931-04-07', 'Annunciation'], // 25 March old style, on Great Tuesday
+    ['2027-05-06', 'Bright Thursday'],
+    ['2016-05-06', 'Bright Friday: the Life-giving Spring'],
+    ['2024-05-11', 'Bright Saturday'],
+    ['1915-04-07', 'Annunciation'] // 25 March old style, on Bright Wednesday
   ]) assert.equal(cal.day(date).title.en, title, date);
   for (const y of YEARS) {
     const p = Date.parse(cal.pascha(y));
-    for (const off of [-48, -6, -5, -4, -3, -2, -1]) {
+    for (const off of [-48, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]) {
       const d = days.get(new Date(p + off * 864e5).toISOString().slice(0, 10));
       assert.equal(d.observances.find(o => o.name === d.title).type, 'movable', d.date);
     }
@@ -260,6 +264,8 @@ test('the days of Holy Week and Clean Monday come before the saint of the date',
   assert.equal(cal.day('2026-08-01').title.en, cal.day('2026-08-01').observances.find(o => o.type === 'fixed' && !o.id).name.en);
   assert.ok(namesOn('2026-04-06').includes('Repose of St Methodius, Teacher of the Slavs'));
   assert.equal(cal.day('2026-04-06').rank, 'feast');
+  assert.equal(cal.day('2027-05-06').observances[1].name.en, 'St George the Victorious');
+  assert.equal(cal.day('2027-05-06').rank, 'great');
 });
 
 test('a feast whose service the Typikon moves carries a note on both days', () => {

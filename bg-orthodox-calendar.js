@@ -1436,8 +1436,8 @@
     var main = null, best = -1, weight = { sunday: 6, movable: 2, memorial: 2, fixed: 1 };
     for (i = 0; i < list.length; i++) {
       var o = list[i], w = (o.rank === 'great' ? 10 : o.rank === 'feast' ? 4 : 0) + (weight[o.type] || 0);
-      // As the Patriarchate prints it, Holy Week comes before any saint; only the Annunciation (old style) stands above it.
-      if (o.type === 'movable' && ctx.off >= -6 && ctx.off <= -1 && ctx.md !== '03-25') w = 20;
+      // As the Patriarchate prints it, Holy Week and Bright Week come before any saint; only the Annunciation (old style) stands above them.
+      if (o.type === 'movable' && ctx.off >= -6 && ctx.off <= 6 && ctx.md !== '03-25') w = 20;
       // Clean Monday gives way only to a great feast; the other fasts begin under the name of the day's saint.
       if (o.id === 'lent-begins') w = 9; else if (o.id && /-begins$/.test(o.id)) w = 0;
       if (w > best) { best = w; main = o; }

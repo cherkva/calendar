@@ -94,7 +94,7 @@ Known limits (the choices behind them are in [DECISIONS.md](DECISIONS.md)):
 - Two fish days (17 January 2014, 30 November 2022) and the Sunday order of early 2025 were printed once against the usual practice. They are stored as exceptions for those dates only.
 - Fixed feasts are old style before 20 December 1968, when the Bulgarian Church changed its calendar. For early years the dates are right, but the list of saints is today's.
 - When a feast falls on a day from which the Typikon moves its service, as St George did in 1983, the day carries a note with the Typikon's day. The Patriarchate may choose another. Old style days, which the Typikon of 1980 does not cover, have only a general note when St George falls on Pascha or the two days before it.
-- The title of a day is the first of these that it has: the day of Holy Week, a great feast, Clean Monday, the Sunday, the leading saint. On Clean Monday the Patriarchate prints the saint first.
+- The title of a day is the first of these that it has: the day of Holy Week or Bright Week, a great feast, Clean Monday, the Sunday, the leading saint. On Clean Monday the Patriarchate prints the saint first.
 - Input dates are always Gregorian. Bulgaria's own civil calendar was Julian until 1916; each day also shows its old-style date.
 
 ## Sources
