@@ -3,6 +3,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const cal = require('../bg-orthodox-calendar.js');
 const published = require('./published-2009-2026.json');
+const { spawnSync } = require('node:child_process');
+const { join } = require('node:path');
+const { pathToFileURL } = require('node:url');
 
 const YEARS = Array.from({ length: 18 }, (_, i) => 2009 + i);
 const days = new Map(YEARS.flatMap(y => cal.year(y).days).map(d => [d.date, d]));
@@ -36,6 +39,9 @@ test('movable days fall on the printed dates', () => {
     theodoreSaturday: 'theodore-saturday', lifegivingSpring: 'bright-friday', sophia: 'sophia', leavePascha: 'leave-pascha',
     leaveAscension: 'leave-ascension', leavePentecost: 'leave-pentecost', goodFriday: 'great-friday', brightWednesday: 'bright-wednesday'
   };
+  // Memorial days are compared below, St Ignatius in a test of his own.
+  assert.deepEqual(Object.keys(published.movable).filter(k => !ids[k]).sort(), ['ignatius', 'memorial', 'stGeorge']);
+  assert.deepEqual(published.movable.stGeorge, [...days.values()].filter(d => d.observances.some(o => o.name.en === 'St George the Victorious')).map(d => d.date));
   for (const [key, id] of Object.entries(ids)) {
     const ours = new Set(datesWith(id));
     assert.deepEqual(published.movable[key].filter(d => !ours.has(d)), [], key);
@@ -88,7 +94,7 @@ test('fast periods agree with the day-by-day result, past and future, in both ca
 });
 
 test('every supported year computes; only great feasts leave a Sunday untitled', () => {
-  for (let y = cal.MIN_YEAR; y <= cal.MAX_YEAR; y += 7) {
+  for (let y = cal.MIN_YEAR; y <= cal.MAX_YEAR; y++) {
     for (const calendar of ['auto', 'new', 'old']) {
       for (const d of cal.range(`${y}-01-01`, `${y}-12-31`, { calendar })) {
         if (d.weekday.index !== 0) continue;
@@ -294,4 +300,139 @@ test('a feast whose service the Typikon moves carries a note on both days', () =
   }
   // The old calendar has no Typikon rules here, only the general warning for St George.
   assert.deepEqual(cal.year(1950).days.flatMap(d => d.notes.filter(n => n.url)), []);
+});
+
+test('every level and period of fasting, day by day in 2027 and 2028', () => {
+  const at = date => { const f = cal.day(date).fasting; return `${f.level} ${f.period ? f.period.id : '-'}`; };
+  for (const [from, to, expected] of [
+    ['2027-01-05', '2027-01-05', 'strict one-day-fast'], ['2027-01-06', '2027-01-06', 'none -'],
+    ['2027-01-13', '2027-01-13', 'oil weekly-fast'], ['2027-02-22', '2027-02-27', 'none publican-week'],
+    ['2027-03-08', '2027-03-14', 'dairy cheesefare-week'], ['2027-03-15', '2027-03-19', 'strict great-lent'],
+    ['2027-03-20', '2027-03-24', 'oil great-lent'], ['2027-03-25', '2027-03-25', 'fish great-lent'],
+    ['2027-03-26', '2027-04-24', 'oil great-lent'], ['2027-04-25', '2027-04-25', 'fish great-lent'],
+    ['2027-04-26', '2027-04-29', 'strict holy-week'], ['2027-04-30', '2027-04-30', 'abstain holy-week'],
+    ['2027-05-01', '2027-05-01', 'strict holy-week'], ['2027-05-02', '2027-05-08', 'none bright-week'],
+    ['2027-06-21', '2027-06-26', 'none pentecost-week'], ['2027-06-28', '2027-06-28', 'fish apostles-fast'],
+    ['2028-06-14', '2028-06-14', 'oil apostles-fast'], ['2028-06-15', '2028-06-15', 'fish apostles-fast'],
+    ['2027-08-01', '2027-08-05', 'oil dormition-fast'], ['2027-08-06', '2027-08-06', 'fish dormition-fast'],
+    ['2027-08-07', '2027-08-14', 'oil dormition-fast'], ['2027-08-29', '2027-08-29', 'oil one-day-fast'],
+    ['2027-09-14', '2027-09-14', 'strict one-day-fast'], ['2027-11-15', '2027-11-20', 'oil nativity-fast'],
+    ['2027-11-21', '2027-11-23', 'fish nativity-fast'], ['2027-11-24', '2027-11-24', 'oil nativity-fast'],
+    ['2028-12-06', '2028-12-06', 'fish nativity-fast'], ['2027-12-20', '2027-12-24', 'oil nativity-fast'],
+    ['2027-12-25', '2028-01-04', 'none nativity-days'],
+    ['1950-04-07', '1950-04-07', 'abstain holy-week'], ['1931-04-07', '1931-04-07', 'oil holy-week'] // the Annunciation, old style
+  ]) for (const d of cal.range(from, to)) assert.equal(at(d.date), expected, d.date);
+});
+
+test('fasts() lists what begins in the year, in order, and leaves no fasting period out', () => {
+  const nativity = y => cal.fasts(y).filter(f => f.id === 'nativity-days').map(f => `${f.start} ${f.end}`);
+  assert.deepEqual(nativity(1583), ['1583-01-04 1583-01-14']);
+  assert.deepEqual(nativity(1967), ['1967-01-07 1967-01-17']);
+  assert.deepEqual(nativity(1968), ['1968-01-07 1968-01-17', '1968-12-25 1969-01-04']);
+  assert.deepEqual(nativity(2799), ['2799-12-25 2800-01-04']);
+  for (const calendar of ['auto', 'old', 'new']) {
+    for (const y of [1583, 1700, 1916, 1967, 1968, 2024, 2027, 2515, 2798]) {
+      const fasts = [...(y > cal.MIN_YEAR ? cal.fasts(y - 1, { calendar }) : []), ...cal.fasts(y, { calendar })];
+      const own = cal.fasts(y, { calendar }).map(f => f.start);
+      assert.deepEqual(own, own.slice().sort());
+      assert.ok(own.every(s => s.startsWith(`${y}-`)), `${calendar} ${y}`);
+      const missing = cal.year(y, { calendar }).days.filter(d => d.fasting.period && !['weekly-fast', 'one-day-fast'].includes(d.fasting.period.id) &&
+        !fasts.some(f => f.start <= d.date && d.date <= f.end)).map(d => d.date);
+      // The first supported year begins inside a fast of the year before it.
+      assert.deepEqual(missing.filter(d => d > '1583-01-04'), [], `${calendar} ${y}`);
+    }
+  }
+});
+
+test('a rank belongs to its saint: 26 February has a star only since St Seraphim is there', () => {
+  for (const date of ['1968-03-10', '1983-02-26', '2016-02-26']) {
+    const d = cal.day(date);
+    assert.equal(d.observances.find(o => o.name.en === 'St Porphyrius, Bishop of Gaza').rank, undefined, date);
+    assert.equal(d.rank, 'ordinary', date);
+  }
+  assert.equal(cal.day('2024-02-26').rank, 'feast');
+  assert.equal(cal.day('2024-02-26').title.en, 'St Seraphim of Sofia the Wonderworker');
+});
+
+test('the Sundays of the Fathers and after Theophany are named every year', () => {
+  for (let y = cal.MIN_YEAR; y <= cal.MAX_YEAR; y++) {
+    for (const calendar of ['old', 'new']) {
+      for (const d of [...cal.range(`${y}-01-07`, `${y}-02-02`, { calendar }), ...cal.range(`${y}-07-13`, `${y}-08-08`, { calendar }), ...cal.range(`${y}-10-11`, `${y}-11-06`, { calendar })]) {
+        const md = (calendar === 'old' ? d.julianDate : d.date).slice(5), en = d.weekday.index ? '' : d.observances[0].name.en;
+        if (!en) continue;
+        assert.equal(/Sunday after Theophany/.test(en), md >= '01-07' && md <= '01-13', `${calendar} ${d.date}`);
+        assert.equal(/Fathers of the Six/.test(en), md >= '07-13' && md <= '07-19', `${calendar} ${d.date}`);
+        assert.equal(/Fathers of the Seventh/.test(en), md >= '10-11' && md <= '10-17', `${calendar} ${d.date}`);
+      }
+    }
+  }
+  assert.equal(cal.day('2515-07-14').title.bg, '2 Неделя след Петдесетница – на Всички български светии и на св. Отци от шестте вселенски събора');
+  assert.equal(cal.day('1915-01-24').title.en, 'Sunday of the Publican and the Pharisee. Sunday after Theophany');
+  assert.ok(cal.feasts(2024).some(f => f.date === '2024-01-28'));
+});
+
+test('Sts Methodius and Cyril in Holy Week or on Pascha carry a note', () => {
+  const noted = date => cal.day(date).notes.some(n => /^The feast of Sts Methodius and Cyril/.test(n.en));
+  for (const date of ['2515-05-11', '2583-05-11', '2610-05-11', '2705-05-11', '2724-05-11']) assert.ok(noted(date), date);
+  for (const date of ['2027-05-11', '2024-05-11']) assert.ok(!noted(date), date);
+});
+
+test('national days before 1916 are on the old civil dates', () => {
+  const on = (y, en) => cal.year(y).days.filter(d => d.observances.some(o => o.type === 'civil' && o.name.en.startsWith(en))).map(d => d.date);
+  assert.deepEqual([1896, 1905, 1916, 1917].flatMap(y => on(y, 'Liberation')), ['1896-03-02', '1905-03-04', '1916-03-03', '1917-03-03']);
+  assert.deepEqual([1885, 1905, 1916, 1917].flatMap(y => on(y, 'Day of the Bulgarian')), ['1885-05-23', '1905-05-24', '1916-05-24', '1917-05-24']);
+});
+
+test('the rule tables say where each folk name, note and start year belongs', () => {
+  const at = md => cal.fixedFeasts().find(f => f.date === md);
+  assert.deepEqual(at('01-01').names.map(n => !!n.folk), [false, true, false, false]);
+  assert.equal(at('01-05').note.folk.bg, 'Водици');
+  assert.equal(at('12-24').note.folk.bg, 'Бъдни вечер');
+  assert.deepEqual(at('02-09').note, { type: 'leavetaking', bg: 'Отдание на Сретение', en: 'Leave-taking of the Meeting' });
+  for (const f of cal.fixedFeasts()) assert.equal([...f.names, f.note || {}].filter(n => n.folk).length, f.folk ? 1 : 0, f.date);
+  const rules = cal.movableFeasts().map(f => f.id);
+  for (const y of [2024, 2027]) for (const f of cal.feasts(y)) if (f.movable && f.id && !/^(memorial-archangels|before|after|forefathers|lepers|jericho|zacchaeus|lawyer|talents|canaanite|pentecost14)/.test(f.id)) assert.ok(rules.includes(f.id), f.id);
+  assert.ok(rules.includes('eve-apostles'));
+  assert.throws(() => { cal.fastingLevels[0].name.bg = ''; }, TypeError);
+});
+
+test('dates and calendars of a wrong type are refused', () => {
+  for (const bad of [['2027-05-02'], 20270502, null]) assert.throws(() => cal.day(bad), TypeError);
+  for (const calendar of ['', null, false]) assert.throws(() => cal.day('2027-01-01', { calendar }), TypeError);
+  assert.equal(cal.day('2027-01-01', { calendar: undefined }).calendar, 'new');
+});
+
+test('iCalendar output in English, with notes and escaped characters', () => {
+  const plain = cal.toICS([cal.day('1983-05-06')], { lang: 'en' }).replace(/\r\n /g, '');
+  assert.ok(plain.includes('SUMMARY:Great Friday: the Passion of the Lord'));
+  assert.ok(plain.includes('St George the Victorious) is held on Monday 9 May'));
+  assert.ok(plain.includes('https://cherkva.org/calendar/decisions/#moved-feasts'));
+  assert.ok(plain.includes("St George the Victorious (Gergyovden\\, St George's Day)\\n"));
+  assert.ok(plain.includes('Complete abstention from food (Holy Week)'));
+  const odd = { ...cal.day('2027-05-02'), title: { bg: 'a;b\\c,d', en: 'a;b\\c,d' } };
+  assert.ok(cal.toICS([odd]).includes('SUMMARY:a\\;b\\\\c\\,d\r\n'));
+});
+
+test('the command line tool', () => {
+  const cli = (...args) => spawnSync(process.execPath, [join(__dirname, '../cli.js'), ...args], { encoding: 'utf8' });
+  assert.match(cli('2027', '--lang', 'en').stdout, /^Pascha: 2 May 2027\n/);
+  assert.equal(JSON.parse(cli('2027-05-02', '--json').stdout).title.en, 'Pascha: the Resurrection of Christ');
+  assert.match(cli('2027-05', '--ics').stdout, /^BEGIN:VCALENDAR\r\n/);
+  const rules = cli('feasts', '--lang=en').stdout;
+  assert.ok(rules.includes("St Basil the Great (Vasilovden, St Basil's Day); St Emmelia"));
+  assert.ok(rules.includes('Eve of the Nativity of Christ (Badni Vecher, Christmas Eve)'));
+  assert.ok(rules.includes('Synaxis of the Martyrs of Dorostol [2017+]'));
+  for (const bad of [['2027', '--json=false'], ['--help=no'], ['2027', '--lang', 'de'], ['2027', '--calendar='], ['1 May']]) {
+    const r = cli(...bad);
+    assert.equal(r.status, 2, bad.join(' '));
+    assert.equal(r.stdout, '');
+  }
+});
+
+test('import works with a default and with every name', () => {
+  const url = JSON.stringify(pathToFileURL(join(__dirname, '../bg-orthodox-calendar.js')).href);
+  const names = Object.keys(cal);
+  const code = `import cal, { ${names.join(', ')} } from ${url}; console.log([${names.join(', ')}].every((v, i) => v === cal[${JSON.stringify(names)}[i]]));`;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' });
+  assert.equal(r.stdout, 'true\n', r.stderr);
 });

@@ -136,7 +136,7 @@
     '04-21': ['', 'Св. свещеномъченици Януарий и Теодор в Пергия'],
     '04-22': ['', 'Преп. Теодор Сикеот|Преп. Виталий'],
     '04-23': ['', 'Св. мъченица Александра|Св. мъченик Лазар Български'],
-    '04-24': ['', 'Св. мъченик Сава Стратилат Римски и 70 войни с него'],
+    '04-24': ['', 'Св. мъченик Сава Стратилат Римски и 70 воини с него'],
     '04-25': ['P', 'Св. апостол и евангелист Марк'],
     '04-26': ['', 'Св. свещеномъченик Василий, епископ Амасийски'],
     '04-27': ['', 'Св. свещеномъченик Симеон, брат Господен по плът'],
@@ -219,7 +219,7 @@
     '07-13': ['', 'Събор на св. архангел Гавриил|Преп. Стефан Саваит'],
     '07-14': ['', 'Св. апостол Акила|Преп. Никодим Светогорец'],
     '07-15': ['P', 'Св. мъченици Кирик и Юлита|Св. равноапостолен велик княз Владимир'],
-    '07-16': ['', 'Св. свещеномъченик Атиноген, епископ Севастийски, и 10-те му ученици|Св. мъченица Юлия девица|Св. мъченик Йоан Търновски|Събор на св. свещеномъченици Николаос Хеше и синът му Хабиб@2025'],
+    '07-16': ['', 'Св. свещеномъченик Атиноген, епископ Севастийски, и 10-те му ученици|Св. мъченица Юлия девица|Св. мъченик Йоан Търновски|Събор на св. свещеномъченици Николаос Хеше и сина му Хабиб@2025'],
     '07-17': ['P', 'Св. великомъченица Марина'],
     '07-18': ['', 'Св. мъченик Иакинт в Амастрида|Св. мъченик Емилиан Доростолски|Преп. Гавриилия@2025'],
     '07-19': ['', 'Преп. Макрина|Преп. Дий'],
@@ -256,7 +256,7 @@
     '08-19': ['', 'Св. мъченик Андрей Стратилат и с него 2593 мъченици|Преп. Теофан Атонски Нови'],
     '08-20': ['', 'Св. пророк Самуил|Св. 37 мъченици Пловдивски'],
     '08-21': ['', 'Св. апостол Тадей|Св. мъченици Васа Хелеспонтска и Васа Солунска|Св. свещеномъченик Симеон Самоковски'],
-    '08-22': ['', 'Св. мъченик Агатоник, Зотик и Теопрепий и други|Св. мъченица Евлалия девица|Преп. Антуса'],
+    '08-22': ['', 'Св. мъченици Агатоник, Зотик, Теопрепий и други|Св. мъченица Евлалия девица|Преп. Антуса'],
     '08-23': ['', 'Св. мъченик Луп|Св. Ириней, епископ Лионски|Преп. Флорентий'],
     '08-24': ['', 'Св. свещеномъченик Евтих|Преп. Георги Лимниот|Св. мъченик Татион|Св. Козма Етолийски@2016|Св. Дионисий Егински@2022'],
     '08-25': ['', 'Възвръщане честните мощи на св. апостол Вартоломей|Св. апостол Тит'],
@@ -434,7 +434,7 @@
     '02-09': 'Martyr Nicephorus',
     '02-10': 'Hieromartyr Haralambos the Wonderworker|Martyr Valentina',
     '02-11': 'Hieromartyr Blaise (Vlasiy), Bishop of Sebaste|Martyr George the New of Sofia',
-    '02-12': 'St Meletius, Archbishop of Antioch|St Antony, Patriarch of Constantinople',
+    '02-12': 'St Meletius, Archbishop of Antioch|St Anthony, Patriarch of Constantinople',
     '02-13': 'St Martinian|St Eulogius, Archbishop of Alexandria|Sts Zoe and Photina',
     '02-14': 'Repose of St Cyril, Teacher of the Slavs|St Auxentius',
     '02-15': 'Apostle Onesimus|St Eusebius of Syria',
@@ -566,7 +566,7 @@
     '06-20': 'St Naum of Ohrid|Hieromartyr Methodius, Bishop of Patara|St Callistus, Patriarch of Constantinople',
     '06-21': 'Martyr Julian of Tarsus|Hieromartyr Terence, Bishop of Iconium|Sts Julius the Presbyter and Julian the Deacon',
     '06-22': 'Hieromartyr Eusebius, Bishop of Samosata|Martyrs Zeno and Zenas|Martyrs Galacteon and Juliana',
-    '06-23': 'Martyr Agrippina|Sts Antony and Joannicius',
+    '06-23': 'Martyr Agrippina|Sts Anthony and Joannicius',
     '06-24': 'Nativity of St John the Baptist|St Nicetas, Bishop of Remesiana',
     '06-25': 'Venerable Martyr Procopius of Varna|Venerable Martyr Febronia|St Dionysius of Athos',
     '06-26': 'St David of Thessalonica|St David of Bulgaria',
@@ -808,12 +808,14 @@
     '12-31': ['leavetaking', 'Отдание на Рождество Христово', 'Leave-taking of the Nativity of Christ']
   };
 
-  // National days printed in the calendar. Always civil (Gregorian) dates.
+  // National days printed in the calendar, by civil date: [first year, Bulgarian, English].
   var CIVIL = {
     '01-01': [1917, 'Нова година', 'New Year'],
     '03-03': [1879, 'Ден на Освобождението на България', 'Liberation Day, national holiday'],
     '05-24': [1879, 'Ден на българската азбука, просвета и култура и на славянската книжовност', 'Day of the Bulgarian Alphabet, Education and Culture']
   };
+  // Bulgaria's civil calendar was Julian until 31 March 1916, the day before 14 April. Until then these days had their old dates.
+  var CIVIL_JULIAN = { '02-19': '03-03', '05-11': '05-24' };
 
   // Movable days: [days from Pascha, id, kind, Bulgarian, English, [folk name, its English]].
   // Kind: great | feast | memorial | day | leavetaking | eve.
@@ -855,6 +857,11 @@
     [70, 'dorostol-martyrs', 'day', 'Събор на светите Доростолски мъченици', 'Synaxis of the Martyrs of Dorostol']
   ];
   var MOVABLE_SINCE = { 'dorostol-martyrs': 2017 };
+  // The Apostles' Fast begins only when 57 days after Pascha is not later than 28 June, so describe() adds these two itself.
+  var APOSTLES = [
+    [56, 'eve-apostles', 'eve', 'Петрови заговезни', "Last non-fast day before the Apostles' Fast"],
+    [57, 'apostles-begins', 'day', 'Начало на Петровия пост', "Apostles' Fast begins"]
+  ];
 
   // Sundays of the Triodion and Pentecostarion: [days from Pascha, id, rank, Bulgarian, English, [folk name, its English]].
   var PASCHAL_SUNDAYS = [
@@ -948,7 +955,7 @@
     if (input && typeof input.getFullYear === 'function') {
       y = input.getFullYear(); m = input.getMonth() + 1; d = input.getDate();
     } else {
-      var t = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input);
+      var t = typeof input === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(input);
       if (!t) throw new TypeError('Date must look like 2027-05-02, got ' + input);
       y = +t[1]; m = +t[2]; d = +t[3];
     }
@@ -969,9 +976,9 @@
   }
 
   // The Bulgarian Church moved its fixed feasts to the new calendar on 20 December 1968 (7 December old style).
-  var REFORM = toJdn(1968, 12, 20);
+  var REFORM = toJdn(1968, 12, 20), CIVIL_REFORM = toJdn(1916, 4, 14);
   function isOld(jdn, opts) {
-    var c = (opts && opts.calendar) || 'auto';
+    var c = opts && opts.calendar !== undefined ? opts.calendar : 'auto';
     if (c === 'new') return false;
     if (c === 'old') return true;
     if (c !== 'auto') throw new TypeError("calendar must be 'auto', 'new' or 'old', got " + c);
@@ -981,17 +988,20 @@
   // -------------------------------------------------------------- rules ---
 
   function sunday(ctx) {
-    var off = ctx.off, md = ctx.md, i;
+    var off = ctx.off, md = ctx.md, councils = md >= '07-13' && md <= '07-19', i;
     for (i = 0; i < PASCHAL_SUNDAYS.length; i++) {
       if (PASCHAL_SUNDAYS[i][0] === off) {
-        var s = PASCHAL_SUNDAYS[i];
-        return { id: s[1], rank: s[2], bg: s[3], en: s[4], folk: s[5] };
+        var s = PASCHAL_SUNDAYS[i], bg = '', en = '';
+        // An early or late Pascha can bring two Sundays together; then the name has both.
+        if (off === 63 && councils) { bg = ' и на св. Отци от шестте вселенски събора'; en = ' and of the Fathers of the Six Ecumenical Councils'; }
+        if (off === -70 && md >= '01-07' && md <= '01-13') { bg = '. Неделя след Богоявление'; en = '. Sunday after Theophany'; }
+        return { id: s[1], rank: s[2], bg: s[3] + bg, en: s[4] + en, folk: s[5] };
       }
     }
     if (off === 0) return null;
     if (off > 63 && md < '09-07') {
-      var n = (off - 49) / 7, councils = md >= '07-13' && md <= '07-19';
-      return { id: 'pentecost' + n, bg: n + ' Неделя след Петдесетница' + (councils ? ' – на св. Отци от шестте Вселенски събора' : ''),
+      var n = (off - 49) / 7;
+      return { id: 'pentecost' + n, bg: n + ' Неделя след Петдесетница' + (councils ? ' – на св. Отци от шестте вселенски събора' : ''),
         en: 'Sunday ' + n + ' after Pentecost' + (councils ? ': Fathers of the Six Ecumenical Councils' : '') };
     }
     if (off < 0 && md >= '01-14' && md < '04-01') return beforeTriodion(ctx);
@@ -1001,7 +1011,7 @@
       ['09-07', '09-13', 'beforeCross', 'Неделя преди Въздвижение', 'Sunday before the Exaltation'],
       ['09-15', '09-21', 'afterCross', 'Неделя след Въздвижение', 'Sunday after the Exaltation'],
       ['09-22', '09-28', 1], ['09-29', '10-05', 2], ['10-06', '10-10', 3],
-      ['10-11', '10-17', 4, 'на св. Отци от Седмия Вселенски събор', 'Fathers of the Seventh Ecumenical Council'],
+      ['10-11', '10-17', 4, 'на св. Отци от Седмия вселенски събор', 'Fathers of the Seventh Ecumenical Council'],
       ['10-18', '10-19', 3], ['10-20', '10-26', 6], ['10-27', '10-29', 7], ['10-30', '11-05', 5], ['11-06', '11-09', 7],
       ['11-10', '11-16', 8], ['11-17', '11-23', 9], ['11-24', '11-30', 13], ['12-01', '12-03', 14], ['12-04', '12-10', 10],
       ['12-11', '12-17', 'forefathers', '11 Неделя след Неделя подир Въздвижение – на св. Праотци', 'Sunday of the Holy Forefathers'],
@@ -1366,6 +1376,7 @@
     // When 20 December is a Sunday, St Ignatius is kept the day before (Typikon p. 147, and the calendars of 2015, 2020 and 2026).
     var ignatius = !old && (ctx.md === '12-20' && ctx.wd === 0 ? 'moved' : ctx.md === '12-19' && ctx.wd === 6 ? 'here' : '');
     if (ignatius === 'moved') { saints = saints.slice(1); rank = ''; }
+    if (g.y < (saints[0].since || 0)) rank = ''; // the rank belongs to the first saint
     if (rank === 'G') ctx.rank = 'great'; else if (rank === 'P') ctx.rank = 'feast';
 
     if (ctx.wd === 0) {
@@ -1390,9 +1401,10 @@
         add('eve', names(eves[e][1], eves[e][2]), { id: eves[e][0] });
       }
     }
-    if (ctx.off === 56 && ctx.md < '06-28') add('eve', names('Петрови заговезни', "Last non-fast day before the Apostles' Fast"), { id: 'eve-apostles' });
     var starts = { '08-01': ['dormition-begins', 'Начало на Богородичния пост', 'Dormition Fast begins'], '11-15': ['nativity-begins', 'Начало на Рождественския пост', 'Nativity Fast begins'] };
-    if (ctx.off === 57 && ctx.md <= '06-28') add('movable', names('Начало на Петровия пост', "Apostles' Fast begins"), { id: 'apostles-begins' });
+    APOSTLES.forEach(function (r) {
+      if (r[0] === ctx.off && ctx.md <= (r[0] === 56 ? '06-27' : '06-28')) add(r[2] === 'eve' ? 'eve' : 'movable', names(r[3], r[4]), { id: r[1] });
+    });
     if (starts[ctx.md]) add('fixed', names(starts[ctx.md][1], starts[ctx.md][2]), { id: starts[ctx.md][0] });
 
     var folk = FOLK[old && ctx.md === '04-23' ? '05-06' : (old && ctx.md === '05-06') || ignatius === 'moved' ? '' : ctx.md], first = true;
@@ -1405,7 +1417,7 @@
     if (ignatius === 'here') add('fixed', fixedNames('12-20')[0], { rank: 'feast', folk: names(FOLK['12-20'][0], FOLK['12-20'][1]) });
     var n = FIXED_NOTES[ctx.md];
     if (n) add(n[0], names(n[1], n[2]), { folk: folkAt('note') });
-    var civ = CIVIL[mdOf(g)];
+    var civ = CIVIL[jdn < CIVIL_REFORM ? CIVIL_JULIAN[mdOf(j)] : mdOf(g)];
     if (civ && g.y >= civ[0]) add('civil', names(civ[1], civ[2]));
 
     for (i = 0; i < list.length; i++) {
@@ -1421,7 +1433,12 @@
           url: DECISIONS + '#st-ignatius' });
     }
     if (!old) notes = notes.concat(movedNotes(ctx, g.y));
-    else if (ctx.off >= -2 && ctx.off <= 0 && saints[0].bg.indexOf('Георги Победоносец') > 0) {
+    // From 2515 on Pascha can be as late as 14 May. The Typikon has no case for that.
+    if (!old && ctx.md === '05-11' && ctx.off >= -6 && ctx.off <= 0) {
+      notes.push(names('Празникът на св. Методий и Кирил съвпада със Страстната седмица или с Великден. Типикът не предвижда такъв случай – проверете календара на Патриаршията.',
+        'The feast of Sts Methodius and Cyril falls in Holy Week or on Pascha. The Typikon has no case for this, so check the Patriarchate\'s own calendar.'));
+    }
+    if (old && ctx.off >= -2 && ctx.off <= 0 && saints[0].bg.indexOf('Георги Победоносец') > 0) {
       notes.push(names('Гергьовден съвпада с Великден или с двата дни преди него; службата може да бъде преместена – проверете календара на Патриаршията.',
         'St George falls on Pascha or the two days before it; the service may be moved, so check the Patriarchate\'s own calendar.'));
     }
@@ -1490,7 +1507,7 @@
     days.forEach(function (d) {
       var greatFixed = d.observances.some(function (o) { return o.type === 'fixed' && o.rank === 'great'; });
       d.observances.forEach(function (o) {
-        var paschal = o.type === 'sunday' && !/^(cross|pentecost\d)/.test(o.id);
+        var paschal = o.type === 'sunday' && (!/^(cross|pentecost\d)/.test(o.id) || (/^pentecost\d/.test(o.id) && d.daysFromPascha < 0));
         // The last condition keeps St Basil (Василовден), who shares 1 January with the Circumcision.
         if (o.rank === 'great' || o.type === 'movable' || o.type === 'memorial' || paschal || (greatFixed && o.folk)) {
           var f = { date: d.date, weekday: d.weekday, movable: o.type !== 'fixed', name: o.name };
@@ -1528,20 +1545,29 @@
     var end = toJdn(c.y, 12, 24, old);
     if (old && !isOld(end, opts)) end = toJdn(c.y, 12, 24);
     add('nativity-fast', start, end);
-    add('nativity-days', end + 1, end + 11);
-    return out;
+    // Under the old calendar these days begin in January, so 1968 has them twice.
+    [toJdn(+y - 1, 12, 25, true), toJdn(+y, 12, 25)].forEach(function (n, i) {
+      if (isOld(n, opts) === !i) add('nativity-days', n, n + 10);
+    });
+    return out.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
   }
 
   // The rule tables themselves: every fixed and every movable commemoration.
   function fixedFeasts() {
     return Object.keys(FIXED).sort().map(function (md) {
       var r = FIXED[md][0], o = { date: md, rank: r === 'G' ? 'great' : r === 'P' ? 'feast' : 'ordinary', names: [] };
-      fixedNames(md).forEach(function (n) {
+      var folk = FOLK[md] && names(FOLK[md][0], FOLK[md][1]), place = folk && (FOLK[md][2] || 0), note = FIXED_NOTES[md];
+      fixedNames(md).forEach(function (n, i) {
         var copy = names(n.bg, n.en);
         if (n.since) copy.since = n.since;
+        if (place === i) copy.folk = folk;
         o.names.push(copy);
       });
-      if (FOLK[md]) o.folk = names(FOLK[md][0], FOLK[md][1]);
+      if (note) {
+        o.note = { type: note[0], bg: note[1], en: note[2] };
+        if (place === 'note') o.note.folk = folk;
+      }
+      if (folk) o.folk = folk;
       return o;
     });
   }
@@ -1552,7 +1578,7 @@
       if (MOVABLE_SINCE[r[1]]) o.since = MOVABLE_SINCE[r[1]];
       return o;
     }
-    return MOVABLE.map(function (r) {
+    return MOVABLE.concat(APOSTLES).map(function (r) {
       var ranked = r[2] === 'great' || r[2] === 'feast';
       return row(r, ranked || r[2] === 'day' ? 'movable' : r[2], ranked ? r[2] : '');
     }).concat(PASCHAL_SUNDAYS.map(function (r) { return row(r, 'sunday', r[2]); }))
@@ -1578,7 +1604,8 @@
     days.forEach(function (d) {
       var stamp = d.date.replace(/-/g, ''), next = isoOf(parse(d.date) + 1).replace(/-/g, '');
       var body = [text(d.fasting.name) + (d.fasting.period ? ' (' + text(d.fasting.period.name) + ')' : '')]
-        .concat(d.observances.map(function (x) { return text(x.name) + (x.folk ? ' (' + text(x.folk) + ')' : ''); }));
+        .concat(d.observances.map(function (x) { return text(x.name) + (x.folk ? ' (' + text(x.folk) + ')' : ''); }))
+        .concat(d.notes.map(function (n) { return text(n) + (n.url ? ' ' + n.url : ''); }));
       L.push('BEGIN:VEVENT', 'UID:' + d.date + '@bg-orthodox-calendar', 'DTSTAMP:' + stamp + 'T000000Z', 'DTSTART;VALUE=DATE:' + stamp,
         'DTEND;VALUE=DATE:' + next, 'SUMMARY:' + esc(text(d.title)), 'DESCRIPTION:' + esc(body.join('\n')), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     });
@@ -1589,7 +1616,10 @@
   return {
     day: day, range: range, year: year, pascha: pascha, feasts: feasts, fasts: fasts,
     fixedFeasts: fixedFeasts, movableFeasts: movableFeasts, toICS: toICS,
-    fastingLevels: LEVEL_ORDER.map(function (id) { return { id: id, name: names(LEVELS[id][0], LEVELS[id][1]) }; }),
+    fastingLevels: Object.freeze(LEVEL_ORDER.map(function (id) { return Object.freeze({ id: id, name: Object.freeze(names(LEVELS[id][0], LEVELS[id][1])) }); })),
     MIN_YEAR: MIN_YEAR, MAX_YEAR: MAX_YEAR
   };
 });
+
+// Never runs. It only tells Node.js which names `import { day } from` can find in this file.
+0 && (exports.day = exports.range = exports.year = exports.pascha = exports.feasts = exports.fasts = exports.fixedFeasts = exports.movableFeasts = exports.toICS = exports.fastingLevels = exports.MIN_YEAR = exports.MAX_YEAR = 0);

@@ -31,6 +31,8 @@ These turned out to be wrong, misleading or incomplete when I checked them, and 
 | 28 October | Преп. Теофана (царица Теодора Българска) | St Theophana (Tsaritsa Theodora of Bulgaria) | St Theophana | The calendar prints „Теофана (царица Теодора Българска)“. Our Bulgarian text had lost the part in brackets, and now has it back. She was the first wife of Tsar Ivan Alexander. The Romanian Church, which canonised her in 2022, calls her Theophano (Teofana) Basarab. |
 | 18 November | Св. мъченици Платон, Роман дякон и Варул отрок | Martyrs Plato, Romanus the Deacon and the child Barulas | The same; only the Bulgarian changed, from „Варух“ | „Варух“ (Baruch) is printed only in 2026. The calendars of 2021–2025 have „Варул“, the child martyr Barulas, and the English already said so. |
 
+Three slips in the Bulgarian text, all as the Patriarchate printed them, are corrected too: 24 April „70 воини“ (not „войни“, which means wars), 16 July „и сина му Хабиб“ (not „синът“), and on 22 August the plural „Св. мъченици“ before Agathonicus and his companions, with a comma for the first „и“.
+
 ## 2. Where the calendar differs from other sources
 
 For example, Silvanus is Bishop of Caesarea here and Bishop of Gaza elsewhere. I normally kept what the Patriarchate prints.
@@ -45,14 +47,17 @@ For example, Silvanus is Bishop of Caesarea here and Bishop of Gaza elsewhere. I
 | 24 March | Св. Артемий, епископ Солунски | St Artemius, Bishop of Thessalonica | Other lists have Artemon, Bishop of Seleucia in Pisidia, on this day. It may be the same entry with a different name and see. | Kept the calendar |
 | 28 March | Св. свещеномъченици Георги, епископ Загорски, и Петър, презвитер Мъгленски | Hieromartyrs George, Bishop of Zagora, and Peter, Presbyter of Maglen | Two questions. Zagora is probably the medieval region in Thrace, not Stara Zagora and not the Zagora of 8 August. And Peter is a 9th-century priest martyred with George in one account, but in another a 12th-century abbot, the disciple of Hilarion of Maglen, who was not a martyr. | Kept the calendar |
 | 1 April | Св. мъченик Аврамий Български | Martyr Abraham of Bulgaria | He was from Volga Bulgaria, not from the Balkans. The English alone does not show that. | Kept the calendar |
+| 17 April | Преп. Симеон Персидски | St Symeon of Persia | Other lists have Symeon bar Sabbae, a bishop martyred in 341, so a hieromartyr. The Patriarchate prints „Преп.“ in every year that lists him (2012–2026). | Kept the calendar |
 | 2 May | Св. цар Борис-Михаил | St Boris-Michael, Tsar of Bulgaria | He is usually called Prince (knyaz). The title of tsar came later. | Kept the calendar |
 | 4 May | Св. Силван, епископ Кесарийски | St Silvanus, Bishop of Caesarea | Usually called Bishop of Gaza. The Patriarchate prints „Кесарийски“ both times it lists him (2015 and 2026). Gaza belonged to the church province of Caesarea, which may explain it. | Kept the calendar |
 | 7 May | Св. Авив, епископ Некрески | St Abibus, Bishop of Nekresi | Other lists keep him on 29 November. | Kept the calendar |
 | 22 May | Св. мъченик Йоан-Владимир, княз Български, чудотворец | Martyr John-Vladimir, Prince of Bulgaria, the Wonderworker | Other sources call him ruler of Duklja (Dioclea) or King of Serbia. | Kept the calendar |
 | 19 June | Св. мъченик Зосима Созополски | Martyr Zosimus of Sozopol | Other lists call him Zosimas the Soldier, of Apollonia, martyred at Antioch in Pisidia. More than one town was called Apollonia or Sozopolis, so the link with Sozopol on the Black Sea is not certain. | Kept the calendar |
 | 26 July | Св. свещеномъченик Ермолай, Ермил и Ермократ Никомидийски | Hieromartyr Hermolaus, with Hermippus and Hermocrates, of Nicomedia | The third companion of Hermolaus is Hermippus. „Ермил“ (Hermylus) is the martyr of 13 January. Most years print only „Ермолай и другарите му“. | Used the usual name |
+| 7 August | Св. преподобномъченица Потамия, чудотворица | Venerable Martyr Potamia the Wonderworker | Sources differ on whether she was a martyr. The Patriarchate prints „прпмчца“ in most years, and only „Св. Потамия чудотворка“ in 2009. | Kept the calendar |
 | 8 August | Св. Трендафил Загорски | St Trendafil of Zagora | From Zagora in Thessaly, Greece. In 2013 the calendar printed „Старозагорски“, which does not fit. | Kept the calendar |
 | 21 August | Св. мъченици Васа Хелеспонтска и Васа Солунска | Martyrs Bassa of the Hellespont and Bassa of Thessalonica | Other lists know one Bassa on this day: Bassa of Edessa in Macedonia, martyred with her sons. The Hellespont and Thessalonica may be two parts of one story. | Kept the calendar |
+| 29 August | Преп. Анастасий Струмишки | St Anastasius of Strumica | He was a young layman martyred in Thessalonica in 1794, not a monk. The Patriarchate prints „Преп.“ on this day in 2009–2025. In 2026 it has him on 8 August as a martyr („Св. мчк. Анастасий Струмишки“). Other lists have him on both days, as a New Martyr. | Kept the day and title of 2009–2025 |
 | 1 September | Св. мъченици Калист, Евод и Ермоген | Martyrs Callistus, Evodus and Hermogenes | Other lists have a woman, Callista, with her brothers Evodus and Hermogenes. The Bulgarian form is masculine. | Kept the calendar |
 | 8 November | Св. мъченик Ангел Лерински | Martyr Angel of Lerin | Also called Agathangelus. Lerin is Florina in Greece, and he was killed in Bitola. Sources give 1727 and 1750. | Kept the calendar |
 | 14 November | Св. благоверни цар Управда-Юстиниан | Right-believing Emperor Justinian (Upravda) | „Управда“ comes from an old claim that Justinian was a Slav with that name. Historians do not accept it. | Kept it in brackets |
@@ -111,20 +116,20 @@ The calendar often gives only a first name. The English is just as short, so not
 | 20 February | Преп. Плотин | St Plotinus | A monk Plotinus. Other lists give only the name | Likely |
 | 21 February | Преп. Тимотей | St Timothy | Timothy of Symbola, on Mount Olympus in Bithynia | Sure |
 | 25 February | Св. Евгений | St Eugene | Unknown to me. No Eugene found on this day elsewhere | Open |
-| 26 February | Св. мъченик Севастиан | Martyr Sebastian | Perhaps the companion of the Samaritan woman Photina, whom Greek calendars keep on this day | Open |
-| 10 March | Св. мъченици Кодрат и Галина | Martyrs Quadratus and Galina | Perhaps a martyr of Corinth, like Quadratus. I found no Galina in the other lists, on any day | Open |
+| 26 February | Св. мъченик Севастиан | Martyr Sebastian | Very probably Sebastian the Duke, companion of the Samaritan woman Photina, whom Greek calendars and the Orthodox Church in America keep on this day | Probable |
+| 10 March | Св. мъченици Кодрат и Галина | Martyrs Quadratus and Galina | Perhaps a martyr of Corinth, like Quadratus. I found no Galina in the other lists, on any day. A suggestion from an AI review, without a source: Galene, one of the women martyred with him | Open |
 | 21 March | Преп. Яков, епископ и изповедник | St James, Bishop and Confessor | James the Confessor, of the Studion monastery | Sure |
 | 24 March | Преп. Захария | St Zacharias | Zacharias the Recluse, of Egypt | Sure |
 | 18 April | Преп. Йоан | St John | John, disciple of St Gregory the Decapolite | Sure |
 | 18 April | Св. мъченик Виктор | Martyr Victor | Victor of Nicomedia, one of a group of martyrs | Likely |
 | 22 April | Преп. Виталий | St Vitalius | Vitalis of Gaza | Sure |
 | 14 May | Св. Исидор | St Isidore | Isidore of Chios, a martyr. Three years print „мчк“. A Russian Isidore of Rostov shares the day | Sure |
-| 19 May | Св. мъченик Калуф Египтянин | Martyr Caluph the Egyptian | An Egyptian martyr. I did not find him under this spelling elsewhere | Open |
+| 19 May | Св. мъченик Калуф Египтянин | Martyr Caluph the Egyptian | An Egyptian martyr. I did not find him under this spelling elsewhere. A suggestion from an AI review, without a source: Colluthus, a martyr of Egypt | Open |
 | 28 May | Преп. Софроний Български | St Sophronius of Bulgaria | Sophronius of Sofia, killed near Ruse about 1510–1515 | Sure |
 | 3 June | Св. Маркелин | St Marcellinus | Perhaps the martyr Marcellinus of Beauvais in Gaul. The calendar gives no title | Open |
 | 3 June | Преп. Атанасий Чудотворец | St Athanasius the Wonderworker | Athanasius of the Traiannou monastery in Bithynia | Sure |
 | 8 June | Св. мъченици Марк и Юлий Доростолски | Martyrs Mark and Julius of Dorostol | Julius is probably Julius the Veteran, of Dorostol, kept elsewhere on 27 May | Likely |
-| 23 June | Преп. Антоний и Йоаникий | Sts Antony and Joannicius | Abbots of the Zaonikiev monastery near Vologda, in Russia | Sure |
+| 23 June | Преп. Антоний и Йоаникий | Sts Anthony and Joannicius | Abbots of the Zaonikiev monastery near Vologda, in Russia | Sure |
 | 26 June | Преп. Давид Български | St David of Bulgaria | A 10th-century Bulgarian tsar, by Bulgarian Wikipedia’s list. The same list also uses „Български“ for David of Thessalonica, named just before him | Open |
 | 19 July | Преп. Дий | St Dius | Dius, abbot, of Antioch | Sure |
 | 4 August | Св. преподобномъченица Евдокия | Venerable Martyr Eudocia | Unclear which Eudocia; perhaps the martyr of 1 March again | Open |
@@ -249,7 +254,6 @@ I could not settle these. They are the ones to ask a priest or a church historia
 
 - 5 February: Св. мъченица Василиса
 - 25 February: Св. Евгений
-- 26 February: Св. мъченик Севастиан
 - 10 March: Св. мъченици Кодрат и Галина
 - 19 May: Св. мъченик Калуф Египтянин
 - 3 June: Св. Маркелин

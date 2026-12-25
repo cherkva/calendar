@@ -46,7 +46,7 @@ Generated from `bg-orthodox-calendar.js`. Dates are church dates: civil dates si
 | 02-11 | Св. свещеномъченик Власий, епископ Севастийски | Hieromartyr Blaise (Vlasiy), Bishop of Sebaste |  |
 | 02-14 | Успение на св. Кирил Славянобългарски | Repose of St Cyril, Teacher of the Slavs |  |
 | 02-24 | 1-во и 2-ро намиране честната глава на св. Йоан Кръстител | First and Second Finding of the Head of St John the Baptist |  |
-| 02-26 | Св. Серафим Софийски Чудотворец | St Seraphim of Sofia the Wonderworker |  |
+| 02-26 | Св. Серафим Софийски Чудотворец *(от 2017)* | St Seraphim of Sofia the Wonderworker *(from 2017)* |  |
 | 03-09 | Св. 40 мъченици Севастийски | The Forty Martyrs of Sebaste |  |
 | 03-11 | Св. Софроний, епископ Врачански | St Sophronius, Bishop of Vratsa |  |
 | 04-06 | Успение на св. Методий Славянобългарски | Repose of St Methodius, Teacher of the Slavs |  |
@@ -176,7 +176,7 @@ Two folk names belong to the eves of great feasts: 5 January, Водици (Vodi
 | +55 | Отдание на Петдесетница | Leave-taking of Pentecost |  |
 | +56 | 1 Неделя след Петдесетница – на Всички светии | Sunday of All Saints |  |
 | +63 | 2 Неделя след Петдесетница – на Всички български светии | Sunday of All Bulgarian Saints |  |
-| +70 | Събор на светите Доростолски мъченици *(от 2017)* | Synaxis of the Martyrs of Dorostol |  |
+| +70 | Събор на светите Доростолски мъченици *(от 2017)* | Synaxis of the Martyrs of Dorostol *(from 2017)* |  |
 
 ## Movable days that follow a fixed date
 
@@ -185,8 +185,10 @@ Two folk names belong to the eves of great feasts: 5 January, Водици (Vodi
 | Saturday, 1–7 November | Архангелова задушница | Memorial Saturday before the Synaxis of the Archangels |
 | Sunday, 7–13 September | Неделя преди Въздвижение | Sunday before the Exaltation |
 | Sunday, 15–21 September | Неделя след Въздвижение | Sunday after the Exaltation |
-| Sunday, 13–19 July | Св. Отци от шестте Вселенски събора | Fathers of the Six Ecumenical Councils |
-| Sunday, 11–17 October | Св. Отци от Седмия Вселенски събор | Fathers of the Seventh Ecumenical Council |
+| Sunday of All Saints (+56), if it is before 28 June | Петрови заговезни | Last non-fast day before the Apostles' Fast |
+| The Monday after it (+57), if it is not after 28 June | Начало на Петровия пост | Apostles' Fast begins |
+| Sunday, 13–19 July | Св. Отци от шестте вселенски събора | Fathers of the Six Ecumenical Councils |
+| Sunday, 11–17 October | Св. Отци от Седмия вселенски събор | Fathers of the Seventh Ecumenical Council |
 | Sunday, 11–17 December | Св. Праотци | Holy Forefathers |
 | Sunday, 18–24 December | Неделя преди Рождество Христово | Sunday before the Nativity |
 | Sunday, 26–31 December | Неделя след Рождество Христово | Sunday after the Nativity |
@@ -243,7 +245,7 @@ Two folk names belong to the eves of great feasts: 5 January, Водици (Vodi
 | 02-09 |  | Св. мъченик Никифор | Martyr Nicephorus |
 | 02-10 | \* | Св. свещеномъченик Харалампий Чудотворец; Св. мъченица Валентина | Hieromartyr Haralambos the Wonderworker; Martyr Valentina |
 | 02-11 | \* | Св. свещеномъченик Власий, епископ Севастийски; Св. мъченик Георги Софийски, Нови | Hieromartyr Blaise (Vlasiy), Bishop of Sebaste; Martyr George the New of Sofia |
-| 02-12 |  | Св. Мелетий, архиепископ Антиохийски; Св. Антоний, патриарх Константинополски | St Meletius, Archbishop of Antioch; St Antony, Patriarch of Constantinople |
+| 02-12 |  | Св. Мелетий, архиепископ Антиохийски; Св. Антоний, патриарх Константинополски | St Meletius, Archbishop of Antioch; St Anthony, Patriarch of Constantinople |
 | 02-13 |  | Преп. Мартиниан; Св. Евлогий, архиепископ Александрийски; Преп. Зоя и Фотина | St Martinian; St Eulogius, Archbishop of Alexandria; Sts Zoe and Photina |
 | 02-14 | \* | Успение на св. Кирил Славянобългарски; Преп. Авксентий | Repose of St Cyril, Teacher of the Slavs; St Auxentius |
 | 02-15 |  | Св. апостол Онисим; Преп. Евсевий Сирийски | Apostle Onesimus; St Eusebius of Syria |
@@ -315,7 +317,7 @@ Two folk names belong to the eves of great feasts: 5 January, Водици (Vodi
 | 04-21 |  | Св. свещеномъченици Януарий и Теодор в Пергия | Hieromartyr Januarius of Benevento and Martyr Theodore of Perga |
 | 04-22 |  | Преп. Теодор Сикеот; Преп. Виталий | St Theodore of Sykeon; St Vitalius |
 | 04-23 |  | Св. мъченица Александра; Св. мъченик Лазар Български | Martyr Alexandra; Martyr Lazar the Bulgarian |
-| 04-24 |  | Св. мъченик Сава Стратилат Римски и 70 войни с него | Martyr Sabbas Stratelates of Rome and 70 soldiers with him |
+| 04-24 |  | Св. мъченик Сава Стратилат Римски и 70 воини с него | Martyr Sabbas Stratelates of Rome and 70 soldiers with him |
 | 04-25 | \* | Св. апостол и евангелист Марк | Apostle and Evangelist Mark |
 | 04-26 |  | Св. свещеномъченик Василий, епископ Амасийски | Hieromartyr Basil, Bishop of Amasea |
 | 04-27 |  | Св. свещеномъченик Симеон, брат Господен по плът | Hieromartyr Symeon, brother of the Lord in the flesh |
@@ -375,7 +377,7 @@ Two folk names belong to the eves of great feasts: 5 January, Водици (Vodi
 | 06-20 | \* | Преп. Наум Охридски; Св. свещеномъченик Методий, епископ Патарски; Св. Калист, патриарх Константинополски | St Naum of Ohrid; Hieromartyr Methodius, Bishop of Patara; St Callistus, Patriarch of Constantinople |
 | 06-21 |  | Св. мъченик Юлиан Тарсийски; Св. свещеномъченик Терентий, епископ Иконийски; Преп. Юлий презвитер и Юлиан дякон | Martyr Julian of Tarsus; Hieromartyr Terence, Bishop of Iconium; Sts Julius the Presbyter and Julian the Deacon |
 | 06-22 |  | Св. свещеномъченик Евсевий, епископ Самосатски; Св. мъченици Зинон и Зина; Св. мъченици Галактион и Юлиания | Hieromartyr Eusebius, Bishop of Samosata; Martyrs Zeno and Zenas; Martyrs Galacteon and Juliana |
-| 06-23 |  | Св. мъченица Агрипина; Преп. Антоний и Йоаникий | Martyr Agrippina; Sts Antony and Joannicius |
+| 06-23 |  | Св. мъченица Агрипина; Преп. Антоний и Йоаникий | Martyr Agrippina; Sts Anthony and Joannicius |
 | 06-24 | \* | Рождение на св. Йоан Кръстител; Св. Никита, епископ Ремесиански | Nativity of St John the Baptist; St Nicetas, Bishop of Remesiana |
 | 06-25 |  | Св. преподобномъченик Прокопий Варненски; Св. преподобномъченица Феврония; Преп. Дионисий Атонски | Venerable Martyr Procopius of Varna; Venerable Martyr Febronia; St Dionysius of Athos |
 | 06-26 |  | Преп. Давид Солунски; Преп. Давид Български | St David of Thessalonica; St David of Bulgaria |
@@ -398,7 +400,7 @@ Two folk names belong to the eves of great feasts: 5 January, Водици (Vodi
 | 07-13 |  | Събор на св. архангел Гавриил; Преп. Стефан Саваит | Synaxis of the Archangel Gabriel; St Stephen the Sabaite |
 | 07-14 |  | Св. апостол Акила; Преп. Никодим Светогорец | Apostle Aquila; St Nicodemus the Hagiorite |
 | 07-15 | \* | Св. мъченици Кирик и Юлита; Св. равноапостолен велик княз Владимир | Martyrs Cyricus and Julitta; Grand Prince Vladimir, Equal to the Apostles |
-| 07-16 |  | Св. свещеномъченик Атиноген, епископ Севастийски, и 10-те му ученици; Св. мъченица Юлия девица; Св. мъченик Йоан Търновски; Събор на св. свещеномъченици Николаос Хеше и синът му Хабиб *(от 2025)* | Hieromartyr Athenogenes, Bishop of Sebaste, and his ten disciples; Virgin Martyr Julia; Martyr John of Tarnovo; Synaxis of the Hieromartyrs Nicholas Khasha and his son Habib *(from 2025)* |
+| 07-16 |  | Св. свещеномъченик Атиноген, епископ Севастийски, и 10-те му ученици; Св. мъченица Юлия девица; Св. мъченик Йоан Търновски; Събор на св. свещеномъченици Николаос Хеше и сина му Хабиб *(от 2025)* | Hieromartyr Athenogenes, Bishop of Sebaste, and his ten disciples; Virgin Martyr Julia; Martyr John of Tarnovo; Synaxis of the Hieromartyrs Nicholas Khasha and his son Habib *(from 2025)* |
 | 07-17 | \* | Св. великомъченица Марина | Great Martyr Marina |
 | 07-18 |  | Св. мъченик Иакинт в Амастрида; Св. мъченик Емилиан Доростолски; Преп. Гавриилия *(от 2025)* | Martyr Hyacinth of Amastris; Martyr Emilian of Dorostol; St Gabrielia *(from 2025)* |
 | 07-19 |  | Преп. Макрина; Преп. Дий | St Macrina; St Dius |
@@ -435,7 +437,7 @@ Two folk names belong to the eves of great feasts: 5 January, Водици (Vodi
 | 08-19 |  | Св. мъченик Андрей Стратилат и с него 2593 мъченици; Преп. Теофан Атонски Нови | Martyr Andrew Stratelates and 2,593 martyrs with him; St Theophanes the New of Athos |
 | 08-20 |  | Св. пророк Самуил; Св. 37 мъченици Пловдивски | Prophet Samuel; The 37 Martyrs of Plovdiv |
 | 08-21 |  | Св. апостол Тадей; Св. мъченици Васа Хелеспонтска и Васа Солунска; Св. свещеномъченик Симеон Самоковски | Apostle Thaddeus; Martyrs Bassa of the Hellespont and Bassa of Thessalonica; Hieromartyr Simeon of Samokov |
-| 08-22 |  | Св. мъченик Агатоник, Зотик и Теопрепий и други; Св. мъченица Евлалия девица; Преп. Антуса | Martyrs Agathonicus, Zoticus, Theoprepius and others; Virgin Martyr Eulalia; St Anthusa |
+| 08-22 |  | Св. мъченици Агатоник, Зотик, Теопрепий и други; Св. мъченица Евлалия девица; Преп. Антуса | Martyrs Agathonicus, Zoticus, Theoprepius and others; Virgin Martyr Eulalia; St Anthusa |
 | 08-23 |  | Св. мъченик Луп; Св. Ириней, епископ Лионски; Преп. Флорентий | Martyr Lupus; St Irenaeus, Bishop of Lyons; St Florentius |
 | 08-24 |  | Св. свещеномъченик Евтих; Преп. Георги Лимниот; Св. мъченик Татион; Св. Козма Етолийски *(от 2016)*; Св. Дионисий Егински *(от 2022)* | Hieromartyr Eutyches; St George Limniotes; Martyr Tation; St Cosmas of Aetolia *(from 2016)*; St Dionysius of Aegina *(from 2022)* |
 | 08-25 |  | Възвръщане честните мощи на св. апостол Вартоломей; Св. апостол Тит | Return of the relics of the Apostle Bartholomew; Apostle Titus |

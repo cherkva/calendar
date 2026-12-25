@@ -46,6 +46,7 @@ function parseArgs(argv) {
       if (v === undefined) throw new TypeError(`${flag} needs a value`);
       return v;
     };
+    if (inline !== undefined && flag !== '--lang' && flag !== '--calendar' && flag[0] === '-') throw new TypeError(`${flag} takes no value`);
     if (flag === '--lang') o.lang = value();
     else if (flag === '--calendar') o.calendar = value();
     else if (flag === '--json' || flag === '--ics' || flag === '--days') o[flag.slice(2)] = true;
@@ -64,6 +65,7 @@ function run(argv) {
   const json = v => JSON.stringify(v, null, 2) + '\n';
   const mark = r => (r === 'great' ? '†' : r === 'feast' ? '*' : ' ');
   const folk = x => (x.folk ? ` (${say(x.folk)})` : '');
+  const since = x => (x.since ? ` [${x.since}+]` : '');
   const longDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[L][m - 1]} ${y}`; };
   const shortDay = d => SHORT_DAY[L][d.weekday.index];
 
@@ -89,9 +91,9 @@ function run(argv) {
 
   const rulesText = () => [
     `${W.fixed}   ${W.key}`,
-    ...cal.fixedFeasts().map(f => `  ${f.date} ${mark(f.rank)} ${f.names.map(n => say(n) + (n.since ? ` [${n.since}+]` : '')).join('; ')}${folk(f)}`),
+    ...cal.fixedFeasts().map(f => `  ${f.date} ${mark(f.rank)} ${[...f.names, ...(f.note ? [f.note] : [])].map(n => say(n) + since(n) + folk(n)).join('; ')}`),
     '', W.movable,
-    ...cal.movableFeasts().map(f => `  ${(f.daysFromPascha > 0 ? '+' : '') + f.daysFromPascha}`.padEnd(7) + `${mark(f.rank)} ${say(f.name)}${folk(f)}`)
+    ...cal.movableFeasts().map(f => `  ${(f.daysFromPascha > 0 ? '+' : '') + f.daysFromPascha}`.padEnd(7) + `${mark(f.rank)} ${say(f.name)}${since(f)}${folk(f)}`)
   ].join('\n') + '\n';
 
   const show = days => (o.json ? json(days.length === 1 && single ? days[0] : days) : o.ics ? cal.toICS(days, { lang: L }) : days.length === 1 && single ? dayText(days[0]) : rangeText(days));
