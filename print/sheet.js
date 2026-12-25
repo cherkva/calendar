@@ -80,7 +80,7 @@
     // The names of the fast-free weeks end in "– не се пости", which the line already says. Cheesefare Week is in the key: no meat.
     const period = f => `<span>${esc(f.name[lang].replace(/ – не се пости$|, fast-free$/, ''))} <b>${span(f)}</b></span>`;
     const line = (title, all) => `<p><strong>${title}:</strong> ${all.map(period).join('; ')}.</p>`;
-    const typikonFish = y.days.some(d => d.notes.some(n => /appendix\/13\/#g$/.test(n.url || '')));
+    const typikonFish = y.days.some(d => d.notes.some(n => n.about === 'fasting'));
 
     return `<article class="sheet" lang="${lang}">
 <header><p class="year" aria-hidden="true">${y.year}</p><div><h1>${t.title}<span class="vh"> ${y.year}</span></h1><p class="pascha">${t.pascha}: ${date(y.pascha)}</p></div>

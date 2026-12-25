@@ -35,6 +35,7 @@ Facebook, Viber and the like show a picture, a title and a text beside a link. T
 - The pictures are in `social/`. Those of the calendar and of the printed sheet show a year. Each autumn run `node social/make.js 2028` with the new year: it draws them from the pages themselves and puts them in the tags. Keep the old ones, because older posts still show them.
 - `node social/make.js sites` draws the pictures of cherkva.org, the Typikon and cherkva.dev into their own repositories, if they are beside this one.
 - `?day=2027-05-02` opens the calendar on a day. The "Share" button uses it instead of `#2027-05-02`, which Facebook does not see.
+- `404.html` is what GitHub Pages shows for a wrong address under `/calendar/`, at any depth, so its links begin with `/`.
 - `en/` and `print/en/` are the addresses to share in English. They have English tags and go on to the page itself.
 - `share.js` is the "Share" button. cherkva.org uses it too. It loads nothing from Facebook or Viber.
 

@@ -55,7 +55,7 @@ test('every link of the page leads somewhere', () => {
 test('every note of the calendar that leads to the page finds its place there', () => {
   const targets = new Set();
   for (let y = 1969; y <= 2060; y++) for (const d of cal.year(y).days) for (const n of d.notes) if (n.url && n.url.includes('/decisions/')) targets.add(n.url);
-  assert.deepEqual([...targets].sort(), ['moved-feasts', 'st-ignatius'].map(id => `https://cherkva.org/calendar/decisions/#${id}`));
+  assert.deepEqual([...targets].sort(), ['fish-wednesday-friday', 'moved-feasts', 'st-ignatius'].map(id => `https://cherkva.org/calendar/decisions/#${id}`));
   for (const url of targets) assert.ok(ids.includes(url.split('#')[1]), url);
 });
 

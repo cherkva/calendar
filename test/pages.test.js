@@ -33,6 +33,25 @@ test('every fast has a sign of its own in the month, so that colour is not the o
   assert.equal(new Set(signs.values()).size, signs.size);
 });
 
+test('white text on a fast can be read, and a fast can be told from the page, in light and in dark', () => {
+  const css = read('index.html').split('<style>')[1].split('</style>')[0], [light, dark] = [css.split(':root{')[1], css.split('dark){:root{')[1]].map(t => t.split('}')[0]);
+  const colour = (name, scheme) => new RegExp(`--${name}:#([0-9a-f]{6})`).exec(scheme)?.[1];
+  const lum = hex => [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).reduce((s, c, i) => s + c * [.2126, .7152, .0722][i], 0);
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  for (const scheme of [light, dark]) for (const level of ['fish', 'oil', 'strict']) {
+    const c = colour(level, scheme) ?? colour(level, light);
+    assert.ok(contrast(c, 'ffffff') >= 4.5, `white on ${level} #${c}`);
+    assert.ok(contrast(c, colour('bg', scheme)) >= 3, `${level} #${c} on the page`);
+  }
+});
+
+test('every page leads to the home page and to the Typikon', () => {
+  for (const page of PAGES) {
+    const nav = read(page).split('<nav aria-label="Сайт"')[1].split('</nav>')[0];
+    for (const url of ['https://cherkva.org/', 'https://cherkva.org/typikon/']) assert.ok(nav.includes(`href="${url}"`), `${page}: ${url}`);
+  }
+});
+
 test('text sizes follow the size chosen in the browser', () => {
   for (const page of PAGES) {
     const css = read(page).split('<style>')[1].split('</style>')[0].split('\n').filter(l => !l.startsWith('#wheel')).join('\n'); // the wheel is a drawing with its own units

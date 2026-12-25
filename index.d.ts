@@ -30,7 +30,8 @@ export interface Day {
   observances: Observance[];
   /** `isFast` is false on 'none' and also on 'dairy', the meatless Cheesefare Week. */
   fasting: { level: FastingLevel; isFast: boolean; name: Name; period: { id: string; name: Name } | null };
-  notes: (Name & { url?: string })[];
+  /** `about: 'fasting'` marks a note on the fasting rule, to be shown together with it. */
+  notes: (Name & { url?: string; about?: 'fasting' })[];
   /** What the Typikon (Sofia, 1980) says about this day in this year, most particular first. Empty for old style days. */
   typikon: Citation[];
 }
