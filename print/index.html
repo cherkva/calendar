@@ -6,7 +6,20 @@
 <meta name="description" content="Постен календар за печат на един лист А4, с великите празници, за всяка година от 1583 до 2799. Printable Bulgarian Orthodox fasting calendar with the great feasts on one A4 sheet, for any year.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<!-- No og:url or canonical here: with one, Facebook and iPhones share that address and drop the year from the link. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Черква">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Православен постен календар за печат">
+<meta property="og:description" content="Цялата година на един лист А4, с постите и великите празници. Отпечатайте го или го запазете като PDF.">
+<meta property="og:image" content="https://cherkva.org/calendar/social/print-bg-2027.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Лист с дванадесетте месеца на годината, на който постите са отбелязани с цвят и знак">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/sofia-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/sofia-sans-extra-condensed-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,6 +92,24 @@ noscript p{padding-block:24px}
 .site{flex:none;font-weight:700;color:var(--red);white-space:nowrap;font-size:calc(3*var(--u))}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+/* Icons: class="i i-print". They take the colour and the size of the text, and stay when a script changes the words beside them. */
+.i::before{content:"";display:inline-block;flex:none;width:1.125em;height:1.125em;margin-inline-end:.45em;vertical-align:-.19em;background:var(--ic,currentColor);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;forced-color-adjust:none}
+.i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 1h2v1h5V1h2v1H15v3.5H1V2h2.5zM1 6.5h14V15H1zM3.5 8.5v1.7h2V8.5zm3.5 0v1.7h2V8.5zm3.5 0v1.7h2V8.5zm-7 3v1.7h2v-1.7zm3.5 0v1.7h2v-1.7z'/%3E%3C/svg%3E")}
+.i-globe{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cellipse cx='8' cy='8' rx='2.8' ry='6.5'/%3E%3Cpath d='M1.5 8h13'/%3E%3C/g%3E%3C/svg%3E")}
+.i-print{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4 1h8v3.5H4zM2 5.5h12a1 1 0 0 1 1 1V12h-2V9.5H3V12H1V6.5a1 1 0 0 1 1-1zM4.2 10.7h7.6V15H4.2z'/%3E%3C/svg%3E")}
+.i-share{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.6' d='M12.3 3.2 3.7 8l8.6 4.8'/%3E%3Ccircle cx='12.5' cy='3.2' r='2.4'/%3E%3Ccircle cx='3.5' cy='8' r='2.4'/%3E%3Ccircle cx='12.5' cy='12.8' r='2.4'/%3E%3C/svg%3E")}
+.i-facebook{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z'/%3E%3C/svg%3E")}
+.i-viber{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z'/%3E%3C/svg%3E")}
+.i-link{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.7' d='M6 10l4-4M7 4.5l1.7-1.7a3.2 3.2 0 0 1 4.5 4.5L11.5 9M9 11.5l-1.7 1.7a3.2 3.2 0 0 1-4.5-4.5L4.5 7'/%3E%3C/svg%3E")}
+.i-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.4' d='M1.8 8.5 6 12.7 14.3 3.5'/%3E%3C/svg%3E")}
+.share{position:relative;display:inline-block}.share summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #fff;border-radius:4px;font:600 1rem/1.2 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;list-style:none;cursor:pointer}
+.share summary::-webkit-details-marker{display:none}
+.share div{position:absolute;z-index:2;inset:calc(100% + 4px) auto auto 0;width:max-content;min-width:14rem;max-width:calc(100vw - 32px);padding:6px;background:var(--field);color:var(--ink);border:1px solid #0003;border-radius:4px;box-shadow:0 8px 28px #0004;text-align:start}
+.share li a,.share li button{display:flex;align-items:center;width:100%;min-height:44px;margin:0;padding:0 10px;border:0;border-radius:2px;background:none;color:inherit;font:600 1rem/1.2 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;text-decoration:none}
+.share li :hover{background:color-mix(in oklab,var(--ink) 9%,var(--field))}.share div :focus-visible{outline-color:var(--focus);outline-offset:-3px}.share [role=status]{padding-inline:10px;font-size:.9375rem;line-height:1.3}.share [role=status]:not(:empty){padding-block:4px 8px}
+.tools .share{margin-inline-end:auto}.tools .share a{color:inherit}
+@media(max-width:51.25em){.tools .share{margin-inline:auto 0}.share div{inset-inline:auto 0}}
+
 @page{size:A4;margin:0}
 @media print{
   html,body{background:#fff}
@@ -89,13 +120,14 @@ noscript p{padding-block:24px}
 </head>
 <body>
 <div class="tools"><div class="in">
-  <a href="../" data-en="Calendar">Календар</a>
+  <a class="i i-calendar" href="../" data-en="Calendar">Календар</a>
+  <details class="share" id="share" hidden><summary class="i i-share" data-en="Share">Сподели</summary></details>
   <div class="bar">
     <button class="step" id="prevYear" aria-label="Предишна година" data-en-label="Previous year">‹</button>
     <input id="year" type="number" inputmode="numeric" aria-label="Година" data-en-label="Year">
     <button class="step" id="nextYear" aria-label="Следваща година" data-en-label="Next year">›</button>
-    <button id="lang" lang="en">English</button>
-    <button id="print" data-en="Print or save as PDF">Отпечатай или запази като PDF</button>
+    <button id="lang" class="i i-globe" lang="en">English</button>
+    <button id="print" class="i i-print" data-en="Print or save as PDF">Отпечатай или запази като PDF</button>
   </div>
 </div></div>
 <main>
@@ -105,6 +137,7 @@ noscript p{padding-block:24px}
 </main>
 <script src="../bg-orthodox-calendar.js"></script>
 <script src="sheet.js"></script>
+<script src="../share.js"></script>
 <script>
 {
 const C = BgOrthodoxCalendar, $ = id => document.getElementById(id), params = new URLSearchParams(location.search);
@@ -145,6 +178,11 @@ $('lang').onclick = () => { lang = lang === 'bg' ? 'en' : 'bg'; setLang(); };
 $('print').onclick = () => document.fonts.ready.then(() => print());
 addEventListener('pageshow', e => { if (e.persisted && isLang(keptLang()) && keptLang() !== lang) { lang = keptLang(); setLang(); } }); // Back to a page kept in memory
 setLang();
+window.shareButton?.($('share'), () => {
+  const u = new URL(lang === 'en' ? 'en/' : './', location.origin + location.pathname);
+  u.search = '?year=' + year;
+  return { title: document.title, text: `${document.title}.`, url: u.href };
+});
 }
 </script>
 </body>

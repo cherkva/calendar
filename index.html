@@ -6,6 +6,19 @@
 <meta name="description" content="Православен календар, празници и пости за всеки ден от 1583 до 2799 г. Bulgarian Orthodox church calendar with feasts, saints and fasting days for any year from 1583 to 2799.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<!-- No og:url or canonical here: with one, Facebook and iPhones share that address and drop the day from the link. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Черква">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Български православен календар">
+<meta property="og:description" content="Празници, светци и пости за всеки ден. Вижте цял месец или година, или изтеглете дните за календара в телефона си.">
+<meta property="og:image" content="https://cherkva.org/calendar/social/calendar-bg-2027.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Годината като кръг, оцветен според поста">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="bg-orthodox-calendar.js" as="script">
 <link rel="preload" href="fonts/sofia-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -93,6 +106,26 @@ footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-
   .grid,.grid div{gap:3px}.grid button{min-height:66px;padding:6px 4px;align-items:center}.grid .sign{position:static}
   .grid button i{position:absolute;width:1px;height:1px;clip-path:inset(50%)}.grid button b{font-size:1.625rem}.grid .great b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}.grid span{text-align:center;padding:0}}
 @media(prefers-reduced-motion:no-preference){#hand{transition:transform .35s ease-out}}
+/* Icons: class="i i-print". They take the colour and the size of the text, and stay when a script changes the words beside them. */
+.i::before{content:"";display:inline-block;flex:none;width:1.125em;height:1.125em;margin-inline-end:.45em;vertical-align:-.19em;background:var(--ic,currentColor);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;forced-color-adjust:none}
+.i-today{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 1h2v1h5V1h2v1H15v3.5H1V2h2.5zM1 6.5h14V15H1zM8.5 9v4h4V9z'/%3E%3C/svg%3E")}
+.i-globe{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cellipse cx='8' cy='8' rx='2.8' ry='6.5'/%3E%3Cpath d='M1.5 8h13'/%3E%3C/g%3E%3C/svg%3E")}
+.i-share{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.6' d='M12.3 3.2 3.7 8l8.6 4.8'/%3E%3Ccircle cx='12.5' cy='3.2' r='2.4'/%3E%3Ccircle cx='3.5' cy='8' r='2.4'/%3E%3Ccircle cx='12.5' cy='12.8' r='2.4'/%3E%3C/svg%3E")}
+.i-download{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M6.8 1h2.4v6h3.6L8 12 3.2 7h3.6zM1.5 13h13v2h-13z'/%3E%3C/svg%3E")}
+.i-print{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4 1h8v3.5H4zM2 5.5h12a1 1 0 0 1 1 1V12h-2V9.5H3V12H1V6.5a1 1 0 0 1 1-1zM4.2 10.7h7.6V15H4.2z'/%3E%3C/svg%3E")}
+.i-scales{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.2 1h1.6v1.4h4.7v1.5H8.8v9.6H12V15H4v-1.5h3.2V3.9H2.5V2.4h4.7zM3 4.6 5.7 10a2.7 2.3 0 0 1-5.4 0zM13 4.6 15.7 10a2.7 2.3 0 0 1-5.4 0z'/%3E%3C/svg%3E")}
+.i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 1h2v1h5V1h2v1H15v3.5H1V2h2.5zM1 6.5h14V15H1zM3.5 8.5v1.7h2V8.5zm3.5 0v1.7h2V8.5zm3.5 0v1.7h2V8.5zm-7 3v1.7h2v-1.7zm3.5 0v1.7h2v-1.7z'/%3E%3C/svg%3E")}
+.i-book{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.3 3.7Q4.5 1.8 .8 2.3V12.9Q4.5 12.4 7.3 14.3zM8.7 3.7Q11.5 1.8 15.2 2.3V12.9Q11.5 12.4 8.7 14.3z'/%3E%3C/svg%3E")}
+.i-facebook{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z'/%3E%3C/svg%3E")}
+.i-viber{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z'/%3E%3C/svg%3E")}
+.i-link{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.7' d='M6 10l4-4M7 4.5l1.7-1.7a3.2 3.2 0 0 1 4.5 4.5L11.5 9M9 11.5l-1.7 1.7a3.2 3.2 0 0 1-4.5-4.5L4.5 7'/%3E%3C/svg%3E")}
+.i-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.4' d='M1.8 8.5 6 12.7 14.3 3.5'/%3E%3C/svg%3E")}
+.share{position:relative;display:inline-block}.share summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;font:600 1rem/1.2 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;list-style:none;cursor:pointer}
+.share summary::-webkit-details-marker{display:none}
+.share div{position:absolute;z-index:2;inset:calc(100% + 4px) auto auto 0;width:max-content;min-width:14rem;max-width:calc(100vw - 32px);padding:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 28px #0004;text-align:start}
+.share li a,.share li button{display:flex;align-items:center;width:100%;min-height:44px;margin:0;padding:0 10px;border:0;border-radius:2px;background:none;color:inherit;font:600 1rem/1.2 "Sofia Sans","Sofia Sans Stand-in",system-ui,sans-serif;text-decoration:none}
+.share li :hover{background:color-mix(in oklab,var(--ink) 9%,var(--bg))}.share div :focus-visible{outline-color:var(--focus);outline-offset:-3px}.share [role=status]{padding-inline:10px;font-size:.9375rem;line-height:1.3}.share [role=status]:not(:empty){padding-block:4px 8px}
+.share{margin-top:16px}
 </style>
 </head>
 <body>
@@ -103,8 +136,8 @@ footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-
     <input id="year" type="number" inputmode="numeric" min="1583" max="2799" aria-label="Година" data-en-label="Year">
     <button class="step" id="nextYear" aria-label="Следваща година" data-en-label="Next year">›</button>
     <input id="date" type="date" min="1583-01-01" max="2799-12-31" aria-label="Ден" data-en-label="Day">
-    <button id="today" data-en="Today">Днес</button>
-    <button id="lang" lang="en">English</button>
+    <button id="today" class="i i-today" data-en="Today">Днес</button>
+    <button id="lang" class="i i-globe" lang="en">English</button>
   </div>
 </div></header>
 <main class="wait">
@@ -115,6 +148,7 @@ footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-
     <svg id="wheel" viewBox="-262 -262 524 524" role="img"></svg>
     <ul class="key" id="key"></ul>
   </div>
+  <div>
   <div aria-live="polite">
     <div class="when"><span class="num" id="num"></span><p id="when"></p></div>
     <h2 id="title"></h2>
@@ -122,6 +156,8 @@ footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-
     <p id="note"></p>
     <div id="fast"></div>
     <ul id="typikon"></ul>
+  </div>
+  <details class="share" id="share" hidden><summary class="i i-share" data-en="Share this day">Сподели деня</summary></details>
   </div>
 </div>
 <section><div class="in">
@@ -134,19 +170,20 @@ footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-
   <div class="head"><h2 data-en="Any range of days">Дни от – до</h2><div class="bar">
     <label for="from" data-en="From">От</label><input id="from" type="date" min="1583-01-01" max="2799-12-31">
     <label for="to" data-en="To">До</label><input id="to" type="date" min="1583-01-01" max="2799-12-31">
-    <button id="ics" hidden data-en="Download for my calendar (.ics)">Изтегли за календара ми (.ics)</button></div></div>
+    <button id="ics" class="i i-download" hidden data-en="Download for my calendar (.ics)">Изтегли за календара ми (.ics)</button></div></div>
   <p id="rangeError" role="alert"></p>
   <div id="list"></div>
 </div></section>
 <section><div class="in">
-  <div class="head"><h2 id="feastsName"></h2><p><span data-en="Fasting calendar to print:">Постен календар за печат:</span> <span id="sheets"></span></p></div>
+  <div class="head"><h2 id="feastsName"></h2><p><span class="i i-print" data-en="Fasting calendar to print:">Постен календар за печат:</span> <span id="sheets"></span></p></div>
   <ul class="cols" id="feasts"></ul>
 </div></section>
 </main>
 <footer><div class="in"><p data-en="Unofficial. Rules and names were derived from the calendars the Bulgarian Patriarchate published for 2009–2026. Oil and fish on ordinary fast days follow a summary of the Bulgarian Typikon. For health or personal reasons, ask your priest.">Неофициален календар. Правилата и имената са изведени от календарите на Българската патриаршия за 2009–2026 г. Олиото и рибата в обикновените постни дни следват обобщение на българския Типик. При болест или друга лична причина се посъветвайте със свещеник.</p>
-<p><a href="decisions/" data-en="Decisions, and differences from the Typikon and the Patriarchate's calendar">Решения и разлики с Типика и с календара на Патриаршията</a></p>
-<p><a href="https://bg-patriarshia.bg/calendar">bg-patriarshia.bg/calendar</a></p></div></footer>
+<p><a class="i i-scales" href="decisions/" data-en="Decisions, and differences from the Typikon and the Patriarchate's calendar">Решения и разлики с Типика и с календара на Патриаршията</a></p>
+<p><a class="i i-calendar" href="https://bg-patriarshia.bg/calendar">bg-patriarshia.bg/calendar</a></p></div></footer>
 <script src="bg-orthodox-calendar.js"></script>
+<script src="share.js"></script>
 <script>
 if (!window.BgOrthodoxCalendar) {
   document.documentElement.classList.add('down'); document.getElementById('down').hidden = false;
@@ -224,7 +261,7 @@ function drawDay() {
   $('title').innerHTML = withFolk(main); $('title').className = d.red ? 'redday' : '';
   $('names').innerHTML = d.observances.filter(o => o !== main).map(o => `<li class="${o.rank === 'great' ? 'g' : o.rank === 'feast' ? 'f' : ''}">${withFolk(o)}</li>`).join('');
   $('note').innerHTML = d.notes.map(n => n.url ? link(n) : esc(L(n))).join('<br>');
-  $('typikon').innerHTML = d.typikon.map(t => `<li>${link(t)}</li>`).join('');
+  $('typikon').innerHTML = d.typikon.map(t => `<li class="i i-book">${link(t)}</li>`).join('');
   $('fast').className = lv;
   const foods = T[lang].foods.slice(0, lv === 'strict' || lv === 'abstain' ? 5 : 4);
   $('fast').innerHTML = `<h3>${esc(L(d.fasting.name))}</h3>${d.fasting.period ? `<p>${esc(L(d.fasting.period.name))}</p>` : ''}` +
@@ -312,10 +349,19 @@ $('ics').onclick = () => {
 };
 addEventListener('hashchange', () => go(location.hash.slice(1)));
 
-const start = ok(location.hash.slice(1)) ? location.hash.slice(1) : todayIso();
+// A shared day is ?day= in the address, because Facebook drops what is after a #. Here it becomes the # that the page keeps up to date.
+const address = new URL(location), shared = address.searchParams.get('day');
+address.searchParams.delete('day');
+if (shared !== null) try { history.replaceState(null, '', address); } catch {}
+const start = [location.hash.slice(1), shared].find(ok) || todayIso();
 $('from').value = ok(saved.from) ? saved.from : start; $('to').value = ok(saved.to) ? saved.to : ok(shift(start, 13)) ? shift(start, 13) : '2799-12-31';
 document.querySelector('main').classList.remove('wait');
 setLang(); go(start, true); drawRange();
+window.shareButton?.($('share'), () => {
+  const d = C.day(sel), { folk } = d.observances.find(o => o.name === d.title), u = new URL(lang === 'en' ? 'en/' : './', location.origin + location.pathname);
+  u.search = '?day=' + sel;
+  return { title: document.title, text: `${long(sel)}: ${L(d.title)}${folk ? ` (${L(folk)})` : ''}. ${L(d.fasting.name)}.`, url: u.href };
+});
 }
 </script>
 </body>
