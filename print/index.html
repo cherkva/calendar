@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Православен постен календар за печат</title>
+<meta name="description" content="Постен календар за печат на един лист А4, с великите празници, за всяка година от 1583 до 2799. Printable Bulgarian Orthodox fasting calendar with the great feasts on one A4 sheet, for any year.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f3eae8;--ink:#1d1113;--field:#fff;--band:#a8161c;--focus:#0b57d0}
+@media(prefers-color-scheme:dark){:root{--bg:#240c0e;--ink:#fdf0ea;--field:#240c0e;--focus:#ffd27a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 "Sofia Sans",system-ui,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+.in{max-width:932px;margin:auto;padding-inline:16px}
+.tools{background:var(--band);color:#fff}
+.tools .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.tools a{color:#fff;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:3px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input{font:600 1rem/1.2 "Sofia Sans",system-ui,sans-serif;min-height:44px;border-radius:4px;border:0;background:var(--field);color:var(--ink);padding:0 14px}
+button{cursor:pointer}
+.step{min-width:44px;padding:0;font-size:1.375rem;line-height:1}
+#year{width:5.75rem;text-align:center;font-weight:700}
+#print{background:#1d1113;color:#fff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.tools :focus-visible{outline-color:#fff}
+.hint{padding-block:16px}
+noscript p{padding-block:24px}
+
+/* The sheet. Every length on it is in --u, one millimetre of the paper, so the preview is the printed page in small. */
+.sheet{--u:calc(min(100vw - 32px,900px)/210);color-scheme:light;
+  --red:#a8161c;--ink:#1d1113;--soft:#5d4a4d;--dairy:#fbe3a2;--fish:#b9dcf2;--oil:#b5d48b;--strict:#5b2a83;--abstain:#1d1113;
+  width:calc(210*var(--u));height:calc(296*var(--u));margin:0 auto 32px;padding:calc(8*var(--u)) calc(9*var(--u)) calc(7*var(--u));overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;gap:calc(2*var(--u));
+  background:#fff;color:var(--ink);font-size:calc(2.75*var(--fit,1)*var(--u));line-height:1.2;-webkit-text-size-adjust:none;text-size-adjust:none;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet h1,.sheet h2,.year,.pascha,.sheet td b,.sheet th,.key i b,.month li b{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-variant-numeric:lining-nums}
+.sheet header{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:calc(5*var(--u));align-items:center}
+.year{font-size:calc(26*var(--u));line-height:.76;font-weight:800;color:var(--red)}
+.sheet h1{font-size:calc(8*var(--u));line-height:1;font-weight:800;max-width:7em}
+.pascha{font-size:calc(5.6*var(--u));line-height:1.1;font-weight:600;color:var(--red);margin-top:calc(1*var(--u))}
+.key{display:grid;grid-template-columns:23fr 27fr 25fr 17fr;grid-template-rows:auto auto;grid-auto-flow:column;gap:calc(1*var(--u)) calc(4*var(--u));border-block:calc(.3*var(--u)) solid var(--ink);padding-block:calc(1.5*var(--u))}
+.key li{display:flex;gap:calc(1.6*var(--u));align-items:center;line-height:1.1}
+.periods p+p{margin-top:calc(.8*var(--u))}
+.periods strong{color:var(--red)}.periods b{font-weight:700;white-space:nowrap}
+.months{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:calc(7*var(--u));row-gap:calc(1.5*var(--u));align-content:space-between}
+.month{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:calc(1*var(--u));align-content:start}
+.sheet h2{font-size:calc(5.2*var(--u));line-height:1;font-weight:800}
+.sheet h2::first-letter{text-transform:uppercase}
+.sheet table{border-collapse:separate;border-spacing:calc(.3*var(--u));margin-inline-start:calc(-.3*var(--u));align-self:start}
+.sheet th{padding:0;font-size:calc(2.8*var(--u));line-height:1.15;font-weight:600;color:var(--soft)}
+.sheet td,.key i{position:relative;width:calc(6.1*var(--u));height:calc(4.5*var(--u));padding:0;text-align:center;vertical-align:middle;line-height:1}
+.key i{flex:none;font-style:normal;display:grid;place-content:center}
+.sheet td b,.key i b{display:block;font-size:calc(4*var(--u));line-height:.8;font-weight:600}
+.sheet .red{color:var(--red)}
+.dairy{background:var(--dairy);outline:calc(.25*var(--u)) dashed #a86f00;outline-offset:calc(-.25*var(--u))}
+.fish{background:var(--fish)}.oil{background:var(--oil)}
+.sheet .strict{background:var(--strict);color:#fff}
+.sheet .abstain{background:var(--abstain);color:#fff;box-shadow:inset 0 0 0 calc(.4*var(--u)) var(--abstain),inset 0 0 0 calc(.7*var(--u)) #fff}
+.sheet td.fish b,.key i.fish b{font-size:calc(3.4*var(--u))}
+.fish svg{display:block;width:calc(3.2*var(--u));height:calc(1.15*var(--u));margin:calc(.25*var(--u)) auto 0;fill:#0f4a70}
+.sheet td.great b,.key i.great b{font-weight:800}
+td.great::after,i.great::after{content:"";position:absolute;top:0;right:0;width:calc(1.7*var(--u));height:calc(1.7*var(--u));background:linear-gradient(to top right,transparent 50%,currentColor 50%)}
+.memorial{box-shadow:inset 0 0 0 calc(.35*var(--u)) var(--ink)}
+.month ul{grid-area:1/2/span 2;padding-top:calc(1.2*var(--u))}
+.month li{display:grid;grid-template-columns:calc(6*var(--u)) minmax(0,1fr);gap:calc(1.2*var(--u));line-height:1.12;margin-bottom:calc(.75*var(--u))}
+.month li b{text-align:end;font-size:calc(3.5*var(--u));line-height:.88;font-weight:800;white-space:nowrap}
+.month li span{overflow-wrap:break-word}
+.month li.great{font-weight:600}.month li.great b{color:var(--red)}
+.sheet footer{display:flex;gap:calc(6*var(--u));justify-content:space-between;align-items:end;font-size:calc(2.5*var(--u));color:var(--soft);border-top:calc(.3*var(--u)) solid var(--ink);padding-top:calc(1.5*var(--u))}
+.site{flex:none;font-weight:700;color:var(--red);white-space:nowrap;font-size:calc(3*var(--u))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff}
+  .tools,.hint,.vh{display:none}
+  .sheet{--u:1mm;margin:0;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="tools"><div class="in">
+  <a href="../" data-en="Calendar">Календар</a>
+  <div class="bar">
+    <button class="step" id="prevYear" aria-label="Предишна година" data-en-label="Previous year">‹</button>
+    <input id="year" type="number" inputmode="numeric" aria-label="Година" data-en-label="Year">
+    <button class="step" id="nextYear" aria-label="Следваща година" data-en-label="Next year">›</button>
+    <button id="lang" lang="en">English</button>
+    <button id="print" data-en="Print or save as PDF">Отпечатай или запази като PDF</button>
+  </div>
+</div></div>
+<main>
+  <p class="in hint" data-en="One A4 page. For a file, choose “Save as PDF” instead of a printer.">Един лист А4. За файл изберете „Запазване като PDF“ вместо принтер.</p>
+  <noscript><p class="in">Включете JavaScript, за да видите календара. <span lang="en">Turn on JavaScript to see the calendar.</span></p></noscript>
+  <div id="sheet"></div>
+</main>
+<script src="../bg-orthodox-calendar.js"></script>
+<script src="sheet.js"></script>
+<script>
+{
+const C = BgOrthodoxCalendar, $ = id => document.getElementById(id), params = new URLSearchParams(location.search);
+// The language: ?lang= in the address, else the last choice on cherkva.org, which keeps it under the same key.
+// On Back or a reload the last choice is the newer one.
+const isLang = l => l === 'bg' || l === 'en', keptLang = () => { try { return localStorage.getItem('lang'); } catch {} };
+const langs = [params.get('lang'), keptLang()];
+if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') langs.reverse();
+let lang = langs.find(isLang) || 'bg';
+// Without ?year= in the address: this year, and from October the next one, when people look for the new calendar.
+const now = new Date(), valid = y => Number.isInteger(y) && y >= C.MIN_YEAR && y <= C.MAX_YEAR;
+let year = valid(+params.get('year')) ? +params.get('year') : now.getFullYear() + (now.getMonth() >= 9 ? 1 : 0);
+
+function draw() {
+  $('sheet').innerHTML = fastingSheet.sheet(C, year, lang);
+  // With its own fonts every year fits. When a browser blocks them, the wider replacement is made smaller until the sheet fits.
+  const s = $('sheet').firstElementChild, over = () => s.scrollHeight > s.clientHeight + 1;
+  over(); document.fonts.ready.then(() => { for (let f = .97; over() && f > .6; f -= .03) s.style.setProperty('--fit', f); });
+  $('year').value = year; $('prevYear').disabled = year === C.MIN_YEAR; $('nextYear').disabled = year === C.MAX_YEAR;
+  document.title = fastingSheet.title(year, lang); // also the name of the saved PDF
+  const u = new URL(location);
+  u.searchParams.set('year', year); if (u.searchParams.has('lang')) u.searchParams.set('lang', lang);
+  try { history.replaceState(null, '', u); } catch {}
+}
+function setLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-en]').forEach(e => { e.dataset.bg ??= e.textContent; e.textContent = e.dataset[lang]; });
+  document.querySelectorAll('[data-en-label]').forEach(e => { e.dataset.bgLabel ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', e.dataset[lang + 'Label']); });
+  $('lang').textContent = lang === 'bg' ? 'English' : 'Български'; $('lang').lang = lang === 'bg' ? 'en' : 'bg';
+  try { localStorage.setItem('lang', lang); } catch {}
+  draw();
+}
+const go = y => { if (valid(y)) year = y; draw(); };
+$('year').min = C.MIN_YEAR; $('year').max = C.MAX_YEAR;
+$('prevYear').onclick = () => go(year - 1); $('nextYear').onclick = () => go(year + 1);
+$('year').onchange = e => go(+e.target.value);
+$('lang').onclick = () => { lang = lang === 'bg' ? 'en' : 'bg'; setLang(); };
+$('print').onclick = () => document.fonts.ready.then(() => print());
+addEventListener('pageshow', e => { if (e.persisted && isLang(keptLang()) && keptLang() !== lang) { lang = keptLang(); setLang(); } }); // Back to a page kept in memory
+setLang();
+}
+</script>
+</body>
+</html>
