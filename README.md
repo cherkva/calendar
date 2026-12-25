@@ -18,6 +18,16 @@ node cli.js feasts                   # all fixed and movable feasts
 
 Add `--lang en` for English, `--json` for other programs, `--ics` for a file that phone and desktop calendars import.
 
+## On paper
+
+<https://cherkva.org/calendar/print/> is a fasting calendar for a whole year on one A4 sheet, for any year, in Bulgarian or English.
+Every day is marked with its fasting rule, and the major feasts stand beside their month. `?year=2027&lang=en` opens a given year.
+
+- The feasts listed are the great feasts, the three memorial Saturdays, the beginning of Great Lent, and the days with a folk name that `year().feasts` has, such as Todorovden.
+- The marks also work without colour: a fish for fish days, a darker shade for a stricter fast, a corner for a great feast, a frame for a memorial Saturday.
+- `print/sheet.js` builds the sheet from the calendar and decides nothing itself. `test/print.test.js` compares every day of it with the calendar.
+- After a change to the layout or to the names of feasts, check that the sheet still fits: the page cuts off what goes below its edge. The fullest years are 2268 in Bulgarian and 2007 in English.
+
 ## In an app
 
 ```js

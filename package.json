@@ -7,7 +7,7 @@
   "main": "bg-orthodox-calendar.js",
   "types": "index.d.ts",
   "bin": { "bg-orthodox-calendar": "cli.js" },
-  "files": ["bg-orthodox-calendar.js", "index.d.ts", "cli.js", "index.html", "favicon.svg", "decisions/index.html", "DECISIONS.md", "FEASTS.md", "NAMES.md"],
+  "files": ["bg-orthodox-calendar.js", "index.d.ts", "cli.js", "index.html", "favicon.svg", "print/index.html", "print/sheet.js", "decisions/index.html", "DECISIONS.md", "FEASTS.md", "NAMES.md"],
   "scripts": { "test": "node --test" },
   "engines": { "node": ">=18" }
 }
