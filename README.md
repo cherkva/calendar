@@ -115,4 +115,4 @@ Known limits (the choices behind them are in [DECISIONS.md](DECISIONS.md)):
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The fonts in `fonts/`, which only the web pages use, are [Sofia Sans](https://github.com/lettersoup/Sofia-Sans), unchanged, under the [SIL Open Font License](fonts/OFL.txt).
