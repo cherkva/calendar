@@ -28,6 +28,19 @@ Every day is marked with its fasting rule, and the major feasts stand beside the
 - `print/sheet.js` builds the sheet from the calendar and decides nothing itself. `test/print.test.js` compares every day of it with the calendar.
 - After a change to the layout or to the names of feasts, check that the sheet still fits: the page cuts off what goes below its edge. The fullest years are 2268 and 2610 in Bulgarian and 2007 and 2610 in English.
 
+## Sharing
+
+Facebook, Viber and the like show a picture, a title and a text beside a link. They read these from the `og:` tags of a page and do not run its script, so the tags are in the HTML.
+
+- The pictures are in `social/`. Those of the calendar and of the printed sheet show a year. Each autumn run `node social/make.js 2028` with the new year: it draws them from the pages themselves and puts them in the tags. Keep the old ones, because older posts still show them.
+- `node social/make.js sites` draws the pictures of cherkva.org, the Typikon and cherkva.dev into their own repositories, if they are beside this one.
+- `?day=2027-05-02` opens the calendar on a day. The "Share" button uses it instead of `#2027-05-02`, which Facebook does not see.
+- `en/` and `print/en/` are the addresses to share in English. They have English tags and go on to the page itself.
+- `share.js` is the "Share" button. cherkva.org uses it too. It loads nothing from Facebook or Viber.
+
+The icons are drawn for these pages, in the `.i-` lines of their styles, except the Facebook and Viber marks, which are from [Simple Icons](https://simpleicons.org) (CC0).
+After a change, [Facebook's Sharing Debugger](https://developers.facebook.com/tools/debug/) shows what it sees and makes it read the page again.
+
 ## In an app
 
 ```js

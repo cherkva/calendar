@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Pictures for sharing</title>
+<!-- Drawn by make.js, which opens this page once for each picture. It is not linked from the site. -->
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Sofia Sans";font-weight:1 1000;src:url(../fonts/sofia-sans-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans";font-weight:1 1000;src:url(../fonts/sofia-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2212}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:1 1000;src:url(../fonts/sofia-sans-extra-condensed-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:1 1000;src:url(../fonts/sofia-sans-extra-condensed-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2212}
+/* The light colours of ../index.html. */
+:root{--bg:#fff;--ink:#1d1113;--soft:#6a5558;--red:#a8161c;--band:#a8161c;--stone:#1d1113;--plaster:#fff;
+  --none:#f6dd95;--dairy:#eda71f;--fish:#2877ad;--oil:#527c28;--strict:#5b2a83;--abstain:#1d1113}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font:600 44px/1.2 "Sofia Sans",sans-serif}
+h1,h2,b,svg text{font-family:"Sofia Sans Extra Condensed",sans-serif;font-weight:800;font-variant-numeric:lining-nums}
+h1{font-size:150px;line-height:.86;letter-spacing:-.005em}
+svg.wall{position:absolute;inset:0;width:1200px;height:630px}
+.red{background:var(--band);color:#fff}.dark{background:var(--ink);color:#fff}
+.text{position:absolute;left:64px;top:56px}
+.site{position:absolute;left:64px;bottom:44px;font-size:34px;font-weight:700}
+.gold{color:#f6dd95}
+#wheel{position:absolute;right:22px;top:15px;width:600px;height:600px}
+#wheel text{fill:var(--ink);font-size:21px;font-weight:600;text-anchor:middle}
+#wheel .yr{font-size:66px;font-weight:800}#wheel .pa{fill:var(--red);font-weight:800;font-size:23px}
+.sheet{position:absolute;left:560px;top:52px;width:780px;transform:rotate(5deg);transform-origin:0 0;box-shadow:0 18px 50px #0007}
+pre{font:500 31px/1.5 "DejaVu Sans Mono",monospace;color:#fff}pre i{font-style:normal;color:#f6dd95}
+</style>
+</head>
+<body>
+<script>
+// The church doorway of cherkva.org: a ring of brick and plaster stones on two pillars.
+const MORTAR = 'stroke="#1d1113" stroke-width="2"';
+function pillar(x, y, w) {
+  let s = '';
+  for (let k = 0; y < 640; k++) {
+    const h = k % 2 ? 27 : 56;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k % 2 ? '#a8161c' : '#fff'}" ${MORTAR}/>`;
+    if (k % 2) s += `<path d="M${x} ${y + 9}h${w}M${x} ${y + 18}h${w}" ${MORTAR} stroke-width="1.5"/>`;
+    y += h;
+  }
+  return s;
+}
+function doorway(cx, cy, r, w, n, inside) {
+  const R = r + w, at = (q, a) => `${(cx - q * Math.cos(a)).toFixed(1)} ${(cy - q * Math.sin(a)).toFixed(1)}`;
+  let s = `<path d="M${cx - r} 640V${cy}A${r} ${r} 0 0 1 ${cx + r} ${cy}V640Z" fill="${inside}"/>`;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI, b = (i + 1) / n * Math.PI;
+    s += `<path d="M${at(r, a)}L${at(R, a)}A${R} ${R} 0 0 1 ${at(R, b)}L${at(r, b)}A${r} ${r} 0 0 0 ${at(r, a)}Z" fill="${i % 2 ? '#fff' : '#a8161c'}" ${MORTAR}/>`;
+  }
+  return s + pillar(cx - R, cy, w) + pillar(cx + r, cy, w);
+}
+// The signs of the fasts, from SIGNS in ../index.html, and an open book.
+const SIGN = {
+  fish: 'M.5 8Q5.5 1.5 11 6.7L15.5 3.5V12.5L11 9.3Q5.5 14.5 .5 8z', oil: 'M8 .8Q13 7 13 10.2A5 5 0 0 1 3 10.2Q3 7 8 .8z',
+  strict: 'M2 15 1 14 3 11.8Q1.5 2 15 1 14.5 14.5 4.2 13z', dairy: 'M1 8.5 12 2.5q3 1.8 3 6zM1 10h14v4h-3.2a1.8 1.8 0 0 0-3.6 0H1z',
+  book: 'M7.4 3.6Q4.6 1.6 .6 2.2V12.8Q4.6 12.2 7.4 14.2zM8.600 3.600Q11.400 1.600 15.400 2.200V12.800Q11.400 12.200 8.600 14.200z'
+};
+const sign = (id, x, y, size, fill) => `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 16 16"><path fill-rule="evenodd" fill="${fill}" d="${SIGN[id]}"/></svg>`;
+const label = (x, y, text, size = 62, fill = '#1d1113') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle">${text}</text>`;
+
+const T = {
+  bg: { name: 'Черква', ask: ['Кой празник е днес,', 'пости ли се и какво се яде'], doors: ['Празници', 'Пости', 'Типик'],
+    cal: ['Православен', 'календар'], calSub: ['Празници, светци', 'и пости за всеки ден'], print: ['Постен', 'календар'], printSub: ['за печат на', 'един лист А4'] },
+  en: { name: 'Cherkva', ask: ['Which feast is it today,', 'and is there a fast?'], doors: ['Feasts', 'Fasts', 'Typikon'],
+    cal: ['Orthodox', 'calendar'], calSub: ['Feasts, saints', 'and fasts for every day'], print: ['Fasting', 'calendar'], printSub: ['to print on', 'one A4 sheet'] }
+};
+const lines = a => a.join('<br>');
+const CARDS = {
+  home({ t }) {
+    // Seven days, in the colours of an ordinary fasting week.
+    const days = ['none', 'none', 'oil', 'none', 'oil', 'none', 'none'], doors = [216.7, 600, 983.3];
+    let s = `<rect y="250" width="1200" height="400" fill="#fff"/><rect y="244" width="1200" height="8" fill="#1d1113"/>`;
+    // Two doorways share a pillar, so the rings are cut where they meet.
+    doors.forEach((x, i) => { s += `<clipPath id="door${i}"><path d="M${i ? x - 192.2 : 0} 0H${i < 2 ? x + 191.7 : 1200}V482H1200V640H0V482H${i ? x - 192.2 : 0}z"/></clipPath><g clip-path="url(#door${i})">${doorway(x, 482, 166.7, 50, 13, '#fff')}</g>`; });
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) s += `<rect x="${216.7 - 112 + c * 32}" y="${392 + r * 32}" width="28" height="28" fill="var(--${r === 1 && c === 4 ? 'fish' : days[c]})"/>`;
+    s += sign('fish', 512, 366, 176, 'var(--fish)');
+    s += sign('book', 893, 364, 180, '#a8161c');
+    doors.forEach((x, i) => { s += label(x, 596, t.doors[i], 74); });
+    return `<svg class="wall" viewBox="0 0 1200 630">${s}</svg><div class="text" style="top:44px;display:flex;gap:44px;align-items:center"><h1 style="font-size:206px;line-height:.78">${t.name}</h1><p style="font-size:47px;line-height:1.16">${lines(t.ask)}</p></div>`;
+  },
+  calendar({ t, wheel }) {
+    return `<div class="text"><h1 style="color:var(--red);font-size:134px">${lines(t.cal)}</h1><p style="margin-top:34px">${lines(t.calSub)}</p></div><p class="site">cherkva.org/calendar</p><svg id="wheel" viewBox="-262 -262 524 524">${wheel}</svg>`;
+  },
+  print({ t, sheet, year }) {
+    return `<img class="sheet" src="${sheet}" alt=""><div class="text"><h1 class="gold" style="font-size:236px;line-height:.74">${year}</h1><h1 style="font-size:126px;margin-top:36px">${lines(t.print)}</h1><p style="margin-top:22px;font-size:42px;line-height:1.15">${lines(t.printSub)}</p></div>`;
+  },
+  typikon() {
+    return `<svg class="wall" viewBox="0 0 1200 630">${doorway(926, 268, 172, 62, 15, '#fff')}${sign('book', 796, 252, 260, '#a8161c')}</svg><div class="text"><h1 style="font-size:250px;line-height:.8">Типик</h1><p style="margin-top:34px;font-size:46px">Редът на богослужението<br>за всеки празник<br>и всеки случай</p></div><p class="site">cherkva.org/typikon</p>`;
+  },
+  dev() {
+    return `<svg class="wall" viewBox="0 0 1200 630">${pillar(0, -20, 60)}</svg><div class="text" style="left:112px"><h1 style="font-size:138px">Software for the<br>Bulgarian Orthodox<br>community</h1></div><pre style="position:absolute;left:112px;bottom:44px">cal.day('2027-08-15').title.en;\n<i>// 'Dormition of the Theotokos'</i></pre><p class="site" style="left:auto;right:56px">cherkva.dev</p>`;
+  }
+};
+const LOOK = { home: 'red', print: 'red', typikon: 'dark', dev: 'dark' };
+window.draw = async o => {
+  document.documentElement.lang = o.lang; document.body.className = LOOK[o.card] || '';
+  document.body.insertAdjacentHTML('beforeend', CARDS[o.card]({ ...o, t: T[o.lang] }));
+  document.getElementById('hand')?.remove();
+  await Promise.all([...document.images].map(i => i.decode())); await document.fonts.ready;
+};
+</script>
+</body>
+</html>

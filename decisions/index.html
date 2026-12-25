@@ -6,6 +6,19 @@
 <meta name="description" content="Къде църковният календар, Типикът и календарът на Българската патриаршия се различават и какво показваме. Where the calendar, the Typikon and the Bulgarian Patriarchate's calendar differ, and what we show.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Черква">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Решения и разлики – Български православен календар">
+<meta property="og:description" content="Къде църковният календар, Типикът и календарът на Българската патриаршия се различават и какво показваме.">
+<meta property="og:url" content="https://cherkva.org/calendar/decisions/">
+<meta property="og:image" content="https://cherkva.org/calendar/social/calendar-bg-2027.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Годината като кръг, оцветен според поста">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/sofia-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -71,12 +84,16 @@ html[lang=en]{--c2:"In the Typikon";--c3:"In the Patriarchate's calendar";--c4:"
   #moved td:nth-child(3){grid-column:2}#moved td::before{display:block;color:var(--soft);font-size:.9375rem;font-weight:600}
   #moved td:nth-child(3)::before{content:var(--m3)}#moved td:nth-child(4)::before{content:var(--m4)}
 }
+/* Icons: class="i i-print". They take the colour and the size of the text, and stay when a script changes the words beside them. */
+.i::before{content:"";display:inline-block;flex:none;width:1.125em;height:1.125em;margin-inline-end:.45em;vertical-align:-.19em;background:var(--ic,currentColor);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;forced-color-adjust:none}
+.i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3.5 1h2v1h5V1h2v1H15v3.5H1V2h2.5zM1 6.5h14V15H1zM3.5 8.5v1.7h2V8.5zm3.5 0v1.7h2V8.5zm3.5 0v1.7h2V8.5zm-7 3v1.7h2v-1.7zm3.5 0v1.7h2v-1.7z'/%3E%3C/svg%3E")}
+.i-globe{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cellipse cx='8' cy='8' rx='2.8' ry='6.5'/%3E%3Cpath d='M1.5 8h13'/%3E%3C/g%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
 <header><div class="in">
-  <a href="../"><span class="b" lang="bg">Български православен календар</span><span class="e" lang="en">Bulgarian Orthodox calendar</span></a>
-  <button id="lang" type="button">English</button>
+  <a class="i i-calendar" href="../"><span class="b" lang="bg">Български православен календар</span><span class="e" lang="en">Bulgarian Orthodox calendar</span></a>
+  <button id="lang" class="i i-globe" type="button">English</button>
 </div></header>
 <main>
 <div class="in text">

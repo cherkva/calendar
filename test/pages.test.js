@@ -39,3 +39,31 @@ test('text sizes follow the size chosen in the browser', () => {
     assert.ok(!/font(-size)?:[^;}]*\dpx/.test(css), page);
   }
 });
+
+test('every page has a title, a text and a picture for Facebook and the like, and the picture is here', () => {
+  for (const page of [...PAGES, 'en/index.html', 'print/en/index.html']) {
+    const html = read(page), tag = name => html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]+)">`))?.[1];
+    for (const t of ['og:title', 'og:description', 'og:image:alt']) assert.ok(tag(t), `${page}: ${t}`);
+    assert.equal(tag('twitter:card'), 'summary_large_image', page);
+    assert.equal(tag('og:locale'), page.includes('en/') ? 'en_US' : 'bg_BG', page);
+    const [, file] = /^https:\/\/cherkva\.org\/calendar\/(social\/[\w-]+\.png)$/.exec(tag('og:image')) ?? [];
+    assert.ok(file, `${page}: ${tag('og:image')}`);
+    const png = readFileSync(join(__dirname, '..', file));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [+tag('og:image:width'), +tag('og:image:height')], file);
+    assert.ok(png.length < 600_000, `${file} is too large for WhatsApp`);
+  }
+});
+
+test('a shared day or year stays in the address: these pages name no other address as their own', () => {
+  for (const page of ['index.html', 'print/index.html', 'en/index.html', 'print/en/index.html']) assert.ok(!/property="og:url"|rel="canonical"/.test(read(page)), page);
+});
+
+test('an icon has the same drawing on every page, and every icon in use has a drawing', () => {
+  const drawings = new Map(), shared = [...read('share.js').matchAll(/\bi-([a-z]+)/g)].map(m => m[1]);
+  for (const page of PAGES) {
+    const html = read(page), here = new Map([...html.matchAll(/^\.i-([a-z]+)\{--i:(url\("[^"]+"\))\}$/gm)].map(m => [m[1], m[2]]));
+    const used = [...html.split('</style>')[1].matchAll(/class=\\?"[^"\\]*\bi i-([a-z]+)/g)].map(m => m[1]).concat(html.includes('share.js"') ? shared : []);
+    assert.deepEqual([...new Set(used)].sort(), [...here.keys()].sort(), page);
+    for (const [name, url] of here) assert.equal(url, drawings.get(name) ?? (drawings.set(name, url), url), `${page}: ${name}`);
+  }
+});
