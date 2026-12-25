@@ -115,6 +115,8 @@ Generated from `bg-orthodox-calendar.js`. Dates are church dates: civil dates si
 | 12-20 | Св. свещеномъченик Игнатий Богоносец | Hieromartyr Ignatius the God-bearer | Игнажден (Ignazhden, St Ignatius' Day) |
 | 12-23 | Преп. Наум Охридски | St Naum of Ohrid |  |
 
+St Ignatius (12-20) is kept on Saturday 19 December when the 20th is a Sunday, as in 2026. See [DECISIONS.md](DECISIONS.md#st-ignatius).
+
 Two folk names belong to the eves of great feasts: 5 January, Водици (Voditsi, Blessing of the Waters), and 24 December, Бъдни вечер (Badni Vecher, Christmas Eve).
 
 ## Movable feasts, counted in days from Pascha

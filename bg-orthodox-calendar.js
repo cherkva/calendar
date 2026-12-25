@@ -1080,6 +1080,7 @@
   // The Typikon (Sofia, 1980) at cherkva.org/typikon has a permanent address for every day and case.
   // These tables say which of them hold on a date. They follow the wording of the book, case by case.
   var TYPIKON = 'https://cherkva.org/typikon/';
+  var DECISIONS = 'https://cherkva.org/calendar/decisions/';
   var MONTH_NAMES = {
     slug: ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'],
     bg: ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'],
@@ -1270,7 +1271,7 @@
       movedTo = {};
       MOVING.forEach(function (md) {
         var j = toJdn(year, +md.slice(0, 2), +md.slice(3)), c = fixedCase(md, j - p, weekday(j));
-        if (c && c.moved !== undefined) (movedTo[c.moved] = movedTo[c.moved] || []).push(c.there);
+        if (c && c.moved !== undefined) (movedTo[c.moved] = movedTo[c.moved] || []).push({ md: md, there: c.there });
       });
     }
     return movedTo[off] || [];
@@ -1278,7 +1279,7 @@
 
   function typikon(ctx, year) {
     if (ctx.old) return [];
-    var off = ctx.off, wd = ctx.wd, md = ctx.md, out = movedIn(year, off).slice(), last = [], i;
+    var off = ctx.off, wd = ctx.wd, md = ctx.md, out = movedIn(year, off).map(function (m) { return m.there; }), last = [], i;
     var own = fixedCase(md, off, wd);
     if (own) (own.moved === undefined ? out : last).push(own.here);
     TYPIKON_WITHIN.forEach(function (w) {
@@ -1294,6 +1295,29 @@
     }
     out = out.concat(last);
     return out.length ? out : [generalRule(ctx)];
+  }
+
+  // St Ignatius (12-20) is moved in the calendar itself; the other moved feasts keep their date and get a note on both days.
+  function movedNotes(ctx, year) {
+    var out = [], url = DECISIONS + '#moved-feasts', own = fixedCase(ctx.md, ctx.off, ctx.wd);
+    function dated(md, lang) { return +md.slice(3) + ' ' + MONTH_NAMES[lang][+md.slice(0, 2) - 1]; }
+    if (own && own.moved !== undefined && ctx.md !== '12-20') {
+      var to = paschaJdn(year) + own.moved, md = mdOf(fromJdn(to)), wd = weekday(to), feast = fixedNames(ctx.md)[0];
+      out.push({ bg: 'Според Типика службата на този празник (' + feast.bg + ') тази година се извършва ' + (wd === 2 ? 'във ' : 'в ') + WEEKDAYS.bg[wd] + ', ' +
+          dated(md, 'bg') + '. Календарът на Патриаршията невинаги следва това.',
+        en: 'By the Typikon, the service of this feast (' + feast.en + ') is held on ' + WEEKDAYS.en[wd] + ' ' + dated(md, 'en') +
+          " this year. The Patriarchate's calendar does not always follow this.", url: url });
+    }
+    var here = movedIn(year, ctx.off).filter(function (m) { return m.md !== '12-20'; }), many = here.length > 1;
+    function all(lang, and) {
+      var parts = here.map(function (m) { return dated(m.md, lang) + ' (' + fixedNames(m.md)[0][lang] + ')'; }), last = parts.pop();
+      return parts.length ? parts.join(', ') + and + last : last;
+    }
+    if (here.length) {
+      out.push({ bg: 'Според Типика днес се ' + (many ? 'извършват и службите, преместени' : 'извършва и службата, преместена') + ' от ' + all('bg', ' и ') + '.',
+        en: 'By the Typikon, the service' + (many ? 's' : '') + ' moved from ' + all('en', ' and ') + (many ? ' are' : ' is') + ' also held today.', url: url });
+    }
+    return out;
   }
 
   // For a day the Typikon says nothing particular about.
@@ -1339,6 +1363,9 @@
     var saints = fixedNames(ctx.md), rank = FIXED[ctx.md][0];
     if (old && ctx.md === '05-06') { saints = saints.slice(1); rank = ''; }
     if (old && ctx.md === '04-23') { saints = [fixedNames('05-06')[0]].concat(saints); rank = 'G'; }
+    // When 20 December is a Sunday, St Ignatius is kept the day before (Typikon p. 147, and the calendars of 2015, 2020 and 2026).
+    var ignatius = !old && (ctx.md === '12-20' && ctx.wd === 0 ? 'moved' : ctx.md === '12-19' && ctx.wd === 6 ? 'here' : '');
+    if (ignatius === 'moved') { saints = saints.slice(1); rank = ''; }
     if (rank === 'G') ctx.rank = 'great'; else if (rank === 'P') ctx.rank = 'feast';
 
     if (ctx.wd === 0) {
@@ -1368,13 +1395,14 @@
     if (ctx.off === 57 && ctx.md <= '06-28') add('movable', names('Начало на Петровия пост', "Apostles' Fast begins"), { id: 'apostles-begins' });
     if (starts[ctx.md]) add('fixed', names(starts[ctx.md][1], starts[ctx.md][2]), { id: starts[ctx.md][0] });
 
-    var folk = FOLK[old && ctx.md === '04-23' ? '05-06' : old && ctx.md === '05-06' ? '' : ctx.md], first = true;
+    var folk = FOLK[old && ctx.md === '04-23' ? '05-06' : (old && ctx.md === '05-06') || ignatius === 'moved' ? '' : ctx.md], first = true;
     function folkAt(place) { return folk && (folk[2] || 0) === place ? names(folk[0], folk[1]) : null; }
     for (i = 0; i < saints.length; i++) {
       if (g.y < (saints[i].since || 0)) continue;
       add('fixed', names(saints[i].bg, saints[i].en), { rank: first && rank === 'G' ? 'great' : first && rank === 'P' ? 'feast' : '', folk: folkAt(i) });
       first = false;
     }
+    if (ignatius === 'here') add('fixed', fixedNames('12-20')[0], { rank: 'feast', folk: names(FOLK['12-20'][0], FOLK['12-20'][1]) });
     var n = FIXED_NOTES[ctx.md];
     if (n) add(n[0], names(n[1], n[2]), { folk: folkAt('note') });
     var civ = CIVIL[mdOf(g)];
@@ -1384,7 +1412,16 @@
       if (list[i].rank === 'great') ctx.rank = 'great';
       else if (list[i].rank === 'feast' && ctx.rank === 'ordinary') ctx.rank = 'feast';
     }
-    if (ctx.off >= -2 && ctx.off <= 0 && saints[0].bg.indexOf('Георги Победоносец') > 0) {
+    if (ignatius) {
+      notes.push(ignatius === 'here'
+        ? { bg: 'Св. Игнатий Богоносец (Игнажден) се чества днес, защото тази година 20 декември е неделя. Така нарежда Типикът (с. 147).',
+          en: 'St Ignatius the God-bearer (Ignazhden) is kept today because 20 December is a Sunday this year, as the Typikon directs (p. 147).', url: DECISIONS + '#st-ignatius' }
+        : { bg: 'Св. Игнатий Богоносец (Игнажден) се чества в събота, 19 декември, защото тази година 20 декември е неделя. Така нарежда Типикът (с. 147).',
+          en: 'St Ignatius the God-bearer (Ignazhden) is kept on Saturday 19 December because 20 December is a Sunday this year, as the Typikon directs (p. 147).',
+          url: DECISIONS + '#st-ignatius' });
+    }
+    if (!old) notes = notes.concat(movedNotes(ctx, g.y));
+    else if (ctx.off >= -2 && ctx.off <= 0 && saints[0].bg.indexOf('Георги Победоносец') > 0) {
       notes.push(names('Гергьовден съвпада с Великден или с двата дни преди него; службата може да бъде преместена – проверете календара на Патриаршията.',
         'St George falls on Pascha or the two days before it; the service may be moved, so check the Patriarchate\'s own calendar.'));
     }
@@ -1399,7 +1436,10 @@
     var main = null, best = -1, weight = { sunday: 6, movable: 2, memorial: 2, fixed: 1 };
     for (i = 0; i < list.length; i++) {
       var o = list[i], w = (o.rank === 'great' ? 10 : o.rank === 'feast' ? 4 : 0) + (weight[o.type] || 0);
-      if (o.id && /-begins$/.test(o.id)) w = 0;
+      // As the Patriarchate prints it, Holy Week comes before any saint; only the Annunciation (old style) stands above it.
+      if (o.type === 'movable' && ctx.off >= -6 && ctx.off <= -1 && ctx.md !== '03-25') w = 20;
+      // Clean Monday gives way only to a great feast; the other fasts begin under the name of the day's saint.
+      if (o.id === 'lent-begins') w = 9; else if (o.id && /-begins$/.test(o.id)) w = 0;
       if (w > best) { best = w; main = o; }
     }
     return {

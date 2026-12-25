@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Решения и разлики – Български православен календар</title>
+<meta name="description" content="Къде църковният календар, Типикът и календарът на Българската патриаршия се различават и какво показваме. Where the calendar, the Typikon and the Bulgarian Patriarchate's calendar differ, and what we show.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#240c0e);--ink:light-dark(#1d1113,#fdf0ea);--soft:light-dark(#6a5558,#d3b5ae);--line:light-dark(#e3d5d3,#54292c);
+  --red:light-dark(#a8161c,#ff8a80);--band:#a8161c;--stone:light-dark(#1d1113,#0d0405);--mark:light-dark(#fdf3d6,#4a2023)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,thead th{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+h1,h2,p{margin:0}
+html[lang=bg] .e,html[lang=en] .b{display:none}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+:focus-visible{outline:3px solid light-dark(#0b57d0,#ffd27a);outline-offset:2px}header :focus-visible,footer :focus-visible{outline-color:#fff}
+header{background:var(--band);color:#fff}
+header .in{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-color:currentColor}
+button{font:600 16px/1.2 "Sofia Sans",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#fff;color:#1d1113;cursor:pointer;flex:none}
+h1{font-size:clamp(40px,6vw,64px);line-height:1;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,40px);line-height:1.05;font-weight:800;text-wrap:balance}
+.text{padding-block:36px 28px}.text p{max-width:68ch;margin-top:14px}
+section{border-top:1px solid var(--line);padding-block:32px}section p{max-width:68ch;margin-top:12px}
+.table{container-type:inline-size;margin-top:20px}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:start}
+th,td{padding:14px 20px 14px 0;vertical-align:top;text-align:start;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{padding-inline-start:12px}
+thead th{position:sticky;top:0;z-index:1;background:var(--bg);font-size:24px;line-height:1.1;font-weight:800;padding-block:12px;border-bottom:3px solid var(--band)}
+tbody th{font-weight:700;line-height:1.35}tbody th a{text-decoration:none}tbody th a:hover{text-decoration:underline}
+#decisions{table-layout:fixed}#decisions th:first-child{width:21%}#decisions th:nth-child(4){width:29%}
+#decisions tr{scroll-margin-top:64px}tr:target>*{background:var(--mark)}
+.fix,.note{color:var(--red)}
+#moved td:first-child{width:72px;font-variant-numeric:tabular-nums}#moved th[scope=row]{font-weight:400}#moved .same td:last-child{font-weight:700}
+#refs{table-layout:fixed}#refs th:first-child{width:27%}#refs th:nth-child(2){width:22%}
+footer{background:var(--stone);color:#fff;font-size:15px}footer .in{padding-block:22px}footer p{max-width:80ch}footer p+p{margin-top:8px}footer a{text-decoration-color:currentColor}
+/* On a narrow screen each row becomes a card, and every cell says which column it was. */
+html[lang=bg]{--c2:"В Типика";--c3:"В календара на Патриаршията";--c4:"В нашия календар";--r2:"Отпечатано";--r3:"В Типика";--m3:"По Типика";--m4:"Патриаршията"}
+html[lang=en]{--c2:"In the Typikon";--c3:"In the Patriarchate's calendar";--c4:"In our calendar";--r2:"Printed";--r3:"In the Typikon";--m3:"By the Typikon";--m4:"The Patriarchate"}
+@container (width < 780px){
+  .cards,.cards tbody,.cards tr,.cards th,.cards td{display:block}.cards thead{display:none}
+  .cards#decisions th,.cards#refs th{width:auto}
+  .cards tr{border-top:3px solid var(--band);padding-block:12px 20px}.cards tr>*{border:0;padding:0}.cards td:first-child,.cards th:first-child{padding:0}
+  .cards tbody th{font:800 27px/1.1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+  .cards td{margin-top:12px}.cards td::before{display:block;color:var(--soft);font-size:15px;font-weight:600}
+  #decisions td:nth-child(2)::before{content:var(--c2)}#decisions td:nth-child(3)::before{content:var(--c3)}#decisions td:nth-child(4)::before{content:var(--c4)}
+  #refs td:nth-child(2)::before{content:var(--r2)}#refs td:nth-child(3)::before{content:var(--r3)}
+  .cards tr:target{background:var(--mark);box-shadow:0 0 0 8px var(--mark)}
+}
+@container (width < 620px){
+  #moved,#moved tbody{display:block}#moved thead{display:none}
+  #moved tr{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:4px 12px;padding-block:12px;border-bottom:1px solid var(--line)}
+  #moved tr>*{border:0;padding:0}#moved td:first-child{width:auto;font-weight:700}#moved th[scope=row]{grid-column:2/4;font-weight:700;padding:0}
+  #moved td:nth-child(3){grid-column:2}#moved td::before{display:block;color:var(--soft);font-size:15px;font-weight:600}
+  #moved td:nth-child(3)::before{content:var(--m3)}#moved td:nth-child(4)::before{content:var(--m4)}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="../"><span class="b" lang="bg">Български православен календар</span><span class="e" lang="en">Bulgarian Orthodox calendar</span></a>
+  <button id="lang" type="button">English</button>
+</div></header>
+<main>
+<div class="in text">
+  <h1 id="decisions-name"><span class="b" lang="bg">Решения и разлики</span><span class="e" lang="en">Decisions and differences</span></h1>
+  <p class="b" lang="bg">Календарът на cherkva.org се опира на два източника: календарите, които Българската патриаршия публикува за 2009–2026 г., и Типика, издаден от Св. Синод през 1980 г. Те невинаги съвпадат. Тук е записано какво казва всеки от тях в спорните случаи, какво показва нашият календар и защо.</p><p class="e" lang="en">The calendar on cherkva.org rests on two sources: the calendars the Bulgarian Patriarchate published for 2009–2026, and the Typikon issued by the Holy Synod in 1980. They do not always agree. This page records what each of them says in the disputed cases, what our calendar shows, and why.</p>
+  <p class="b" lang="bg">Следваме Патриаршията, когато тя печата едно и също всяка година. Когато тя мълчи или печата различно, гледаме Типика. Където сме избрали друго, причината е записана.</p><p class="e" lang="en">We follow the Patriarchate where it prints the same thing every year. Where it is silent or prints different things, we look to the Typikon. Where we chose otherwise, the reason is given.</p>
+  <p class="b" lang="bg">Проектът е независим. Ако календарът се различава от реда във вашата енория, следвайте енорията.</p><p class="e" lang="en">This is an independent project. If the calendar differs from the order in your parish, follow your parish.</p>
+</div>
+<div class="in"><div class="table">
+<table id="decisions" class="cards" aria-labelledby="decisions-name">
+  <thead><tr><th scope="col"><span class="b" lang="bg">Въпрос</span><span class="e" lang="en">Question</span></th><th scope="col"><span class="b" lang="bg">В Типика</span><span class="e" lang="en">In the Typikon</span></th><th scope="col"><span class="b" lang="bg">В календара на Патриаршията</span><span class="e" lang="en">In the Patriarchate's calendar</span></th><th scope="col"><span class="b" lang="bg">В нашия календар</span><span class="e" lang="en">In our calendar</span></th></tr></thead>
+  <tbody>
+  <tr id="st-ignatius">
+    <th scope="row"><a href="#st-ignatius"><span class="b" lang="bg">Св. Игнатий (Игнажден), когато 20 декември е неделя</span><span class="e" lang="en">St Ignatius (Ignazhden) when 20 December is a Sunday</span></a></th>
+    <td><span class="b" lang="bg">Службата е предния ден, в събота, 19 декември (<a href="https://cherkva.org/typikon/december/20/#sunday" hreflang="bg">с. 147</a>).</span><span class="e" lang="en">The service is held the day before, on Saturday 19 December (<a href="https://cherkva.org/typikon/december/20/#sunday" hreflang="bg">p. 147</a>).</span></td>
+    <td><span class="b" lang="bg">19 декември през <a href="https://bg-patriarshia.bg/calendar/2015" hreflang="bg">2015</a>, <a href="https://bg-patriarshia.bg/calendar/2020" hreflang="bg">2020</a> и <a href="https://bg-patriarshia.bg/calendar/2026" hreflang="bg">2026</a> г. Само през <a href="https://bg-patriarshia.bg/calendar/2009" hreflang="bg">2009</a> г. е отпечатан на самата неделя, 20 декември.</span><span class="e" lang="en">19 December in <a href="https://bg-patriarshia.bg/calendar/2015" hreflang="bg">2015</a>, <a href="https://bg-patriarshia.bg/calendar/2020" hreflang="bg">2020</a> and <a href="https://bg-patriarshia.bg/calendar/2026" hreflang="bg">2026</a>. Only in <a href="https://bg-patriarshia.bg/calendar/2009" hreflang="bg">2009</a> was he printed on the Sunday itself, 20 December.</span></td>
+    <td><span class="b" lang="bg"><strong class="fix">Поправено.</strong> Празникът е на 19 декември, с бележка и на двата дни. До 25 декември 2026 г. календарът го показваше на 20 декември. Св. Йоан Кронщадски остава на 20 декември, както е отпечатан в календарите за 2020 и 2026 г.</span><span class="e" lang="en"><strong class="fix">Corrected.</strong> The feast is on 19 December, with a note on both days. Until 25 December 2026 the calendar showed it on 20 December. St John of Kronstadt stays on 20 December, as printed in the calendars for 2020 and 2026.</span></td>
+  </tr>
+  <tr id="holy-week-title">
+    <th scope="row"><a href="#holy-week-title"><span class="b" lang="bg">Заглавието на дните от Страстната седмица</span><span class="e" lang="en">The title of the days of Holy Week</span></a></th>
+    <td><span class="b" lang="bg">Всеки ден от Страстната седмица има своя служба в триода, например Велики понеделник (<a href="https://cherkva.org/typikon/triodion/great-monday/" hreflang="bg">с. 446</a>).</span><span class="e" lang="en">Each day of Holy Week has its own service in the Triodion, such as Great Monday (<a href="https://cherkva.org/typikon/triodion/great-monday/" hreflang="bg">p. 446</a>).</span></td>
+    <td><span class="b" lang="bg">През всички 18 години (2009–2026) първо е отпечатан денят от Страстната седмица, а след него светците.</span><span class="e" lang="en">In all 18 years (2009–2026) the day of Holy Week is printed first and the saints after it.</span></td>
+    <td><span class="b" lang="bg"><strong class="fix">Поправено.</strong> Денят от Страстната седмица винаги е заглавието. До 25 декември 2026 г. по-голям светец можеше да го измести: на 6 април 2026 г., Велики понеделник, пръв беше св. Методий. По стария календар Благовещение може да се падне в Страстната седмица и само то остава преди нейния ден.</span><span class="e" lang="en"><strong class="fix">Corrected.</strong> The day of Holy Week is always the title. Until 25 December 2026 a major saint could take its place: on 6 April 2026, Great Monday, St Methodius came first. In the old calendar the Annunciation can fall in Holy Week, and only it still comes before the day.</span></td>
+  </tr>
+  <tr id="clean-monday">
+    <th scope="row"><a href="#clean-monday"><span class="b" lang="bg">Заглавието на Чисти понеделник</span><span class="e" lang="en">The title of Clean Monday</span></a></th>
+    <td><span class="b" lang="bg">Първият ден на Великия пост има своя служба в триода (<a href="https://cherkva.org/typikon/triodion/week-1-monday/" hreflang="bg">с. 424</a>).</span><span class="e" lang="en">The first day of Great Lent has its own service in the Triodion (<a href="https://cherkva.org/typikon/triodion/week-1-monday/" hreflang="bg">p. 424</a>).</span></td>
+    <td><span class="b" lang="bg">Отпечатани са светците на деня. През 2015 г. и от 2017 до 2021 г. след тях е добавено „Начало на Великия пост“.</span><span class="e" lang="en">The saints of the day are printed. In 2015 and from 2017 to 2021 the words “Great Lent begins” were added after them.</span></td>
+    <td><span class="b" lang="bg"><strong class="fix">Поправено.</strong> Заглавието е „Начало на Великия пост (Чисти понеделник)“, а светците са след него. До 25 декември 2026 г. беше обратно. Тук съзнателно не следваме реда на Патриаршията, защото в този ден повечето хора търсят поста.</span><span class="e" lang="en"><strong class="fix">Corrected.</strong> The title is “Great Lent begins (Clean Monday)”, with the saints after it. Until 25 December 2026 it was the other way round. Here we knowingly do not follow the Patriarchate's order, because on this day most people are looking for the fast.</span></td>
+  </tr>
+  <tr id="moved-feasts">
+    <th scope="row"><a href="#moved-feasts"><span class="b" lang="bg">Празници, чиято служба Типикът премества</span><span class="e" lang="en">Feasts whose service the Typikon moves</span></a></th>
+    <td><span class="b" lang="bg">Когато празник съвпадне със Страстната седмица, Пасха, Задушница или друг такъв ден, Типикът често мести службата му. Например, когато Пасха е на 2 май, службата на св. Борис е в Светлия понеделник (<a href="https://cherkva.org/typikon/may/2/#i-1" hreflang="bg">с. 281</a>).</span><span class="e" lang="en">When a feast falls in Holy Week, on Pascha, on a Memorial Saturday or on another such day, the Typikon often moves its service. For example, when Pascha is on 2 May, the service of St Boris is held on Bright Monday (<a href="https://cherkva.org/typikon/may/2/#i-1" hreflang="bg">p. 281</a>).</span></td>
+    <td><span class="b" lang="bg">Понякога избира деня от Типика, понякога друг ден, а понякога не мести празника. Всички случаи от 2009 до 2026 г. са <a href="#moved-by-year">в таблицата по-долу</a>.</span><span class="e" lang="en">Sometimes it gives the Typikon's day, sometimes another day, and sometimes it does not move the feast. All cases from 2009 to 2026 are <a href="#moved-by-year">in the table below</a>.</span></td>
+    <td><span class="b" lang="bg"><strong class="note">Добавена бележка.</strong> Светецът остава на обичайната си дата, а бележка и на двата дни казва кога е службата според Типика. Не сменяме датата, защото не можем да знаем кой ден ще избере Патриаршията.</span><span class="e" lang="en"><strong class="note">Note added.</strong> The saint stays on the usual date, and a note on both days says when the service is held by the Typikon. We do not change the date, because we cannot know which day the Patriarchate will choose.</span></td>
+  </tr>
+  <tr id="st-george">
+    <th scope="row"><a href="#st-george"><span class="b" lang="bg">Гергьовден: 23 април или 6 май</span><span class="e" lang="en">St George: 23 April or 6 May</span></a></th>
+    <td><span class="b" lang="bg">Празникът е под 23 април (<a href="https://cherkva.org/typikon/april/23/" hreflang="bg">с. 265</a>). Ако се случи във Великия пост, в Страстната седмица, на Пасха или в Светлия понеделник, службата е в Светлия понеделник.</span><span class="e" lang="en">The feast is under 23 April (<a href="https://cherkva.org/typikon/april/23/" hreflang="bg">p. 265</a>). If it falls in Great Lent, in Holy Week, on Pascha or on Bright Monday, the service is held on Bright Monday.</span></td>
+    <td><span class="b" lang="bg">На 6 май през всички 18 години.</span><span class="e" lang="en">On 6 May in all 18 years.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> Празникът е на 6 май. Правилата на Типика прилагаме според това колко дни има между 6 май и Пасха. Ако 6 май е на Пасха или преди нея, както през 1983 г., денят носи бележка.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> The feast is on 6 May. We apply the Typikon's rules by the number of days between 6 May and Pascha. When 6 May is on or before Pascha, as in 1983, the day carries a note.</span></td>
+  </tr>
+  <tr id="st-cyril">
+    <th scope="row"><a href="#st-cyril"><span class="b" lang="bg">Св. Кирил на 14 февруари 2026 г., Задушница</span><span class="e" lang="en">St Cyril on 14 February 2026, a Memorial Saturday</span></a></th>
+    <td><span class="b" lang="bg">Страницата за 14 февруари (<a href="https://cherkva.org/typikon/february/14/" hreflang="bg">с. 225</a>) не казва какво да се прави на Задушница. За 24 февруари в същия случай службата е в петък (<a href="https://cherkva.org/typikon/february/24/#3" hreflang="bg">с. 228, т. 3</a>).</span><span class="e" lang="en">The page for 14 February (<a href="https://cherkva.org/typikon/february/14/" hreflang="bg">p. 225</a>) does not say what to do on a Memorial Saturday. For 24 February in the same case the service is held on Friday (<a href="https://cherkva.org/typikon/february/24/#3" hreflang="bg">p. 228, case 3</a>).</span></td>
+    <td><span class="b" lang="bg">На 14 февруари <a href="https://bg-patriarshia.bg/calendar/2026" hreflang="bg">2026</a> г., с препратка и към двете страници.</span><span class="e" lang="en">On 14 February <a href="https://bg-patriarshia.bg/calendar/2026" hreflang="bg">2026</a>, with a reference to both pages.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> Св. Кирил е на 14 февруари, без бележка, защото Типикът не мести изрично тази служба.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> St Cyril is on 14 February, without a note, because the Typikon does not expressly move this service.</span></td>
+  </tr>
+  <tr id="fish-wednesday-friday">
+    <th scope="row"><a href="#fish-wednesday-friday"><span class="b" lang="bg">Риба в сряда и петък</span><span class="e" lang="en">Fish on Wednesdays and Fridays</span></a></th>
+    <td><span class="b" lang="bg">Разрешава риба в сряда и петък извън постите, през Петровия пост и в Рождественския пост от 22 ноември до 19 декември (<a href="https://cherkva.org/typikon/appendix/13/#g" hreflang="bg">с. 512</a>).</span><span class="e" lang="en">Allows fish on Wednesdays and Fridays outside the long fasts, in the Apostles' Fast, and in the Nativity Fast from 22 November to 19 December (<a href="https://cherkva.org/typikon/appendix/13/#g" hreflang="bg">p. 512</a>).</span></td>
+    <td><span class="b" lang="bg">Отбелязва риба в сряда и петък почти само на празници.</span><span class="e" lang="en">Marks fish on Wednesdays and Fridays almost only on feasts.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> Оставяме олио, което е по-строгата днешна практика. Всеки такъв ден носи бележка, че Типикът разрешава риба.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> We keep oil, which is the stricter practice of today. Each of these days carries a note that the Typikon allows fish.</span></td>
+  </tr>
+  <tr id="fish-22-november">
+    <th scope="row"><a href="#fish-22-november"><span class="b" lang="bg">Риба в Рождественския пост от 22 ноември</span><span class="e" lang="en">Fish in the Nativity Fast from 22 November</span></a></th>
+    <td><span class="b" lang="bg">Първата седмица е с олио, а в останалите дни до 19 декември се разрешава риба (<a href="https://cherkva.org/typikon/appendix/13/#g" hreflang="bg">с. 512</a>).</span><span class="e" lang="en">The first week is with oil, and on the other days until 19 December fish is allowed (<a href="https://cherkva.org/typikon/appendix/13/#g" hreflang="bg">p. 512</a>).</span></td>
+    <td><span class="b" lang="bg">На 22 ноември няма знак за риба в нито една от 18-те години. <a href="https://bg-patriarshia.bg/birth-post" hreflang="bg">Страницата за Рождественския пост</a> споменава риба по традиция само на 21 ноември и 6 декември.</span><span class="e" lang="en">There is no fish mark on 22 November in any of the 18 years. The <a href="https://bg-patriarshia.bg/birth-post" hreflang="bg">page about the Nativity Fast</a> mentions fish, by tradition, only on 21 November and 6 December.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> Рибата е разрешена от 22 ноември до 19 декември без сряда и петък, както е в Типика. Ако спазвате по-строг ред, посъветвайте се със свещеника си.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> Fish is allowed from 22 November to 19 December except on Wednesdays and Fridays, as in the Typikon. If you keep a stricter rule, ask your priest.</span></td>
+  </tr>
+  <tr id="november-21">
+    <th scope="row"><a href="#november-21"><span class="b" lang="bg">Риба на 21 ноември, Въведение Богородично</span><span class="e" lang="en">Fish on 21 November, the Entry of the Theotokos</span></a></th>
+    <td><span class="b" lang="bg">Денят не е сред изброените празници с риба: Благовещение, Преображение и Връбница (<a href="https://cherkva.org/typikon/appendix/13/#g" hreflang="bg">с. 512</a>).</span><span class="e" lang="en">The day is not among the feasts listed with fish: the Annunciation, the Transfiguration and Palm Sunday (<a href="https://cherkva.org/typikon/appendix/13/#g" hreflang="bg">p. 512</a>).</span></td>
+    <td><span class="b" lang="bg">„Разрешава се риба“ всяка година от 2010 до 2026 г.</span><span class="e" lang="en">“Fish is allowed” every year from 2010 to 2026.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> Риба, както печата Патриаршията.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> Fish, as the Patriarchate prints.</span></td>
+  </tr>
+  <tr id="september-14">
+    <th scope="row"><a href="#september-14"><span class="b" lang="bg">Постът на 14 септември, Кръстовден</span><span class="e" lang="en">The fast on 14 September, the Exaltation of the Cross</span></a></th>
+    <td><span class="b" lang="bg">Два текста, които не съвпадат. На <a href="https://cherkva.org/typikon/appendix/13/#v" hreflang="bg">с. 512</a> постът е с олио. На <a href="https://cherkva.org/typikon/page/81/" hreflang="bg">с. 81</a> денят е постен, а олио и вино се разрешават само в събота и неделя.</span><span class="e" lang="en">Two passages that do not agree. On <a href="https://cherkva.org/typikon/appendix/13/#v" hreflang="bg">p. 512</a> the fast is with oil. On <a href="https://cherkva.org/typikon/page/81/" hreflang="bg">p. 81</a> it is a fast day, and oil and wine are allowed only on Saturday and Sunday.</span></td>
+    <td><span class="b" lang="bg">„Строг пост“, когато денят е делничен, и само „Пост“ в събота и неделя.</span><span class="e" lang="en">“Strict fast” when it is a weekday, and only “Fast” on Saturday and Sunday.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> Строг пост, а в събота и неделя олио, както печата Патриаршията.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> Strict fast, with oil on Saturday and Sunday, as the Patriarchate prints.</span></td>
+  </tr>
+  <tr id="great-thursday-saturday">
+    <th scope="row"><a href="#great-thursday-saturday"><span class="b" lang="bg">Постът на Велики четвъртък и Велика събота</span><span class="e" lang="en">The fast on Great Thursday and Great Saturday</span></a></th>
+    <td><span class="b" lang="bg">Строг пост от понеделник до сряда (<a href="https://cherkva.org/typikon/appendix/13/#b" hreflang="bg">с. 511</a>), а на Велики петък не се яде нищо. За четвъртък и събота не казва нищо.</span><span class="e" lang="en">Strict fast from Monday to Wednesday (<a href="https://cherkva.org/typikon/appendix/13/#b" hreflang="bg">p. 511</a>), and nothing is eaten on Great Friday. It says nothing about Thursday and Saturday.</span></td>
+    <td><span class="b" lang="bg">Няма знак за поста в тези два дни.</span><span class="e" lang="en">There is no fasting mark on these two days.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> Строг пост, като в началото на седмицата.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> Strict fast, as at the beginning of the week.</span></td>
+  </tr>
+  <tr id="sundays-before-triodion">
+    <th scope="row"><a href="#sundays-before-triodion"><span class="b" lang="bg">Неделите преди Неделята на митаря и фарисея</span><span class="e" lang="en">The Sundays before the Publican and the Pharisee</span></a></th>
+    <td><span class="b" lang="bg">Редът на четивата зависи от датата на Пасха (<a href="https://cherkva.org/typikon/appendix/1/" hreflang="bg">с. 483–485</a>). При три или повече недели втората е на Йерихонския слепец.</span><span class="e" lang="en">The order of the readings depends on the date of Pascha (<a href="https://cherkva.org/typikon/appendix/1/" hreflang="bg">pp. 483–485</a>). With three or more Sundays, the second is of the Blind Man of Jericho.</span></td>
+    <td><span class="b" lang="bg">През <a href="https://bg-patriarshia.bg/calendar/2024" hreflang="bg">2024</a> г. (шест недели) и <a href="https://bg-patriarshia.bg/calendar/2025" hreflang="bg">2025</a> г. (три недели) Йерихонският слепец е пропуснат.</span><span class="e" lang="en">In <a href="https://bg-patriarshia.bg/calendar/2024" hreflang="bg">2024</a> (six Sundays) and <a href="https://bg-patriarshia.bg/calendar/2025" hreflang="bg">2025</a> (three Sundays) the Blind Man of Jericho is left out.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> За тези две години показваме отпечатаното. Редът от 2024 г. важи и за следващите години с шест недели (2040, 2051 и 2078), защото друг отпечатан пример няма. Редът от 2025 г. остава само за нея.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> For these two years we show what was printed. The order of 2024 also holds for the next years with six Sundays (2040, 2051 and 2078), because there is no other printed example. The order of 2025 stays with that year only.</span></td>
+  </tr>
+  <tr id="fish-printed-once">
+    <th scope="row"><a href="#fish-printed-once"><span class="b" lang="bg">Риба на 17 януари 2014 г. и 30 ноември 2022 г.</span><span class="e" lang="en">Fish on 17 January 2014 and 30 November 2022</span></a></th>
+    <td><span class="b" lang="bg">Двата дни са петък и сряда, в които Типикът разрешава риба (<a href="https://cherkva.org/typikon/appendix/13/#g" hreflang="bg">с. 512</a>).</span><span class="e" lang="en">The two days are a Friday and a Wednesday, on which the Typikon allows fish (<a href="https://cherkva.org/typikon/appendix/13/#g" hreflang="bg">p. 512</a>).</span></td>
+    <td><span class="b" lang="bg">„Разрешава се риба“ само на Антоновден <a href="https://bg-patriarshia.bg/calendar/2014" hreflang="bg">2014</a> г. и на Андреевден <a href="https://bg-patriarshia.bg/calendar/2022" hreflang="bg">2022</a> г., когато тези празници са в сряда или петък. През <a href="https://bg-patriarshia.bg/calendar/2011" hreflang="bg">2011</a> г. на Андреевден е добавено „ако е храмов празник“.</span><span class="e" lang="en">“Fish is allowed” only on St Anthony's Day <a href="https://bg-patriarshia.bg/calendar/2014" hreflang="bg">2014</a> and St Andrew's Day <a href="https://bg-patriarshia.bg/calendar/2022" hreflang="bg">2022</a>, among the years when these feasts are on a Wednesday or Friday. On St Andrew's Day <a href="https://bg-patriarshia.bg/calendar/2011" hreflang="bg">2011</a> the words “if it is the feast of the church” were added.</span></td>
+    <td><span class="b" lang="bg"><strong class="keep">Запазено.</strong> Риба само на тези две дати. В другите години остава олио.</span><span class="e" lang="en"><strong class="keep">Kept.</strong> Fish on these two dates only. In other years it stays oil.</span></td>
+  </tr>
+  </tbody>
+</table>
+</div></div>
+<section id="moved-by-year" style="margin-top:48px"><div class="in">
+  <h2 id="moved-name"><span class="b" lang="bg">Преместените празници от 2009 до 2026 г.</span><span class="e" lang="en">The moved feasts from 2009 to 2026</span></h2>
+  <p class="b" lang="bg">В 4 от тези 21 случая Патриаршията е отпечатала деня от Типика. Св. Игнатий е <a href="#st-ignatius">в първата таблица</a>.</p><p class="e" lang="en">In 4 of these 21 cases the Patriarchate printed the Typikon's day. St Ignatius is <a href="#st-ignatius">in the first table</a>.</p>
+  <p class="b" lang="bg">През 2027 г. по Типика службите на св. Марк (25 април), св. Яков (30 април) и св. Борис (2 май) са в Светлия понеделник, 3 май, а тази на св. Наум (20 юни) е на 21 юни. Кой ден ще избере Патриаршията, още не знаем.</p><p class="e" lang="en">In 2027, by the Typikon, the services of St Mark (25 April), St James (30 April) and St Boris (2 May) are held on Bright Monday, 3 May, and that of St Naum (20 June) on 21 June. We do not know yet which days the Patriarchate will choose.</p>
+<div class="table">
+<table id="moved" aria-labelledby="moved-name">
+  <thead><tr><th scope="col"><span class="b" lang="bg">Година</span><span class="e" lang="en">Year</span></th><th scope="col"><span class="b" lang="bg">Празник</span><span class="e" lang="en">Feast</span></th><th scope="col"><span class="b" lang="bg">По Типика</span><span class="e" lang="en">By the Typikon</span></th><th scope="col"><span class="b" lang="bg">В календара на Патриаршията</span><span class="e" lang="en">In the Patriarchate's calendar</span></th></tr></thead>
+  <tbody>
+  <tr class="same"><td>2013</td><th scope="row"><span class="b" lang="bg">Св. 40 мъченици Севастийски, 9 март</span><span class="e" lang="en">The Forty Martyrs of Sebaste, 9 March</span></th><td><span class="b" lang="bg">8 март</span><span class="e" lang="en">8 March</span></td><td><span class="b" lang="bg">8 март, като в Типика</span><span class="e" lang="en">8 March, as in the Typikon</span></td></tr>
+  <tr><td>2013</td><th scope="row"><span class="b" lang="bg">Св. апостол и евангелист Марк, 25 април</span><span class="e" lang="en">Apostle and Evangelist Mark, 25 April</span></th><td><span class="b" lang="bg">6 май</span><span class="e" lang="en">6 May</span></td><td><span class="b" lang="bg">7 май</span><span class="e" lang="en">7 May</span></td></tr>
+  <tr><td>2013</td><th scope="row"><span class="b" lang="bg">Св. апостол Яков Зеведеев, 30 април</span><span class="e" lang="en">Apostle James, son of Zebedee, 30 April</span></th><td><span class="b" lang="bg">6 май</span><span class="e" lang="en">6 May</span></td><td><span class="b" lang="bg">12 май</span><span class="e" lang="en">12 May</span></td></tr>
+  <tr><td>2013</td><th scope="row"><span class="b" lang="bg">Св. цар Борис-Михаил, 2 май</span><span class="e" lang="en">St Boris-Michael, Tsar of Bulgaria, 2 May</span></th><td><span class="b" lang="bg">6 май</span><span class="e" lang="en">6 May</span></td><td><span class="b" lang="bg">9 май</span><span class="e" lang="en">9 May</span></td></tr>
+  <tr><td>2014</td><th scope="row"><span class="b" lang="bg">Събор на св. архангел Гавриил, 13 юли</span><span class="e" lang="en">Synaxis of the Archangel Gabriel, 13 July</span></th><td><span class="b" lang="bg">14 юли</span><span class="e" lang="en">14 July</span></td><td><span class="b" lang="bg">13 юли</span><span class="e" lang="en">13 July</span></td></tr>
+  <tr class="same"><td>2015</td><th scope="row"><span class="b" lang="bg">Успение на св. Методий Славянобългарски, 6 април</span><span class="e" lang="en">Repose of St Methodius, Teacher of the Slavs, 6 April</span></th><td><span class="b" lang="bg">3 април</span><span class="e" lang="en">3 April</span></td><td><span class="b" lang="bg">3 април, като в Типика</span><span class="e" lang="en">3 April, as in the Typikon</span></td></tr>
+  <tr><td>2016</td><th scope="row"><span class="b" lang="bg">Св. апостол и евангелист Марк, 25 април</span><span class="e" lang="en">Apostle and Evangelist Mark, 25 April</span></th><td><span class="b" lang="bg">2 май</span><span class="e" lang="en">2 May</span></td><td><span class="b" lang="bg">3 май</span><span class="e" lang="en">3 May</span></td></tr>
+  <tr><td>2016</td><th scope="row"><span class="b" lang="bg">Св. апостол Яков Зеведеев, 30 април</span><span class="e" lang="en">Apostle James, son of Zebedee, 30 April</span></th><td><span class="b" lang="bg">2 май</span><span class="e" lang="en">2 May</span></td><td><span class="b" lang="bg">4 май</span><span class="e" lang="en">4 May</span></td></tr>
+  <tr><td>2018</td><th scope="row"><span class="b" lang="bg">Св. свещеномъченик Харалампий, 10 февруари</span><span class="e" lang="en">Hieromartyr Haralambos, 10 February</span></th><td><span class="b" lang="bg">9 февруари</span><span class="e" lang="en">9 February</span></td><td><span class="b" lang="bg">10 февруари</span><span class="e" lang="en">10 February</span></td></tr>
+  <tr><td>2018</td><th scope="row"><span class="b" lang="bg">Успение на св. Методий Славянобългарски, 6 април</span><span class="e" lang="en">Repose of St Methodius, Teacher of the Slavs, 6 April</span></th><td><span class="b" lang="bg">30 март</span><span class="e" lang="en">30 March</span></td><td><span class="b" lang="bg">6 април</span><span class="e" lang="en">6 April</span></td></tr>
+  <tr class="same"><td>2019</td><th scope="row"><span class="b" lang="bg">Св. апостол и евангелист Марк, 25 април</span><span class="e" lang="en">Apostle and Evangelist Mark, 25 April</span></th><td><span class="b" lang="bg">29 април</span><span class="e" lang="en">29 April</span></td><td><span class="b" lang="bg">29 април, като в Типика</span><span class="e" lang="en">29 April, as in the Typikon</span></td></tr>
+  <tr class="same"><td>2021</td><th scope="row"><span class="b" lang="bg">Св. апостол и евангелист Марк, 25 април</span><span class="e" lang="en">Apostle and Evangelist Mark, 25 April</span></th><td><span class="b" lang="bg">3 май</span><span class="e" lang="en">3 May</span></td><td><span class="b" lang="bg">3 май, като в Типика</span><span class="e" lang="en">3 May, as in the Typikon</span></td></tr>
+  <tr><td>2021</td><th scope="row"><span class="b" lang="bg">Св. апостол Яков Зеведеев, 30 април</span><span class="e" lang="en">Apostle James, son of Zebedee, 30 April</span></th><td><span class="b" lang="bg">3 май</span><span class="e" lang="en">3 May</span></td><td><span class="b" lang="bg">4 май</span><span class="e" lang="en">4 May</span></td></tr>
+  <tr><td>2021</td><th scope="row"><span class="b" lang="bg">Св. цар Борис-Михаил, 2 май</span><span class="e" lang="en">St Boris-Michael, Tsar of Bulgaria, 2 May</span></th><td><span class="b" lang="bg">3 май</span><span class="e" lang="en">3 May</span></td><td><span class="b" lang="bg">5 май</span><span class="e" lang="en">5 May</span></td></tr>
+  <tr><td>2021</td><th scope="row"><span class="b" lang="bg">Преп. Наум Охридски, 20 юни</span><span class="e" lang="en">St Naum of Ohrid, 20 June</span></th><td><span class="b" lang="bg">21 юни</span><span class="e" lang="en">21 June</span></td><td><span class="b" lang="bg">20 юни</span><span class="e" lang="en">20 June</span></td></tr>
+  <tr><td>2024</td><th scope="row"><span class="b" lang="bg">Св. 40 мъченици Севастийски, 9 март</span><span class="e" lang="en">The Forty Martyrs of Sebaste, 9 March</span></th><td><span class="b" lang="bg">8 март</span><span class="e" lang="en">8 March</span></td><td><span class="b" lang="bg">9 март</span><span class="e" lang="en">9 March</span></td></tr>
+  <tr><td>2024</td><th scope="row"><span class="b" lang="bg">Св. апостол и евангелист Марк, 25 април</span><span class="e" lang="en">Apostle and Evangelist Mark, 25 April</span></th><td><span class="b" lang="bg">6 май</span><span class="e" lang="en">6 May</span></td><td><span class="b" lang="bg">25 април</span><span class="e" lang="en">25 April</span></td></tr>
+  <tr><td>2024</td><th scope="row"><span class="b" lang="bg">Св. апостол Яков Зеведеев, 30 април</span><span class="e" lang="en">Apostle James, son of Zebedee, 30 April</span></th><td><span class="b" lang="bg">6 май</span><span class="e" lang="en">6 May</span></td><td><span class="b" lang="bg">30 април и 12 май</span><span class="e" lang="en">30 April and 12 May</span></td></tr>
+  <tr><td>2024</td><th scope="row"><span class="b" lang="bg">Св. цар Борис-Михаил, 2 май</span><span class="e" lang="en">St Boris-Michael, Tsar of Bulgaria, 2 May</span></th><td><span class="b" lang="bg">6 май</span><span class="e" lang="en">6 May</span></td><td><span class="b" lang="bg">2 май, с бележка, че службата се премества на 7 май</span><span class="e" lang="en">2 May, with a note that the service moves to 7 May</span></td></tr>
+  <tr><td>2025</td><th scope="row"><span class="b" lang="bg">Събор на св. архангел Гавриил, 13 юли</span><span class="e" lang="en">Synaxis of the Archangel Gabriel, 13 July</span></th><td><span class="b" lang="bg">14 юли</span><span class="e" lang="en">14 July</span></td><td><span class="b" lang="bg">13 юли</span><span class="e" lang="en">13 July</span></td></tr>
+  <tr><td>2026</td><th scope="row"><span class="b" lang="bg">Успение на св. Методий Славянобългарски, 6 април</span><span class="e" lang="en">Repose of St Methodius, Teacher of the Slavs, 6 April</span></th><td><span class="b" lang="bg">3 април</span><span class="e" lang="en">3 April</span></td><td><span class="b" lang="bg">6 април</span><span class="e" lang="en">6 April</span></td></tr>
+  </tbody>
+</table>
+</div></div></section>
+<section id="references-2026"><div class="in">
+  <h2 id="refs-name"><span class="b" lang="bg">Препратките към Типика в календара за 2026 г.</span><span class="e" lang="en">References to the Typikon in the 2026 calendar</span></h2>
+  <p class="b" lang="bg">Календарът на Патриаршията за <a href="https://bg-patriarshia.bg/calendar/2026" hreflang="bg">2026</a> г. препраща към страници от Типика 164 пъти. Сравнихме всички препратки с текста на Типика и никоя не води до грешна страница. Тези четири са неясни или непълни:</p><p class="e" lang="en">The Patriarchate's calendar for <a href="https://bg-patriarshia.bg/calendar/2026" hreflang="bg">2026</a> refers to pages of the Typikon 164 times. We compared every reference with the text of the Typikon, and none leads to a wrong page. These four are unclear or incomplete:</p>
+<div class="table">
+<table id="refs" class="cards" aria-labelledby="refs-name">
+  <thead><tr><th scope="col"><span class="b" lang="bg">Ден</span><span class="e" lang="en">Day</span></th><th scope="col"><span class="b" lang="bg">Отпечатано</span><span class="e" lang="en">Printed</span></th><th scope="col"><span class="b" lang="bg">В Типика</span><span class="e" lang="en">In the Typikon</span></th></tr></thead>
+  <tbody>
+  <tr>
+    <th scope="row"><span class="b" lang="bg">2 май, св. Борис</span><span class="e" lang="en">2 May, St Boris</span></th>
+    <td><span class="b" lang="bg"><a href="https://cherkva.org/typikon/may/2/#ii-5" hreflang="bg">с. 290, т. 5</a></span><span class="e" lang="en"><a href="https://cherkva.org/typikon/may/2/#ii-5" hreflang="bg">p. 290, case 5</a></span></td>
+    <td><span class="b" lang="bg">Тази точка е за храмовете на св. Атанасий. За св. Борис на този ден, отдание на Неделята на мироносиците, важи <a href="https://cherkva.org/typikon/may/2/#i-2" hreflang="bg">с. 283, т. 2</a>.</span><span class="e" lang="en">This case is for churches of St Athanasius. For St Boris on this day, the leavetaking of the Myrrh-bearing Women, it is <a href="https://cherkva.org/typikon/may/2/#i-2" hreflang="bg">p. 283, case 2</a>.</span></td>
+  </tr>
+  <tr>
+    <th scope="row"><span class="b" lang="bg">18 януари, неделя, св. Атанасий и св. Йоаким Търновски</span><span class="e" lang="en">18 January, a Sunday, St Athanasius and St Joachim of Tarnovo</span></th>
+    <td><span class="b" lang="bg"><a href="https://cherkva.org/typikon/january/18/#2" hreflang="bg">с. 188</a></span><span class="e" lang="en"><a href="https://cherkva.org/typikon/january/18/#2" hreflang="bg">p. 188</a></span></td>
+    <td><span class="b" lang="bg">Там е редът само за св. Атанасий. Редът за двамата светци в неделя е на <a href="https://cherkva.org/typikon/january/18/#4" hreflang="bg">с. 190, т. 4</a> и се извършва, след като бъде отпечатана отделна служба за св. Йоаким. Дали вече е отпечатана, не сме проверили.</span><span class="e" lang="en">The order there is for St Athanasius alone. The order for both saints on a Sunday is on <a href="https://cherkva.org/typikon/january/18/#4" hreflang="bg">p. 190, case 4</a>, to be used once a separate service for St Joachim is printed. We have not checked whether it has been.</span></td>
+  </tr>
+  <tr>
+    <th scope="row"><span class="b" lang="bg">16 август, неделя</span><span class="e" lang="en">16 August, a Sunday</span></th>
+    <td><span class="b" lang="bg"><a href="https://cherkva.org/typikon/august/16/#sunday" hreflang="bg">с. 400 и с. 401</a></span><span class="e" lang="en"><a href="https://cherkva.org/typikon/august/16/#sunday" hreflang="bg">pp. 400 and 401</a></span></td>
+    <td><span class="b" lang="bg">Редът за 16 август започва на с. 400 и свършва на с. 401. Следващият ред на с. 401, за <a href="https://cherkva.org/typikon/august/sunday-after-dormition/" hreflang="bg">Неделята след Успение Богородично</a>, не важи за 16 август.</span><span class="e" lang="en">The order for 16 August begins on p. 400 and ends on p. 401. The next one on p. 401, for the <a href="https://cherkva.org/typikon/august/sunday-after-dormition/" hreflang="bg">Sunday after the Dormition</a>, does not apply to 16 August.</span></td>
+  </tr>
+  <tr>
+    <th scope="row"><span class="b" lang="bg">9 март, Св. 40 мъченици</span><span class="e" lang="en">9 March, the Forty Martyrs</span></th>
+    <td><span class="b" lang="bg"><a href="https://cherkva.org/typikon/march/9/#9" hreflang="bg">с. 239, т. 9</a> и <a href="https://cherkva.org/typikon/march/9/#6" hreflang="bg">т. 6</a></span><span class="e" lang="en"><a href="https://cherkva.org/typikon/march/9/#9" hreflang="bg">p. 239, case 9</a> and <a href="https://cherkva.org/typikon/march/9/#6" hreflang="bg">case 6</a></span></td>
+    <td><span class="b" lang="bg">Точка 9 е на с. 239, но точка 6 е на с. 236.</span><span class="e" lang="en">Case 9 is on p. 239, but case 6 is on p. 236.</span></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+  <p class="b" lang="bg">Не сме проверявали страниците на апостолските и евангелските четива.</p><p class="e" lang="en">We have not checked the page numbers of the Epistle and Gospel readings.</p>
+</div></section>
+</main>
+<footer><div class="in">
+  <p class="b" lang="bg">Последна промяна: 25 декември 2026 г. Същите решения са записани и в <a href="https://github.com/cherkva/calendar/blob/main/DECISIONS.md">GitHub</a>. Ако намерите грешка, <a href="https://github.com/cherkva/calendar/issues">съобщете ни</a>.</p><p class="e" lang="en">Last changed: 25 December 2026. The same decisions are recorded on <a href="https://github.com/cherkva/calendar/blob/main/DECISIONS.md">GitHub</a>. If you find a mistake, <a href="https://github.com/cherkva/calendar/issues">please report it</a>.</p>
+  <p class="b" lang="bg">Независим проект, а не официален сайт на Българската православна църква. Официалният календар е на <a href="https://bg-patriarshia.bg/calendar" hreflang="bg">bg-patriarshia.bg/calendar</a>.</p><p class="e" lang="en">An independent project, not an official website of the Bulgarian Orthodox Church. The official calendar is at <a href="https://bg-patriarshia.bg/calendar" hreflang="bg">bg-patriarshia.bg/calendar</a>.</p>
+</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id), isLang = l => l === 'bg' || l === 'en';
+// The language: ?lang= in the address, else the last choice on cherkva.org, which keeps it under the same key.
+// On Back or a reload the last choice is the newer one.
+const keptLang = () => { try { return localStorage.getItem('lang'); } catch {} }, langs = [new URLSearchParams(location.search).get('lang'), keptLang()];
+if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') langs.reverse();
+let lang = langs.find(isLang) || 'bg';
+const titles = { bg: document.title, en: 'Decisions and differences – Bulgarian Orthodox calendar' };
+function setLang() {
+  document.documentElement.lang = lang; document.title = titles[lang];
+  $('lang').textContent = lang === 'bg' ? 'English' : 'Български'; $('lang').lang = lang === 'bg' ? 'en' : 'bg';
+  const u = new URL(location);
+  if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); try { history.replaceState(null, '', u); } catch {} }
+  try { localStorage.setItem('lang', lang); } catch {}
+}
+$('lang').onclick = () => { lang = lang === 'bg' ? 'en' : 'bg'; setLang(); };
+addEventListener('pageshow', e => { if (e.persisted && isLang(keptLang())) { lang = keptLang(); setLang(); } }); // Back to a page kept in memory
+setLang();
+document.getElementById(location.hash.slice(1))?.scrollIntoView(); // the other language may have a different height
+}
+</script>
+</body>
+</html>
