@@ -25,7 +25,15 @@
     }
   };
 
-  const FISH = '<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5C4 .5 12-1.5 18 4L25 0Q22.5 5 25 10L18 6C12 11.5 4 9.5 0 5Z"/></svg>';
+  // The signs of the month in index.html: cheese, fish, a drop, a leaf, an empty plate. test/print.test.js keeps the two the same.
+  const SIGNS = {
+    dairy: 'M1 8.5 12 2.5q3 1.8 3 6zM1 10h14v4h-3.2a1.8 1.8 0 0 0-3.6 0H1z',
+    fish: 'M.5 8Q5.5 1.5 11 6.7L15.5 3.5V12.5L11 9.3Q5.5 14.5 .5 8z',
+    oil: 'M8 .8Q13 7 13 10.2A5 5 0 0 1 3 10.2Q3 7 8 .8z',
+    strict: 'M2 15 1 14 3 11.8Q1.5 2 15 1 14.5 14.5 4.2 13z',
+    abstain: 'M8 1a7 7 0 1 0 .01 0zM8 3a5 5 0 0 1 2.9.9l-7 7A5 5 0 0 1 8 3zm0 10a5 5 0 0 1-2.9-.9l7-7A5 5 0 0 1 8 13z'
+  };
+  const sign = l => (SIGNS[l] ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="${SIGNS[l]}"/></svg>` : '');
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const isMemorial = o => /^memorial-/.test(o.id || '');
 
@@ -53,7 +61,7 @@
       const lv = d.fasting.level, memorial = d.observances.some(isMemorial);
       const cls = [lv, d.red && 'red', d.rank === 'great' && 'great', memorial && 'memorial'].filter(Boolean).join(' ');
       const said = [lv !== 'none' && d.fasting.name[lang], d.rank === 'great' && t.great, memorial && t.memorial].filter(Boolean).join('; ');
-      return `<td class="${cls}" data-date="${d.date}"><b>${+d.date.slice(8)}</b>${lv === 'fish' ? FISH : ''}${said ? `<span class="vh"> ${esc(said)}</span>` : ''}</td>`;
+      return `<td class="${cls}" data-date="${d.date}"><b>${+d.date.slice(8)}</b>${sign(lv)}${said ? `<span class="vh"> ${esc(said)}</span>` : ''}</td>`;
     };
 
     const month = m => {
@@ -67,7 +75,7 @@
         `${names.length ? `<ul role="list">${names.join('')}</ul>` : ''}</section>`;
     };
 
-    const key = cal.fastingLevels.map(l => `<li><i class="${l.id}"><b>1</b>${l.id === 'fish' ? FISH : ''}</i>${L(l.name)}</li>`).join('') +
+    const key = cal.fastingLevels.map(l => `<li><i class="${l.id}"><b>1</b>${sign(l.id)}</i>${L(l.name)}</li>`).join('') +
       `<li><i class="red great"><b>1</b></i>${t.great}</li><li><i class="memorial"><b>1</b></i>${t.memorial}</li>`;
     // The names of the fast-free weeks end in "– не се пости", which the line already says. Cheesefare Week is in the key: no meat.
     const period = f => `<span>${esc(f.name[lang].replace(/ – не се пости$|, fast-free$/, ''))} <b>${span(f)}</b></span>`;
@@ -83,5 +91,5 @@
 </article>`;
   }
 
-  return { sheet, feasts, title: (year, lang) => `${T[lang].title} ${year}` };
+  return { sheet, feasts, SIGNS, title: (year, lang) => `${T[lang].title} ${year}` };
 });

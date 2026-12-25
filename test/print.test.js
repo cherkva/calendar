@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const cal = require('../bg-orthodox-calendar.js');
-const { sheet, feasts } = require('../print/sheet.js');
+const { sheet, feasts, SIGNS } = require('../print/sheet.js');
+const page = p => readFileSync(join(__dirname, '..', p), 'utf8');
 
 // Old and new style, the year of the change, early and late Pascha, leap years, and the first and last year.
 const YEARS = [1583, 1950, 1968, 1983, 2000, 2010, 2024, 2026, 2027, 2028, 2040, 2100, 2799];
@@ -25,7 +26,7 @@ test('every day of the year is on the sheet once, under its weekday, with its fa
           assert.equal(+c[3], +c[2].slice(8));
           assert.equal(d.weekday.index, (i + 1) % 7, c[2]);
           assert.deepEqual(classes, [d.fasting.level, d.red && 'red', d.rank === 'great' && 'great', memorial && 'memorial'].filter(Boolean), c[2]);
-          assert.equal(cell.includes('<svg'), d.fasting.level === 'fish', c[2]);
+          assert.deepEqual([...cell.matchAll(/<path [^>]*d="([^"]+)"/g)].map(p => p[1]), d.fasting.level === 'none' ? [] : [SIGNS[d.fasting.level]], c[2]);
           assert.equal(cell.includes(d.fasting.name[lang]), d.fasting.level !== 'none', c[2]);
           seen.push(c[2]);
         });
@@ -73,6 +74,18 @@ test('each language is complete and unmixed', () => {
   }
 });
 
+test('a fast has the same sign and the same colour on the sheet as in the calendar', () => {
+  const web = page('index.html'), paper = page('print/index.html');
+  const signs = web.split('const SIGNS = {')[1].split('};')[0];
+  assert.deepEqual(Object.entries(SIGNS), [...signs.matchAll(/(\w+): '([^']+)'/g)].map(m => [m[1], m[2]]));
+  const key = sheet(cal, 2027, 'bg').split('<ul class="key"')[1].split('</ul>')[0];
+  for (const { id } of cal.fastingLevels) {
+    const colour = html => new RegExp(`--${id}:(#[0-9a-f]{6})`).exec(html)[1];
+    assert.equal(colour(paper), colour(web), id);
+    assert.equal(key.split(`<i class="${id}">`)[1].split('</i>')[0].includes(`d="${SIGNS[id]}"`), id !== 'none', id);
+  }
+});
+
 test('the calendar page leads to the sheet', () => {
-  assert.ok(readFileSync(join(__dirname, '../index.html'), 'utf8').includes('href="print/?year='));
+  assert.ok(page('index.html').includes('href="print/?year='));
 });
