@@ -24,6 +24,14 @@ This is an independent project. If the calendar differs from the order in your p
 - **Patriarchate's calendar:** In all 18 years (2009–2026) the day of Holy Week is printed first and the saints after it.
 - **Our calendar:** **Corrected.** The day of Holy Week is always the title. Until 25 December 2026 a major saint could take its place: on 6 April 2026, Great Monday, St Methodius came first. In the old calendar the Annunciation can fall in Holy Week, and only it still comes before the day.
 
+## The title of the days of Bright Week
+
+<a id="bright-week-title"></a>
+
+- **Typikon:** The days from Bright Monday to Bright Saturday have their own services in the Pentecostarion ([p. 457](https://cherkva.org/typikon/pentecostarion/bright-week/)).
+- **Patriarchate's calendar:** In all 18 years (2009–2026) the day of Bright Week is printed first and the saints after it.
+- **Our calendar:** **Corrected.** The day of Bright Week is always the title. Until 25 December 2026 a major saint could take its place: on 6 May 2021, Bright Thursday, St George came first. In the old calendar the Annunciation can also fall in Bright Week, and it still comes before the day.
+
 ## The title of Clean Monday
 
 <a id="clean-monday"></a>
