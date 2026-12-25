@@ -31,7 +31,7 @@ Every day is marked with its fasting rule, and the major feasts stand beside the
 ## In an app
 
 ```js
-const cal = require('./bg-orthodox-calendar.js');   // or: import cal from './bg-orthodox-calendar.js'
+const cal = require('./bg-orthodox-calendar.js');   // or: import cal from …, or import { day } from …
 
 cal.pascha(2027);                           // '2027-05-02'
 cal.day('2027-03-25').fasting.level;        // 'fish'
@@ -59,7 +59,7 @@ Levels, from lightest to strictest: `none`, `dairy` (no meat), `fish`, `oil`, `s
 | --- | --- |
 | Wednesday and Friday | oil; fish on a great feast |
 | Great Lent | strict in the first week (Monday–Friday), then oil; fish on the Annunciation and Palm Sunday |
-| Holy Week | strict; Great Friday no food |
+| Holy Week | strict; Great Friday no food. Oil when the Annunciation (old style) falls here, except on Great Friday |
 | Apostles' Fast (Monday after All Saints – 28 June) | fish; oil on Wednesday and Friday. No fast when Pascha is late, as in 2013 and 2024 |
 | Dormition Fast (1–14 August) | oil; fish on 6 August |
 | Nativity Fast (15 November – 24 December) | oil until 21 November and from 20 December; between them fish, but oil on Wednesday and Friday. Fish on 21 November and 6 December whatever the weekday |
@@ -103,9 +103,9 @@ Known limits (the choices behind them are in [DECISIONS.md](DECISIONS.md)):
 - The Typikon ([Appendix 13, г](https://cherkva.org/typikon/appendix/13/#g)) allows fish on ordinary Wednesdays and Fridays, including those in the Apostles' Fast and from 22 November to 19 December. The calendar keeps oil, because the Patriarchate's calendars mark fish on Wednesdays and Fridays almost only on feasts. From 1969 each of these days carries a note about it.
 - Two fish days (17 January 2014, 30 November 2022) and the Sunday order of early 2025 were printed once against the usual practice. They are stored as exceptions for those dates only.
 - Fixed feasts are old style before 20 December 1968, when the Bulgarian Church changed its calendar. For early years the dates are right, but the list of saints is today's.
-- When a feast falls on a day from which the Typikon moves its service, as St George did in 1983, the day carries a note with the Typikon's day. The Patriarchate may choose another. Old style days, which the Typikon of 1980 does not cover, have only a general note when St George falls on Pascha or the two days before it.
+- When a feast falls on a day from which the Typikon moves its service, as St George did in 1983, the day carries a note with the Typikon's day. The Patriarchate may choose another. Old style days, which the Typikon of 1980 does not cover, have only a general note when St George falls on Pascha or the two days before it. Sts Methodius and Cyril (11 May) have one too when they fall in Holy Week or on Pascha, first in 2515, because the Typikon has no case for that.
 - The title of a day is the first of these that it has: the day of Holy Week or Bright Week, a great feast, Clean Monday, the Sunday, the leading saint. On Clean Monday the Patriarchate prints the saint first.
-- Input dates are always Gregorian. Bulgaria's own civil calendar was Julian until 1916; each day also shows its old-style date.
+- Input dates are always Gregorian. Bulgaria's own civil calendar was Julian until 1916; each day also shows its old-style date. Liberation Day and the Day of the Alphabet are therefore on 19 February and 11 May old style until 1916.
 
 ## Sources
 

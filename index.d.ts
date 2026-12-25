@@ -28,14 +28,23 @@ export interface Day {
   red: boolean;
   title: Name;
   observances: Observance[];
+  /** `isFast` is false on 'none' and also on 'dairy', the meatless Cheesefare Week. */
   fasting: { level: FastingLevel; isFast: boolean; name: Name; period: { id: string; name: Name } | null };
   notes: (Name & { url?: string })[];
   /** What the Typikon (Sofia, 1980) says about this day in this year, most particular first. Empty for old style days. */
   typikon: Citation[];
 }
 export interface Feast { date: string; weekday: Weekday; movable: boolean; name: Name; id?: string; rank?: 'great' | 'feast'; folk?: Name }
+/** `great-lent` runs to Great Saturday, so it includes Holy Week, whose days have the period `holy-week` in `Day`. */
 export interface FastPeriod { id: string; name: Name; start: string; end: string; days: number; isFast: boolean }
-export interface FixedFeast { /** MM-DD, church date */ date: string; rank: Rank; names: (Name & { since?: number })[]; folk?: Name }
+export interface FixedFeast { /** MM-DD, church date */ date: string; rank: Rank;
+  /** `rank` belongs to the first name, from its `since` year if it has one. `folk` stands on the name or note it belongs to. */
+  names: (Name & { since?: number; folk?: Name })[];
+  /** Forefeast, leave-taking or eve kept on this date */
+  note?: Name & { type: 'forefeast' | 'leavetaking' | 'eve'; folk?: Name };
+  /** The same folk name, wherever it belongs */
+  folk?: Name }
+/** `eve-apostles` and `apostles-begins` are left out in years when Pascha is so late that there is no Apostles' Fast. */
 export interface MovableFeast { daysFromPascha: number; id: string; type: ObservanceType; rank: Rank; name: Name; folk?: Name; since?: number }
 
 /** Dates are 'YYYY-MM-DD' strings or Date objects (their local day). */
@@ -44,11 +53,12 @@ export function range(from: string | Date, to: string | Date, options?: Options)
 export function year(year: number | string, options?: Options): { year: number; pascha: string; days: Day[]; feasts: Feast[]; fasts: FastPeriod[] };
 export function pascha(year: number | string): string;
 export function feasts(year: number | string, options?: Options): Feast[];
+/** Fasts and fast-free weeks that begin in this year, in order. The last can end in the next year, for 2799 in 2800. */
 export function fasts(year: number | string, options?: Options): FastPeriod[];
 export function fixedFeasts(): FixedFeast[];
 export function movableFeasts(): MovableFeast[];
 export function toICS(days: Day[], options?: { lang?: 'bg' | 'en' }): string;
-export const fastingLevels: { id: FastingLevel; name: Name }[];
+export const fastingLevels: readonly { readonly id: FastingLevel; readonly name: Readonly<Name> }[];
 export const MIN_YEAR: number;
 export const MAX_YEAR: number;
 export as namespace BgOrthodoxCalendar;

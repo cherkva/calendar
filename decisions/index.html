@@ -5,12 +5,13 @@
 <title>Решения и разлики – Български православен календар</title>
 <meta name="description" content="Къде църковният календар, Типикът и календарът на Българската патриаршия се различават и какво показваме. Where the calendar, the Typikon and the Bulgarian Patriarchate's calendar differ, and what we show.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#240c0e);--ink:light-dark(#1d1113,#fdf0ea);--soft:light-dark(#6a5558,#d3b5ae);--line:light-dark(#e3d5d3,#54292c);
-  --red:light-dark(#a8161c,#ff8a80);--band:#a8161c;--stone:light-dark(#1d1113,#0d0405);--mark:light-dark(#fdf3d6,#4a2023)}
+  --bg:#ffffff;--ink:#1d1113;--soft:#6a5558;--line:#e3d5d3;
+  --red:#a8161c;--band:#a8161c;--stone:#1d1113;--mark:#fdf3d6;--focus:#0b57d0}
+@media(prefers-color-scheme:dark){:root{--bg:#240c0e;--ink:#fdf0ea;--soft:#d3b5ae;--line:#54292c;--red:#ff8a80;--stone:#0d0405;--mark:#4a2023;--focus:#ffd27a}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-wrap:break-word}
 h1,h2,thead th{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
@@ -18,7 +19,7 @@ h1,h2,p{margin:0}
 html[lang=bg] .e,html[lang=en] .b{display:none}
 .in{max-width:1240px;margin:auto;padding-inline:16px}
 a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
-:focus-visible{outline:3px solid light-dark(#0b57d0,#ffd27a);outline-offset:2px}header :focus-visible,footer :focus-visible{outline-color:#fff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}header :focus-visible,footer :focus-visible{outline-color:#fff}
 header{background:var(--band);color:#fff}
 header .in{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
 header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-color:currentColor}

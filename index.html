@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Български православен календар</title>
-<meta name="claude:search" content="Bulgarian Orthodox church calendar with fasting days for any year from 1583 to 2799. Pick a day on a year wheel coloured by fasting rule, read its feasts, saints and what may be eaten, browse a month, or list any range of days. In Bulgarian and English. Православен календар, пости и празници.">
+<meta name="description" content="Православен календар, празници и пости за всеки ден от 1583 до 2799 г. Bulgarian Orthodox church calendar with feasts, saints and fasting days for any year from 1583 to 2799.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#240c0e);--ink:light-dark(#1d1113,#fdf0ea);--soft:light-dark(#6a5558,#d3b5ae);--line:light-dark(#e3d5d3,#54292c);
-  --red:light-dark(#a8161c,#ff8a80);--band:#a8161c;--stone:light-dark(#1d1113,#0d0405);--plaster:#fff;
-  --none:#f6dd95;--dairy:#eda71f;--fish:#2877ad;--oil:#58842c;--strict:#5b2a83;--abstain:light-dark(#1d1113,#fdf0ea)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  --bg:#ffffff;--ink:#1d1113;--soft:#6a5558;--line:#e3d5d3;
+  --red:#a8161c;--band:#a8161c;--stone:#1d1113;--plaster:#fff;
+  --none:#f6dd95;--dairy:#eda71f;--fish:#2877ad;--oil:#527c28;--strict:#5b2a83;--abstain:#1d1113;--focus:#0b57d0}
+@media(prefers-color-scheme:dark){:root{--bg:#240c0e;--ink:#fdf0ea;--soft:#d3b5ae;--line:#54292c;--red:#ff8a80;--stone:#0d0405;--abstain:#fdf0ea;--focus:#ffd27a}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num,svg text{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
@@ -28,7 +28,7 @@ button{cursor:pointer;font-weight:600}
 header button,header input{border-color:transparent}
 .step{min-width:44px;padding:0;font-size:22px;line-height:1}
 #year{width:92px;text-align:center;font-weight:700}
-:focus-visible{outline:3px solid light-dark(#0b57d0,#ffd27a);outline-offset:2px}header :focus-visible{outline-color:#fff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}header :focus-visible{outline-color:#fff}
 .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:24px 36px}
 #wheel{display:block;width:100%;max-width:620px;margin:auto;touch-action:manipulation}
 #wheel .d{cursor:pointer}#wheel .d:hover{opacity:.7}
@@ -46,7 +46,9 @@ header button,header input{border-color:transparent}
 #fast.none,#fast.dairy{color:#1d1113}#fast.abstain{color:var(--bg)}
 #fast h3{font-size:28px;line-height:1.1;font-weight:800}
 #fast ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-weight:600}
-#fast s{opacity:.75;font-weight:400}
+#fast s{font-weight:400}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#down{padding-block:48px;font-size:20px}.down main>:not(#down),.down .bar{display:none}
 #note{margin-top:12px;font-weight:600}
 #typikon{margin-top:12px}#typikon li{padding-block:6px}
 #note a,#typikon a,#sheets a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
@@ -87,6 +89,8 @@ footer{background:var(--stone);color:#fff;font-size:15px}footer .in{padding-bloc
   </div>
 </div></header>
 <main>
+<noscript><p class="in" style="padding-block:24px">Включете JavaScript, за да видите календара. <span lang="en">Turn on JavaScript to see the calendar.</span></p></noscript>
+<div class="in" id="down" role="alert" hidden><p>Календарът не можа да се зареди. Опитайте отново след малко.</p><p lang="en">The calendar could not be loaded. Please try again shortly.</p></div>
 <div class="in top">
   <div>
     <svg id="wheel" viewBox="-262 -262 524 524" role="img"></svg>
@@ -125,19 +129,21 @@ footer{background:var(--stone);color:#fff;font-size:15px}footer .in{padding-bloc
 <p><a href="https://bg-patriarshia.bg/calendar">bg-patriarshia.bg/calendar</a></p></div></footer>
 <script src="bg-orthodox-calendar.js"></script>
 <script>
-{
+if (!window.BgOrthodoxCalendar) {
+  document.documentElement.classList.add('down'); document.getElementById('down').hidden = false;
+} else {
 const C = BgOrthodoxCalendar, $ = id => document.getElementById(id), DAY = 864e5;
 const pad = (n, w = 2) => String(n).padStart(w, '0');
-const now = new Date(), todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const todayIso = () => { const now = new Date(); return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`; };
 const utc = iso => Date.parse(iso + 'T00:00:00Z'), shift = (iso, n) => new Date(utc(iso) + n * DAY).toISOString().slice(0, 10);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const T = {
   bg: { months: ['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'], wd: ['пн','вт','ср','чт','пт','сб','нд'],
-    foods: ['Месо','Яйца и млечни','Риба','Олио и вино','Храна'], old: 'стар стил', pascha: 'Великден', feasts: 'Празници през', wheel: 'Годината като кръг, оцветен според поста',
+    foods: ['Месо','Яйца и млечни','Риба','Олио и вино','Храна'], not: 'Не се разрешава: ', old: 'стар стил', pascha: 'Великден', feasts: 'Празници през', wheel: 'Годината като кръг, оцветен според поста',
     key: ['Блажи се','Без месо','Риба','Олио','Строг пост','Без храна'], bad: 'Изберете начална дата преди крайната, най-много 366 дни.',
     arcs: { 'great-lent': ['Велики','пост'], 'apostles-fast': ['Петров','пост'], 'dormition-fast': ['Богородичен','пост'], 'nativity-fast': ['Рождественски','пост'] } },
   en: { months: ['January','February','March','April','May','June','July','August','September','October','November','December'], wd: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
-    foods: ['Meat','Eggs and dairy','Fish','Oil and wine','Food'], old: 'old style', pascha: 'Pascha', feasts: 'Feasts in', wheel: 'The year as a wheel, coloured by fasting rule',
+    foods: ['Meat','Eggs and dairy','Fish','Oil and wine','Food'], not: 'Not allowed: ', old: 'old style', pascha: 'Pascha', feasts: 'Feasts in', wheel: 'The year as a wheel, coloured by fasting rule',
     key: ['No fast','No meat','Fish','Oil','Strict fast','No food'], bad: 'Choose a first day before the last, at most 366 days.',
     arcs: { 'great-lent': ['Great','Lent'], 'apostles-fast': ["Apostles'",'Fast'], 'dormition-fast': ['Dormition','Fast'], 'nativity-fast': ['Nativity','Fast'] } }
 };
@@ -148,7 +154,7 @@ let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('bgcal') || '{}'
 const isLang = l => l === 'bg' || l === 'en', keptLang = () => { try { return localStorage.getItem('lang'); } catch {} };
 const langs = [new URLSearchParams(location.search).get('lang'), keptLang()];
 if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') langs.reverse();
-let lang = langs.find(isLang) || 'bg', sel = todayIso, cache = {};
+let lang = langs.find(isLang) || 'bg', sel = todayIso(), cache = {};
 const ok = iso => { try { C.day(iso); return true; } catch { return false; } };
 const L = n => n[lang] || n.bg, year = () => +sel.slice(0, 4), month = () => +sel.slice(5, 7);
 const data = y => cache[y] || (cache = { [y]: C.year(y) })[y];
@@ -194,7 +200,7 @@ function drawDay() {
   $('fast').className = lv;
   const foods = T[lang].foods.slice(0, lv === 'strict' || lv === 'abstain' ? 5 : 4);
   $('fast').innerHTML = `<h3>${esc(L(d.fasting.name))}</h3>${d.fasting.period ? `<p>${esc(L(d.fasting.period.name))}</p>` : ''}` +
-    (lv === 'none' ? '' : `<ul>${foods.slice(0, lv === 'abstain' ? 5 : 4).map((f, j) => `<li>${j < k ? `<s>${f}</s>` : f}</li>`).join('')}</ul>`);
+    (lv === 'none' ? '' : `<ul>${foods.map((f, j) => `<li>${j < k ? `<span class="vh">${T[lang].not}</span><s>${f}</s>` : f}</li>`).join('')}</ul>`);
 }
 
 function drawMonth() {
@@ -209,7 +215,8 @@ function drawRange() {
   const a = $('from').value, b = $('to').value, good = ok(a) && ok(b) && b >= a && utc(b) - utc(a) < 366 * DAY;
   $('rangeError').textContent = good ? '' : T[lang].bad;
   $('ics').hidden = !good || window.top !== window.self; // downloads are blocked inside a frame
-  $('list').innerHTML = !good ? '' : C.range(a, b).map(d => `<div class="row"><time class="${d.red ? 'redday' : ''}">${T[lang].wd[(d.weekday.index + 6) % 7]}, ${short(d.date)}</time>` +
+  const when = a.slice(0, 4) === b.slice(0, 4) ? short : long; // the year only when there are two
+  $('list').innerHTML = !good ? '' : C.range(a, b).map(d => `<div class="row"><time datetime="${d.date}" class="${d.red ? 'redday' : ''}">${T[lang].wd[(d.weekday.index + 6) % 7]}, ${when(d.date)}</time>` +
     `<em class="${d.fasting.level}">${T[lang].key[LEVELS.indexOf(d.fasting.level)]}</em><p>${d.observances.map(o => o.rank === 'great' ? `<b>${withFolk(o)}</b>` : withFolk(o)).join('; ')}</p></div>`).join('');
   save();
 }
@@ -218,7 +225,7 @@ function drawYear() {
   const y = data(year());
   $('sheets').innerHTML = [y.year, y.year + 1].filter(n => n <= C.MAX_YEAR).map(n => `<a href="print/?year=${n}">${n}</a>`).join(', ');
   $('feastsName').textContent = `${T[lang].feasts} ${y.year}`;
-  $('feasts').innerHTML = y.feasts.map(f => `<li class="${f.rank === 'great' ? 'g' : ''}"><time>${short(f.date)}</time><span>${withFolk(f)}</span></li>`).join('');
+  $('feasts').innerHTML = y.feasts.map(f => `<li class="${f.rank === 'great' ? 'g' : ''}"><time datetime="${f.date}">${short(f.date)}</time><span>${withFolk(f)}</span></li>`).join('');
   $('key').innerHTML = LEVELS.map((l, i) => `<li class="${l}">${T[lang].key[i]}</li>`).join('');
 }
 
@@ -260,7 +267,7 @@ $('prevYear').onclick = () => jump(year() - 1, month()); $('nextYear').onclick =
 $('prevMonth').onclick = () => jump(year(), month() - 1); $('nextMonth').onclick = () => jump(year(), month() + 1);
 $('year').onchange = e => { jump(+e.target.value, month()); e.target.value = year(); };
 $('date').onchange = e => go(e.target.value);
-$('today').onclick = () => go(todayIso);
+$('today').onclick = () => go(todayIso());
 $('from').onchange = $('to').onchange = drawRange;
 const relang = l => { lang = l; setLang(); go(sel, true); drawRange(); };
 $('lang').onclick = () => relang(lang === 'bg' ? 'en' : 'bg');
@@ -272,8 +279,8 @@ $('ics').onclick = () => {
 };
 addEventListener('hashchange', () => go(location.hash.slice(1)));
 
-const start = ok(location.hash.slice(1)) ? location.hash.slice(1) : todayIso;
-$('from').value = ok(saved.from) ? saved.from : start; $('to').value = ok(saved.to) ? saved.to : shift(start, 13);
+const start = ok(location.hash.slice(1)) ? location.hash.slice(1) : todayIso();
+$('from').value = ok(saved.from) ? saved.from : start; $('to').value = ok(saved.to) ? saved.to : ok(shift(start, 13)) ? shift(start, 13) : '2799-12-31';
 setLang(); go(start, true); drawRange();
 }
 </script>
