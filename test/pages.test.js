@@ -59,7 +59,7 @@ test('text sizes follow the size chosen in the browser', () => {
   }
 });
 
-test('every page has a title, a text and a picture for Facebook and the like, and the picture is here', () => {
+test('every page has a title, a text and a sharp picture for Facebook and the like, and the picture is here', () => {
   for (const page of [...PAGES, 'en/index.html', 'print/en/index.html']) {
     const html = read(page), tag = name => html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]+)">`))?.[1];
     for (const t of ['og:title', 'og:description', 'og:image:alt']) assert.ok(tag(t), `${page}: ${t}`);
@@ -69,6 +69,7 @@ test('every page has a title, a text and a picture for Facebook and the like, an
     assert.ok(file, `${page}: ${tag('og:image')}`);
     const png = readFileSync(join(__dirname, '..', file));
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [+tag('og:image:width'), +tag('og:image:height')], file);
+    assert.equal(png.readUInt32BE(16), 2400, `${file} is not twice the least that Facebook asks for`);
     assert.ok(png.length < 600_000, `${file} is too large for WhatsApp`);
   }
 });
