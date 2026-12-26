@@ -1344,10 +1344,10 @@
 
   // ----------------------------------------------------------- Apostle ---
 
-  // The Epistle readings of the Apostle (Sofia, 1926) at cherkva.org/apostol, with their places in the Bible as the book gives them.
+  // The Epistle readings of the Apostle (Sofia, 1926) at cherkva.org/epistle, with their places in the Bible as the book gives them.
   // It is the book that the Typikon and the Patriarchate's calendar cite by page. 'page=place' is a page of the site and the reading on it.
   // An empty place means several readings on one page.
-  var APOSTLE = 'https://cherkva.org/apostol/';
+  var APOSTLE = 'https://cherkva.org/epistle/';
   var APOSTLE_PASCHA = [ // the 50 days from Pascha to Pentecost
     'pascha=Деян. 1, 1–8', 'bright-monday=Деян. 1, 12–17, 21–26', 'bright-tuesday=Деян. 2, 14–21', 'bright-wednesday=Деян. 2, 22–38',
     'bright-thursday=Деян. 2, 38–43', 'bright-friday=Деян. 3, 1–8', 'bright-saturday=Деян. 3, 11–16', 'thomas-sunday=Деян. 5, 12–20',

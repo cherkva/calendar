@@ -53,7 +53,7 @@ cal.day('2027-12-06').observances[0].folk;  // { bg: 'Никулден', en: "Ni
 cal.day('2023-05-21').typikon[0];           // { bg: 'Типик, 21 май, т. 2', en: 'Typikon, 21 May, case 2',
                                             //   url: 'https://cherkva.org/typikon/may/21/#2' }
 cal.day('2023-05-21').apostle[0];           // { bg: 'Апостол, Неделя на слепия: Деян. 16, 16–34', en: 'Apostle, Sunday of the Blind Man: Acts 16:16–34',
-                                            //   url: 'https://cherkva.org/apostol/pentecostarion/blind-man/' }
+                                            //   url: 'https://cherkva.org/epistle/pentecostarion/blind-man/' }
 cal.range('2027-03-15', '2027-05-02');      // one object per day
 cal.year(2027).feasts;                      // great and movable feasts with dates
 ```
@@ -97,7 +97,7 @@ On 21 May 2023, the Sunday of the Blind Man, that is case 2 for 21 May and the p
 
 ## The Epistle readings
 
-Each new style day also names its readings in the Apostle (*Апостол*, Holy Synod, Sofia 1926), with links to <https://cherkva.org/apostol/>.
+Each new style day also names its readings in the Apostle (*Апостол*, Holy Synod, Sofia 1926), with links to <https://cherkva.org/epistle/>.
 The Typikon and the Patriarchate's calendars refer to the pages of the same book.
 
 - On a Sunday the reading of the Sunday comes first and the saint's after it, as the Patriarchate prints them. From Lazarus Saturday to the day after Pentecost it is the same on weekdays. On other days the saint's comes first.
@@ -105,7 +105,7 @@ The Typikon and the Patriarchate's calendars refer to the pages of the same book
 - When the Typikon moves a service, its reading moves too.
 - A day has no reading when it has no Liturgy, as on most weekdays of Great Lent, and in years with a late Pascha on ordinary weekdays after the 33rd week, for which we know no rule.
 - A few readings are not in the book under that day: the Typikon or the Patriarchate's calendars name them. They are listed as `APOSTLE_ALSO` in the code, each with its source.
-- `test/apostol-addresses.txt` is a copy of the site's readings with their printed pages. The tests check every link of 1969–2199 against it, and the readings of 2009–2026 against the page numbers the Patriarchate printed.
+- `test/epistle-addresses.txt` is a copy of the site's readings with their printed pages. The tests check every link of 1969–2199 against it, and the readings of 2009–2026 against the page numbers the Patriarchate printed.
 - English Bible places are given the way English Bibles number the verses.
 
 ## Decisions
