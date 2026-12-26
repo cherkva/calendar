@@ -12,7 +12,7 @@ const SITE = 'https://cherkva.org/epistle/';
 const lines = readFileSync(join(__dirname, 'epistle-addresses.txt'), 'utf8').trim().split('\n').map(l => l.split('\t'));
 const at = new Map(lines.map(([address, page, place]) => [address, { page: +page, place }]));
 const address = a => a.url.replace(SITE, '');
-const places = date => cal.day(date).apostle.map(address);
+const places = date => cal.day(date).epistle.map(address);
 // All readings behind a link: one, or the several of a page.
 const readings = a => at.get(address(a)).place ? [at.get(address(a))] : lines.filter(l => l[0].startsWith(address(a) + '#')).map(l => at.get(l[0]));
 // Where the same place is printed on several pages, the calendar's page may be another one than the Patriarchate's.
@@ -27,7 +27,7 @@ function reads(examples) {
 
 test('every reading from 1969 to 2199 leads to a page of the Apostle that has it', () => {
   const wrong = new Set();
-  for (const d of days) for (const a of d.apostle) {
+  for (const d of days) for (const a of d.epistle) {
     const r = at.get(address(a));
     // The royal hours have four readings: the link goes to the first and names none.
     if (!r || r.place && !a.bg.endsWith(': ' + r.place) && !a.bg.includes('царските часове')) wrong.add(`${d.date} ${a.bg} ${a.url}`);
@@ -36,11 +36,11 @@ test('every reading from 1969 to 2199 leads to a page of the Apostle that has it
 });
 
 test('no day names a page twice', () => {
-  assert.deepEqual(days.filter(d => new Set(d.apostle.map(a => a.url)).size !== d.apostle.length).map(d => d.date), []);
+  assert.deepEqual(days.filter(d => new Set(d.epistle.map(a => a.url)).size !== d.epistle.length).map(d => d.date), []);
 });
 
 test('every reading of the book is reached in some year, except the general ones that no date calls for', () => {
-  const seen = new Set(days.flatMap(d => d.apostle.map(address)));
+  const seen = new Set(days.flatMap(d => d.epistle.map(address)));
   const missing = lines.map(l => l[0]).filter(a => !seen.has(a) && !seen.has(a.split('#')[0]));
   // The 30th Sunday after Pentecost always falls between the Sunday of the Forefathers and the one after Theophany.
   assert.deepEqual(missing.filter(a => !/^(general|occasions)\//.test(a)), ['weeks/30/sunday/']);
@@ -48,7 +48,7 @@ test('every reading of the book is reached in some year, except the general ones
 
 test('a day with no reading is a fast day without a Liturgy, or a weekday after the 33rd week', () => {
   const wrong = days.filter(d => {
-    if (d.apostle.length || d.date < '1969') return false;
+    if (d.epistle.length || d.date < '1969') return false;
     const off = d.daysFromPascha, wd = d.weekday.index;
     const lent = off < 0 && off > -56 && wd > 0 && wd < 6, late = off < -70 && wd > 0 && off + (Date.parse(cal.pascha(+d.date.slice(0, 4))) - Date.parse(cal.pascha(+d.date.slice(0, 4) - 1))) / 864e5 >= 50 + 33 * 7;
     return !lent && !late;
@@ -78,7 +78,7 @@ test('the weeks after Pentecost go on into the next year', () => reads([
 
 test('the Sundays after Theophany follow the first appendix of the Typikon', () => {
   const sundays = year => cal.year(year).days.filter(d => d.weekday.index === 0 && d.date.slice(5) > '01-13' && d.daysFromPascha < -70)
-    .map(d => d.apostle.map(address).filter(a => a.startsWith('weeks/')).map(a => +a.split('/')[1])[0]);
+    .map(d => d.epistle.map(address).filter(a => a.startsWith('weeks/')).map(a => +a.split('/')[1])[0]);
   assert.deepEqual(sundays(2026), [29, 32]);
   assert.deepEqual(sundays(2023), [29, 31, 32]);
   assert.deepEqual(sundays(2019), [29, 31, 32, 17]);
@@ -112,28 +112,28 @@ test('readings that only the Typikon or the Patriarchate names', () => reads([
 ]));
 
 test('old style days have no readings, because their order differs', () => {
-  assert.deepEqual(cal.day('1960-05-21').apostle, []);
-  assert.deepEqual(cal.day('1968-12-19').apostle, []);
+  assert.deepEqual(cal.day('1960-05-21').epistle, []);
+  assert.deepEqual(cal.day('1968-12-19').epistle, []);
 });
 
 test('readings are named in both languages, with the verses of each language\'s Bible', () => {
-  const names = date => cal.day(date).apostle.map(a => [a.bg, a.en]);
+  const names = date => cal.day(date).epistle.map(a => [a.bg, a.en]);
   assert.deepEqual(names('2023-05-21')[0], ['Апостол, Неделя на слепия: Деян. 16, 16–34', 'Epistle, Sunday of the Blind Man: Acts 16:16–34']);
   assert.deepEqual(names('2026-12-26')[0], ['Апостол, 26 декември: Евр. 2, 11–18', 'Epistle, 26 December: Heb. 2:11–18']);
   assert.deepEqual(names('2027-03-13').length, 1);
-  const wrong = days.flatMap(d => d.apostle).filter(a => !a.en || /[\u0400-\u04FF]|undefined/.test(a.en) || /undefined/.test(a.bg));
+  const wrong = days.flatMap(d => d.epistle).filter(a => !a.en || /[\u0400-\u04FF]|undefined/.test(a.en) || /undefined/.test(a.bg));
   assert.deepEqual([...new Set(wrong.map(a => a.en))], []);
 });
 
 // The Patriarchate prints page numbers of the same book. A list there covers the days from its date to the next list.
 test('the page numbers printed in 2009-2026 are among the readings of those days, with known exceptions', () => {
-  const { apostle } = require('./published-2009-2026.json'), missing = [];
+  const { epistle } = require('./published-2009-2026.json'), missing = [];
   let compared = 0;
-  for (const [year, lists] of Object.entries(apostle)) {
+  for (const [year, lists] of Object.entries(epistle)) {
     const from = Object.keys(lists);
     from.forEach((start, i) => {
       const month = Date.parse(`${year}-${start}`) + 34 * 864e5, next = Date.parse(`${year}-${from[i + 1] || '12-32'}`) - 864e5 || Date.parse(`${year}-12-31`);
-      const have = new Set(cal.range(`${year}-${start}`, new Date(Math.min(month, next)).toISOString().slice(0, 10)).flatMap(d => d.apostle).flatMap(readings).map(r => r.place));
+      const have = new Set(cal.range(`${year}-${start}`, new Date(Math.min(month, next)).toISOString().slice(0, 10)).flatMap(d => d.epistle).flatMap(readings).map(r => r.place));
       for (const page of lists[start]) { compared++; if (!placesOn(page).some(p => have.has(p))) missing.push(`${year}-${start} ${page}`); }
     });
   }

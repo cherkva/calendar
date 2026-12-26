@@ -1347,8 +1347,8 @@
   // The readings of the Epistle book (Sofia, 1926) at cherkva.org/epistle, with their places in the Bible as the book gives them.
   // It is the book that the Typikon and the Patriarchate's calendar cite by page. 'page=place' is a page of the site and the reading on it.
   // An empty place means several readings on one page.
-  var APOSTLE = 'https://cherkva.org/epistle/';
-  var APOSTLE_PASCHA = [ // the 50 days from Pascha to Pentecost
+  var EPISTLE = 'https://cherkva.org/epistle/';
+  var EPISTLE_PASCHA = [ // the 50 days from Pascha to Pentecost
     'pascha=Деян. 1, 1–8', 'bright-monday=Деян. 1, 12–17, 21–26', 'bright-tuesday=Деян. 2, 14–21', 'bright-wednesday=Деян. 2, 22–38',
     'bright-thursday=Деян. 2, 38–43', 'bright-friday=Деян. 3, 1–8', 'bright-saturday=Деян. 3, 11–16', 'thomas-sunday=Деян. 5, 12–20',
     'week-2-monday=Деян. 3, 19–26', 'week-2-tuesday=Деян. 4, 1–10', 'week-2-wednesday=Деян. 4, 13–22', 'week-2-thursday=Деян. 4, 23–31',
@@ -1364,7 +1364,7 @@
     'week-7-wednesday=Деян. 23, 1–11', 'week-7-thursday=Деян. 25, 13–19', 'week-7-friday=Деян. 27, 1–44', 'week-7-saturday=Деян. 28, 1–31',
     'pentecost=Деян. 2, 1–11'
   ];
-  var APOSTLE_WEEKS = [ // Monday to Sunday of the weeks after Pentecost
+  var EPISTLE_WEEKS = [ // Monday to Sunday of the weeks after Pentecost
     'Ефес. 5, 8–19|Рим. 1, 1–7, 13–17|Рим. 1, 18–27|Рим. 1, 28 – 2, 9|Рим. 2, 14–29|Рим. 1, 7–12|Евр. 11, 33 – 12, 2',
     'Рим. 2, 28 – 3, 18|Рим. 4, 4–12|Рим. 4, 13–25|Рим. 5, 10–16|Рим. 5, 17 – 6, 2|Рим. 3, 19–26|Рим. 2, 10–16',
     'Рим. 7, 1–13|Рим. 7, 14 – 8, 2|Рим. 8, 2–13|Рим. 8, 22–27|Рим. 9, 6–19|Рим. 3, 28 – 4, 3|Рим. 5, 1–10',
@@ -1400,7 +1400,7 @@
     '1 Петр. 2, 21 – 3, 9|1 Петр. 3, 10–22|1 Петр. 4, 1–11|1 Петр. 4, 12 – 5, 5|2 Петр. 1, 1–10|2 Тим. 2, 11–19',
     '2 Петр. 1, 20 – 2, 9|2 Петр. 2, 9–22|2 Петр. 3, 1–18|1 Иоан. 1, 8 – 2, 6|1 Иоан. 2, 7–17|1 Тим. 6, 11–16'
   ];
-  var APOSTLE_TRIODION = { // by days from Pascha
+  var EPISTLE_TRIODION = { // by days from Pascha
     '-70': 'publican-and-pharisee=2 Тим. 3, 10–15', '-63': 'prodigal-son=1 Кор. 6, 12–20', '-62': 'meatfare-monday=1 Иоан. 2, 18 – 3, 8',
     '-61': 'meatfare-tuesday=1 Иоан. 3, 9–22', '-60': 'meatfare-wednesday=1 Иоан. 3, 21 – 4, 11', '-59': 'meatfare-thursday=1 Иоан. 4, 20 – 5, 21',
     '-58': 'meatfare-friday=2 Иоан. 1, 1–13', '-57': 'meatfare-saturday=1 Сол. 4, 13–17', '-56': 'meatfare-sunday=1 Кор. 8, 8 – 9, 2',
@@ -1412,7 +1412,7 @@
     '-8': 'lazarus-saturday=Евр. 12, 28 – 13, 8', '-7': 'palm-sunday=Филип. 4, 4–9', '-3': 'great-thursday=1 Кор. 11, 23–32', '-2': 'great-friday=',
     '-1': 'great-saturday='
   };
-  var APOSTLE_FIXED = { // dates with a reading of their own
+  var EPISTLE_FIXED = { // dates with a reading of their own
     '01-01': 'Кол. 2, 8–12', '01-05': '', '01-06': 'Тит 2, 11–14; 3, 4–7', '01-07': 'Деян. 19, 1–8', '01-11': 'Евр. 13, 7–16',
     '01-15': 'Гал. 5, 22 – 6, 2', '01-16': 'Деян. 12, 1–11', '01-17': 'Евр. 13, 17–21', '01-18': 'Евр. 13, 7–16', '01-20': 'Евр. 13, 17–21',
     '01-21': 'Евр. 11, 33 – 12, 2', '01-22': '2 Тим. 1, 3–12', '01-25': 'Евр. 7, 26 – 8, 2', '01-27': 'Евр. 7, 26 – 8, 2', '01-30': 'Евр. 13, 7–16',
@@ -1443,7 +1443,7 @@
   };
 
   // Saturdays and Sundays around the great feasts: [weekday, first, last, page, bg, en, place, does it stand instead of the reading of the week].
-  var APOSTLE_WITHIN = [
+  var EPISTLE_WITHIN = [
     [6, '09-07', '09-13', 'september/saturday-before-exaltation/', 'Събота пред Въздвижение', 'Saturday before the Exaltation', '1 Кор. 2, 6–9'],
     [0, '09-07', '09-13', 'september/sunday-before-exaltation/', 'Неделя пред Въздвижение', 'Sunday before the Exaltation', 'Гал. 6, 11–18'],
     [6, '09-15', '09-21', 'september/saturday-after-exaltation/', 'Събота след Въздвижение', 'Saturday after the Exaltation', '1 Кор. 1, 26 – 2, 5'],
@@ -1464,7 +1464,7 @@
 
   // Readings that the book does not place on these days, but the Typikon (T) or the Patriarchate's calendars (P, with the years) do.
   // They come after the book's own. Where the two differ, see decisions/#epistle-readings.
-  var APOSTLE_ALSO = {
+  var EPISTLE_ALSO = {
     '-35': ['general/hierarch/', 'св. Григорий Палама (общ апостол на светител)', 'St Gregory Palamas (common of a hierarch)', ''], // P 2024–2026
     '-21': ['weeks/1/monday/', 'преподобни Йоан Лествичник', 'St John of the Ladder', 'Ефес. 5, 8–19'], // P 2023–2026
     '-14': ['general/venerable-women/', 'преподобна Мария Египетска (общ апостол на преподобни жени)', 'St Mary of Egypt (common of venerable women)', 'Гал. 3, 23 – 4, 5'], // P 2023–2026
@@ -1486,12 +1486,12 @@
     '12-07': ['general/women-martyrs/#2', 'преподобна Филотея Търновска', 'St Philothea of Tarnovo', 'Гал. 3, 23–29'] // P 2025
   };
   // On these days nothing else is read, on a Sunday either.
-  var APOSTLE_ALONE = ['12-25', '01-01', '01-06', '02-02', '08-06', '08-15', '09-14', '11-21'];
+  var EPISTLE_ALONE = ['12-25', '01-01', '01-06', '02-02', '08-06', '08-15', '09-14', '11-21'];
   // Typikon, Appendix 1: the Sundays between the Sunday after Theophany and the Publican, by how many there are.
   // The number is that of the Sunday after Pentecost whose reading is taken.
   var APOSTLE_AFTER_THEOPHANY = { 1: [32], 2: [29, 32], 3: [29, 31, 32], 4: [29, 31, 32, 17], 5: [29, 31, 32, 16, 17], 6: [29, 31, 32, 15, 16, 17] };
   // Pages with several readings.
-  var APOSTLE_SEVERAL = {
+  var EPISTLE_SEVERAL = {
     '12-24': ['царските часове и вечернята', 'the Royal Hours and Vespers'], '01-05': ['царските часове, вечернята и водосветът', 'the Royal Hours, Vespers and the Blessing of Waters'],
     '-2': ['царските часове и вечернята', 'the Royal Hours and Vespers'], '-1': ['утренята и литургията', 'Matins and the Liturgy']
   };
@@ -1510,12 +1510,12 @@
   }
 
   function reading(path, bg, en, place) {
-    return { bg: 'Апостол, ' + bg + (place ? ': ' + place : ''), en: 'Epistle, ' + en + (place ? ': ' + bibleEn(place) : ''), url: APOSTLE + path };
+    return { bg: 'Апостол, ' + bg + (place ? ': ' + place : ''), en: 'Epistle, ' + en + (place ? ': ' + bibleEn(place) : ''), url: EPISTLE + path };
   }
 
   // The day of the movable cycle. 'from' is the days from the Pascha that the cycle is counted from.
   function weekReading(from, wd) {
-    var n = Math.floor((from - 50) / 7) + 1, place = (APOSTLE_WEEKS[n - 1] || '').split('|')[(wd + 6) % 7];
+    var n = Math.floor((from - 50) / 7) + 1, place = (EPISTLE_WEEKS[n - 1] || '').split('|')[(wd + 6) % 7];
     if (!place) return null;
     return reading('weeks/' + n + '/' + WEEKDAYS.en[wd].toLowerCase() + '/', wd ? WEEKDAYS.bg[wd] + ', ' + n + '. седмица след Петдесетница' : n + '. неделя след Петдесетница',
       wd ? WEEKDAYS.en[wd] + ', week ' + n + ' after Pentecost' : 'Sunday ' + n + ' after Pentecost', place);
@@ -1534,9 +1534,9 @@
   }
 
   function cycleReading(ctx, year) {
-    var off = ctx.off, wd = ctx.wd, md = ctx.md, entry = off >= 0 && off < 50 ? APOSTLE_PASCHA[off] : APOSTLE_TRIODION[off];
+    var off = ctx.off, wd = ctx.wd, md = ctx.md, entry = off >= 0 && off < 50 ? EPISTLE_PASCHA[off] : EPISTLE_TRIODION[off];
     if (entry) {
-      var e = entry.split('='), name = movableName(off, wd), several = APOSTLE_SEVERAL[off];
+      var e = entry.split('='), name = movableName(off, wd), several = EPISTLE_SEVERAL[off];
       return reading((off < 0 ? 'triodion/' : 'pentecostarion/') + e[0] + '/', name[0] + (several ? ' – ' + several[0] : ''), name[1] + (several ? ': ' + several[1] : ''), e[1]);
     }
     if (off >= 50) return weekReading(off, wd);
@@ -1557,8 +1557,8 @@
 
   // The readings of a date. St George is under 23 April in the book, as in the Typikon.
   function datedReadings(date, moved) {
-    var under = TYPIKON_UNDER[date], md = under ? under[0] : date, place = date === '04-23' ? undefined : APOSTLE_FIXED[md], also = APOSTLE_ALSO[date], out = [];
-    var m = +md.slice(0, 2) - 1, d = +md.slice(3), several = APOSTLE_SEVERAL[date], bg = d + ' ' + MONTH_NAMES.bg[m], en = d + ' ' + MONTH_NAMES.en[m];
+    var under = TYPIKON_UNDER[date], md = under ? under[0] : date, place = date === '04-23' ? undefined : EPISTLE_FIXED[md], also = EPISTLE_ALSO[date], out = [];
+    var m = +md.slice(0, 2) - 1, d = +md.slice(3), several = EPISTLE_SEVERAL[date], bg = d + ' ' + MONTH_NAMES.bg[m], en = d + ' ' + MONTH_NAMES.en[m];
     var tail = moved ? [' (преместена служба)', ' (service moved here)'] : ['', ''];
     if (place !== undefined) {
       out.push(reading(MONTH_NAMES.slug[m] + '/' + d + '/', bg + (under ? under[1] : '') + tail[0] + (several ? ' – ' + several[0] : ''),
@@ -1569,7 +1569,7 @@
   }
 
   // The readings of a day. On a Sunday its own comes first and the saint's after it, as the Patriarchate's calendar prints them; on a weekday the saint's comes first.
-  function apostle(ctx, year) {
+  function epistle(ctx, year) {
     if (ctx.old) return [];
     var off = ctx.off, wd = ctx.wd, md = ctx.md, eve = md === '12-24' ? '12-24' : md === '01-05' ? '01-05' : '';
     // Before a Nativity or Theophany on a Sunday or Monday the Royal Hours are read on Friday, and that Friday has no Liturgy.
@@ -1579,16 +1579,16 @@
       return [reading(hours[0], hours[1], hours[2], '')];
     }
     if (eve && wd > 0 && wd < 6) return datedReadings(eve);
-    if (APOSTLE_ALONE.indexOf(md) >= 0 && (off < -6 || off > 0)) return datedReadings(md);
+    if (EPISTLE_ALONE.indexOf(md) >= 0 && (off < -6 || off > 0)) return datedReadings(md);
 
     var own = fixedCase(md, off, wd), saints = [], cycle = cycleReading(ctx, year), out = [];
     movedIn(year, off).forEach(function (m) { saints = saints.concat(datedReadings(m.md, true)); });
     // A saint's day in Holy Week or on Pascha has no reading of its own unless the Typikon names the day.
     if (!(own && own.moved !== undefined) && (own || off < -6 || off > 0) && !eve) saints = saints.concat(datedReadings(md));
-    if (APOSTLE_ALSO[off] && !(off === 70 && year < MOVABLE_SINCE['dorostol-martyrs'])) saints.push(reading.apply(null, APOSTLE_ALSO[off]));
+    if (EPISTLE_ALSO[off] && !(off === 70 && year < MOVABLE_SINCE['dorostol-martyrs'])) saints.push(reading.apply(null, EPISTLE_ALSO[off]));
     // The day after an Annunciation on the Friday of weeks 2 to 4 of Great Lent: Typikon, 25 March, case 5.
     if (md === '03-26' && wd === 6 && off >= -36 && off <= -22) saints.push(reading('september/6/', '26 март, св. архангел Гавриил', '26 March, Archangel Gabriel', 'Евр. 2, 2–10'));
-    APOSTLE_WITHIN.forEach(function (w) {
+    EPISTLE_WITHIN.forEach(function (w) {
       if (w[0] !== wd || md < w[1] || md > w[2]) return;
       if (w[7]) cycle = null;
       out.push(reading(w[3], w[4], w[5], w[6]));
@@ -1737,7 +1737,7 @@
       },
       notes: notes,
       typikon: typikon(ctx, g.y),
-      apostle: apostle(ctx, g.y)
+      epistle: epistle(ctx, g.y)
     };
   }
 

@@ -52,7 +52,7 @@ cal.day('2027-03-25').fasting.level;        // 'fish'
 cal.day('2027-12-06').observances[0].folk;  // { bg: 'Никулден', en: "Nikulden, St Nicholas' Day" }
 cal.day('2023-05-21').typikon[0];           // { bg: 'Типик, 21 май, т. 2', en: 'Typikon, 21 May, case 2',
                                             //   url: 'https://cherkva.org/typikon/may/21/#2' }
-cal.day('2023-05-21').apostle[0];           // { bg: 'Апостол, Неделя на слепия: Деян. 16, 16–34', en: 'Epistle, Sunday of the Blind Man: Acts 16:16–34',
+cal.day('2023-05-21').epistle[0];           // { bg: 'Апостол, Неделя на слепия: Деян. 16, 16–34', en: 'Epistle, Sunday of the Blind Man: Acts 16:16–34',
                                             //   url: 'https://cherkva.org/epistle/pentecostarion/blind-man/' }
 cal.range('2027-03-15', '2027-05-02');      // one object per day
 cal.year(2027).feasts;                      // great and movable feasts with dates
@@ -104,7 +104,7 @@ The Typikon and the Patriarchate's calendars refer to the pages of the same book
 - Weeks after Pentecost are counted from Pascha, also into the next year. The Sundays between the one after Theophany and that of the Publican follow [Appendix 1](https://cherkva.org/typikon/appendix/1/) of the Typikon.
 - When the Typikon moves a service, its reading moves too.
 - A day has no reading when it has no Liturgy, as on most weekdays of Great Lent, and in years with a late Pascha on ordinary weekdays after the 33rd week, for which we know no rule.
-- A few readings are not in the book under that day: the Typikon or the Patriarchate's calendars name them. They are listed as `APOSTLE_ALSO` in the code, each with its source.
+- A few readings are not in the book under that day: the Typikon or the Patriarchate's calendars name them. They are listed as `EPISTLE_ALSO` in the code, each with its source.
 - `test/epistle-addresses.txt` is a copy of the site's readings with their printed pages. The tests check every link of 1969–2199 against it, and the readings of 2009–2026 against the page numbers the Patriarchate printed.
 - English Bible places are given the way English Bibles number the verses.
 
