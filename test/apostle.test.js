@@ -6,10 +6,10 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const cal = require('../bg-orthodox-calendar.js');
 
-// The readings at https://cherkva.org/apostol/: address, printed page, place in the Bible. An address there never changes.
+// The readings at https://cherkva.org/epistle/: address, printed page, place in the Bible. An address there never changes.
 // A page with several readings also has a line of its own, without the last two.
-const SITE = 'https://cherkva.org/apostol/';
-const lines = readFileSync(join(__dirname, 'apostol-addresses.txt'), 'utf8').trim().split('\n').map(l => l.split('\t'));
+const SITE = 'https://cherkva.org/epistle/';
+const lines = readFileSync(join(__dirname, 'epistle-addresses.txt'), 'utf8').trim().split('\n').map(l => l.split('\t'));
 const at = new Map(lines.map(([address, page, place]) => [address, { page: +page, place }]));
 const address = a => a.url.replace(SITE, '');
 const places = date => cal.day(date).apostle.map(address);
@@ -146,6 +146,6 @@ test('the page numbers printed in 2009-2026 are among the readings of those days
 
 test('the command line prints the readings with their addresses', () => {
   const run = (...args) => execFileSync(process.execPath, [join(__dirname, '../cli.js'), ...args], { encoding: 'utf8' });
-  assert.match(run('2023-05-21'), /^  Апостол, Неделя на слепия: Деян\. 16, 16–34: https:\/\/cherkva\.org\/apostol\/pentecostarion\/blind-man\/$/m);
-  assert.match(run('2023-05-21', '--lang', 'en'), /^  Apostle, 21 May: Acts 26:1–5, 11–20: https:\/\/cherkva\.org\/apostol\/may\/21\/$/m);
+  assert.match(run('2023-05-21'), /^  Апостол, Неделя на слепия: Деян\. 16, 16–34: https:\/\/cherkva\.org\/epistle\/pentecostarion\/blind-man\/$/m);
+  assert.match(run('2023-05-21', '--lang', 'en'), /^  Apostle, 21 May: Acts 26:1–5, 11–20: https:\/\/cherkva\.org\/epistle\/may\/21\/$/m);
 });

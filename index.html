@@ -248,7 +248,7 @@ const L = n => n[lang] || n.bg, year = () => +sel.slice(0, 4), month = () => +se
 const data = y => cache[y] || (cache = { [y]: C.year(y) })[y];
 const long = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]} ${y}`; };
 const short = iso => { const [, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]}`; };
-const link = n => `<a href="${esc(n.url)}"${/\/(typikon|apostol)\//.test(n.url) ? ' hreflang="bg"' : ''}>${esc(L(n))}</a>`;
+const link = n => `<a href="${esc(n.url)}"${/\/(typikon|epistle)\//.test(n.url) ? ' hreflang="bg"' : ''}>${esc(L(n))}</a>`;
 const dayLink = (iso, text) => `<a href="#${iso}"><time datetime="${iso}">${text}</time></a>`;
 const withFolk = o => esc(L(o.name)) + (o.folk ? ` (${esc(L(o.folk))})` : '');
 
