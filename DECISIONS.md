@@ -116,9 +116,9 @@ This is an independent project. If the calendar differs from the order in your p
 
 <a id="epistle-readings"></a>
 
-- **Typikon:** For many feasts it names a page of the Apostle that the Holy Synod printed in 1926, and it has a separate order for the Sundays after Theophany ([pp. 483–485](https://cherkva.org/typikon/appendix/1/)). It does not say what is read on the weekdays after the 33rd week when Pascha is late. For 2 July it prints p. 414 ([case 1](https://cherkva.org/typikon/july/2/#1)), but the reading is on [p. 514](https://cherkva.org/epistle/july/2/).
+- **Typikon:** For many feasts it names a page of the Epistle book that the Holy Synod printed in 1926, and it has a separate order for the Sundays after Theophany ([pp. 483–485](https://cherkva.org/typikon/appendix/1/)). It does not say what is read on the weekdays after the 33rd week when Pascha is late. For 2 July it prints p. 414 ([case 1](https://cherkva.org/typikon/july/2/#1)), but the reading is on [p. 514](https://cherkva.org/epistle/july/2/).
 - **Patriarchate's calendar:** It refers to the pages of the same book. We compared 770 references from 2009 to 2026, and 760 lead to the reading we give for the day. The main differences: 4 January has p. 361 in 2009 and 2015 but p. 355 in [2026](https://bg-patriarshia.bg/calendar/2026); in October [2010](https://bg-patriarshia.bg/calendar/2010) the Sundays are two weeks ahead; in January [2024](https://bg-patriarshia.bg/calendar/2024) two Sundays have other readings than in the Typikon.
-- **Our calendar:** **Added.** Each day links to its readings in the [Apostle](https://cherkva.org/epistle/). The order is that of the book and the Typikon, so for 4 January we give [p. 361](https://cherkva.org/epistle/general/venerable/). When only the Patriarchate names a reading for a saint, we give that too. Where we know no rule, we show no reading.
+- **Our calendar:** **Added.** Each day links to its readings in the [Epistle book](https://cherkva.org/epistle/). The order is that of the book and the Typikon, so for 4 January we give [p. 361](https://cherkva.org/epistle/general/venerable/). When only the Patriarchate names a reading for a saint, we give that too. Where we know no rule, we show no reading.
 
 ## Fish on 17 January 2014 and 30 November 2022
 

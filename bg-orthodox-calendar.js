@@ -1342,9 +1342,9 @@
     return citation('general/weekdays/#' + (menaion ? 'menaion-only' : ctx.wd === 6 ? 'saturday' : 'weekday'), weekdays[0], weekdays[1]);
   }
 
-  // ----------------------------------------------------------- Apostle ---
+  // ----------------------------------------------------------- Epistle ---
 
-  // The Epistle readings of the Apostle (Sofia, 1926) at cherkva.org/epistle, with their places in the Bible as the book gives them.
+  // The readings of the Epistle book (Sofia, 1926) at cherkva.org/epistle, with their places in the Bible as the book gives them.
   // It is the book that the Typikon and the Patriarchate's calendar cite by page. 'page=place' is a page of the site and the reading on it.
   // An empty place means several readings on one page.
   var APOSTLE = 'https://cherkva.org/epistle/';
@@ -1510,7 +1510,7 @@
   }
 
   function reading(path, bg, en, place) {
-    return { bg: 'Апостол, ' + bg + (place ? ': ' + place : ''), en: 'Apostle, ' + en + (place ? ': ' + bibleEn(place) : ''), url: APOSTLE + path };
+    return { bg: 'Апостол, ' + bg + (place ? ': ' + place : ''), en: 'Epistle, ' + en + (place ? ': ' + bibleEn(place) : ''), url: APOSTLE + path };
   }
 
   // The day of the movable cycle. 'from' is the days from the Pascha that the cycle is counted from.

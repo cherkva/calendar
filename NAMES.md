@@ -203,6 +203,8 @@ The calendar often gives only a first name. The English is just as short, so not
 | 30 June | Събор на св. славни и всехвални 12 апостоли | Synaxis of the Twelve Apostles |
 | 14 September | Въздвижение на Честния и Животворящ Кръст Господен | Exaltation of the Holy Cross |
 
+**The Epistle book.** „Апостол“ is the book with the Epistle readings, and also the reading itself. Both are “Epistle” in our English texts, as in the address cherkva.org/epistle, and the book is “the Epistle book” where the two could be confused. English books also use “Apostol” and “Apostolos”.
+
 **Titles with more than one English form.**
 
 - 1 August, „Произхождение на св. Кръст“: literally the coming-out of the Cross. “Procession of the Holy Cross” is the usual meaning.
