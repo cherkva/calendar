@@ -47,8 +47,10 @@ test('every link of the page leads somewhere', () => {
   const typikon = all.filter(l => l.startsWith('https://cherkva.org/typikon/')).map(l => l.slice(28));
   assert.ok(typikon.length > 20);
   assert.deepEqual(typikon.filter(l => !addresses.has(l) && !/^page\/\d+\/$/.test(l)), []);
+  const readings = new Set(read('apostol-addresses.txt').split('\n').map(l => l.split('\t')[0]));
+  assert.deepEqual(all.filter(l => l.startsWith('https://cherkva.org/apostol/') && l.length > 28 && !readings.has(l.slice(28))), []);
   assert.deepEqual(all.filter(l => l.startsWith('#') && !page.includes(` id="${l.slice(1)}"`)), []);
-  assert.deepEqual(all.filter(l => !/^(#|https:\/\/(cherkva\.org\/typikon|bg-patriarshia\.bg|github\.com\/cherkva\/calendar)\/)/.test(l)), []);
+  assert.deepEqual(all.filter(l => !/^(#|https:\/\/(cherkva\.org\/(typikon|apostol)|bg-patriarshia\.bg|github\.com\/cherkva\/calendar)\/)/.test(l)), []);
   assert.ok(index.includes('href="decisions/"'));
 });
 

@@ -86,8 +86,8 @@ header button,header input{border-color:transparent}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #down{padding-block:48px;font-size:1.25rem}.down main>:not(#down),.down .bar{display:none}
 #note{margin-top:12px;font-weight:600}
-#typikon{margin-top:12px}#typikon li{padding-block:6px}
-#note a,#typikon a,#sheets a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+#books{margin-top:12px}#books li{padding-block:6px}
+#note a,#books a,#sheets a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 section{border-top:1px solid var(--line);padding-block:32px}
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:16px}
 /* What the chosen day is, next to the month: above it, and on a phone under the week of the day. */
@@ -170,7 +170,7 @@ footer{background:var(--stone);color:#fff;font-size:.9375rem}footer .in{padding-
     <div id="fast"></div>
     <ul id="names"></ul>
     <p id="note"></p>
-    <ul id="typikon"></ul>
+    <ul id="books"></ul>
   </div>
   <details class="share" id="share" hidden><summary class="i i-share" data-en="Share this day">Сподели деня</summary></details>
   </div>
@@ -248,7 +248,7 @@ const L = n => n[lang] || n.bg, year = () => +sel.slice(0, 4), month = () => +se
 const data = y => cache[y] || (cache = { [y]: C.year(y) })[y];
 const long = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]} ${y}`; };
 const short = iso => { const [, m, d] = iso.split('-').map(Number); return `${d} ${T[lang].months[m - 1]}`; };
-const link = n => `<a href="${esc(n.url)}"${n.url.includes('/typikon/') ? ' hreflang="bg"' : ''}>${esc(L(n))}</a>`;
+const link = n => `<a href="${esc(n.url)}"${/\/(typikon|apostol)\//.test(n.url) ? ' hreflang="bg"' : ''}>${esc(L(n))}</a>`;
 const dayLink = (iso, text) => `<a href="#${iso}"><time datetime="${iso}">${text}</time></a>`;
 const withFolk = o => esc(L(o.name)) + (o.folk ? ` (${esc(L(o.folk))})` : '');
 
@@ -286,7 +286,7 @@ function drawDay() {
   $('names').innerHTML = d.observances.filter(o => o !== main).map(o => `<li class="${o.rank === 'great' ? 'g' : o.rank === 'feast' ? 'f' : ''}">${withFolk(o)}</li>`).join('');
   const note = n => n.url ? link(n) : esc(L(n));
   $('note').innerHTML = d.notes.filter(n => n.about !== 'fasting').map(note).join('<br>');
-  $('typikon').innerHTML = d.typikon.map(t => `<li class="i i-book">${link(t)}</li>`).join('');
+  $('books').innerHTML = d.typikon.concat(d.apostle).map(t => `<li class="i i-book">${link(t)}</li>`).join('');
   $('fast').className = lv;
   const foods = T[lang].foods.concat(T[lang].last[lv] || []);
   $('fast').innerHTML = `<h3>${esc(L(d.fasting.name))}</h3>${d.fasting.period ? `<p>${esc(L(d.fasting.period.name))}</p>` : ''}` +

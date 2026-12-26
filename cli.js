@@ -74,7 +74,7 @@ function run(argv) {
     ...d.observances.map(x => `  ${mark(x.rank)} ${say(x.name)}${folk(x)}`),
     `  ${say(d.fasting.name)}${d.fasting.period ? ` – ${say(d.fasting.period.name)}` : ''}`,
     ...d.notes.map(n => `  ! ${say(n)}${n.url ? ` ${n.url}` : ''}`),
-    ...d.typikon.map(t => `  ${say(t)}: ${t.url}`)
+    ...d.typikon.concat(d.apostle).map(t => `  ${say(t)}: ${t.url}`)
   ].join('\n') + '\n';
 
   const rangeText = days => days.map(d => {
