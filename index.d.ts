@@ -35,7 +35,7 @@ export interface Day {
   /** What the Typikon (Sofia, 1980) says about this day in this year, most particular first. Empty for old style days. */
   typikon: Citation[];
   /** The Epistle readings of the day in the Epistle book (Sofia, 1926), in the order of the service. Empty for old style days, and when none is appointed or known. */
-  apostle: Citation[];
+  epistle: Citation[];
 }
 export interface Feast { date: string; weekday: Weekday; movable: boolean; name: Name; id?: string; rank?: 'great' | 'feast'; folk?: Name }
 /** `great-lent` runs to Great Saturday, so it includes Holy Week, whose days have the period `holy-week` in `Day`. */

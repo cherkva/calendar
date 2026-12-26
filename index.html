@@ -286,7 +286,7 @@ function drawDay() {
   $('names').innerHTML = d.observances.filter(o => o !== main).map(o => `<li class="${o.rank === 'great' ? 'g' : o.rank === 'feast' ? 'f' : ''}">${withFolk(o)}</li>`).join('');
   const note = n => n.url ? link(n) : esc(L(n));
   $('note').innerHTML = d.notes.filter(n => n.about !== 'fasting').map(note).join('<br>');
-  $('books').innerHTML = d.typikon.concat(d.apostle).map(t => `<li class="i i-book">${link(t)}</li>`).join('');
+  $('books').innerHTML = d.typikon.concat(d.epistle).map(t => `<li class="i i-book">${link(t)}</li>`).join('');
   $('fast').className = lv;
   const foods = T[lang].foods.concat(T[lang].last[lv] || []);
   $('fast').innerHTML = `<h3>${esc(L(d.fasting.name))}</h3>${d.fasting.period ? `<p>${esc(L(d.fasting.period.name))}</p>` : ''}` +
