@@ -118,8 +118,8 @@ test('old style days have no readings, because their order differs', () => {
 
 test('readings are named in both languages, with the verses of each language\'s Bible', () => {
   const names = date => cal.day(date).apostle.map(a => [a.bg, a.en]);
-  assert.deepEqual(names('2023-05-21')[0], ['Апостол, Неделя на слепия: Деян. 16, 16–34', 'Apostle, Sunday of the Blind Man: Acts 16:16–34']);
-  assert.deepEqual(names('2026-12-26')[0], ['Апостол, 26 декември: Евр. 2, 11–18', 'Apostle, 26 December: Heb. 2:11–18']);
+  assert.deepEqual(names('2023-05-21')[0], ['Апостол, Неделя на слепия: Деян. 16, 16–34', 'Epistle, Sunday of the Blind Man: Acts 16:16–34']);
+  assert.deepEqual(names('2026-12-26')[0], ['Апостол, 26 декември: Евр. 2, 11–18', 'Epistle, 26 December: Heb. 2:11–18']);
   assert.deepEqual(names('2027-03-13').length, 1);
   const wrong = days.flatMap(d => d.apostle).filter(a => !a.en || /[\u0400-\u04FF]|undefined/.test(a.en) || /undefined/.test(a.bg));
   assert.deepEqual([...new Set(wrong.map(a => a.en))], []);
@@ -147,5 +147,5 @@ test('the page numbers printed in 2009-2026 are among the readings of those days
 test('the command line prints the readings with their addresses', () => {
   const run = (...args) => execFileSync(process.execPath, [join(__dirname, '../cli.js'), ...args], { encoding: 'utf8' });
   assert.match(run('2023-05-21'), /^  Апостол, Неделя на слепия: Деян\. 16, 16–34: https:\/\/cherkva\.org\/epistle\/pentecostarion\/blind-man\/$/m);
-  assert.match(run('2023-05-21', '--lang', 'en'), /^  Apostle, 21 May: Acts 26:1–5, 11–20: https:\/\/cherkva\.org\/epistle\/may\/21\/$/m);
+  assert.match(run('2023-05-21', '--lang', 'en'), /^  Epistle, 21 May: Acts 26:1–5, 11–20: https:\/\/cherkva\.org\/epistle\/may\/21\/$/m);
 });
