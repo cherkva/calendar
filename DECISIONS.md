@@ -112,6 +112,14 @@ This is an independent project. If the calendar differs from the order in your p
 - **Patriarchate's calendar:** In [2024](https://bg-patriarshia.bg/calendar/2024) (six Sundays) and [2025](https://bg-patriarshia.bg/calendar/2025) (three Sundays) the Blind Man of Jericho is left out.
 - **Our calendar:** **Kept.** For these two years we show what was printed. The order of 2024 also holds for the next years with six Sundays (2040, 2051 and 2078), because there is no other printed example. The order of 2025 stays with that year only.
 
+## The Epistle readings
+
+<a id="epistle-readings"></a>
+
+- **Typikon:** For many feasts it names a page of the Apostle that the Holy Synod printed in 1926, and it has a separate order for the Sundays after Theophany ([pp. 483–485](https://cherkva.org/typikon/appendix/1/)). It does not say what is read on the weekdays after the 33rd week when Pascha is late. For 2 July it prints p. 414 ([case 1](https://cherkva.org/typikon/july/2/#1)), but the reading is on [p. 514](https://cherkva.org/apostol/july/2/).
+- **Patriarchate's calendar:** It refers to the pages of the same book. We compared 770 references from 2009 to 2026, and 760 lead to the reading we give for the day. The main differences: 4 January has p. 361 in 2009 and 2015 but p. 355 in [2026](https://bg-patriarshia.bg/calendar/2026); in October [2010](https://bg-patriarshia.bg/calendar/2010) the Sundays are two weeks ahead; in January [2024](https://bg-patriarshia.bg/calendar/2024) two Sundays have other readings than in the Typikon.
+- **Our calendar:** **Added.** Each day links to its readings in the [Apostle](https://cherkva.org/apostol/). The order is that of the book and the Typikon, so for 4 January we give [p. 361](https://cherkva.org/apostol/general/venerable/). When only the Patriarchate names a reading for a saint, we give that too. Where we know no rule, we show no reading.
+
 ## Fish on 17 January 2014 and 30 November 2022
 
 <a id="fish-printed-once"></a>
@@ -165,4 +173,4 @@ The Patriarchate's calendar for [2026](https://bg-patriarshia.bg/calendar/2026) 
 | 16 August, a Sunday | [pp. 400 and 401](https://cherkva.org/typikon/august/16/#sunday) | The order for 16 August begins on p. 400 and ends on p. 401. The next one on p. 401, for the [Sunday after the Dormition](https://cherkva.org/typikon/august/sunday-after-dormition/), does not apply to 16 August. |
 | 9 March, the Forty Martyrs | [p. 239, case 9](https://cherkva.org/typikon/march/9/#9) and [case 6](https://cherkva.org/typikon/march/9/#6) | Case 9 is on p. 239, but case 6 is on p. 236. |
 
-We have not checked the page numbers of the Epistle and Gospel readings.
+The page numbers of the Epistle readings are compared [in the first table](#epistle-readings). We have not checked those of the Gospel readings.

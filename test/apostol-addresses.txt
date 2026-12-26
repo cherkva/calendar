@@ -1,0 +1,557 @@
+pentecostarion/pascha/	1	Деян. 1, 1–8
+pentecostarion/bright-monday/	3	Деян. 1, 12–17, 21–26
+pentecostarion/bright-tuesday/	4	Деян. 2, 14–21
+pentecostarion/bright-wednesday/	5	Деян. 2, 22–38
+pentecostarion/bright-thursday/	6	Деян. 2, 38–43
+pentecostarion/bright-friday/	7	Деян. 3, 1–8
+pentecostarion/bright-saturday/	8	Деян. 3, 11–16
+pentecostarion/thomas-sunday/	9	Деян. 5, 12–20
+pentecostarion/week-2-monday/	10	Деян. 3, 19–26
+pentecostarion/week-2-tuesday/	11	Деян. 4, 1–10
+pentecostarion/week-2-wednesday/	12	Деян. 4, 13–22
+pentecostarion/week-2-thursday/	13	Деян. 4, 23–31
+pentecostarion/week-2-friday/	14	Деян. 5, 1–11
+pentecostarion/week-2-saturday/	15	Деян. 5, 21–32
+pentecostarion/myrrh-bearing-women/	16	Деян. 6, 1–7
+pentecostarion/week-3-monday/	17	Деян. 6, 8–15; 7, 1–5, 47–60
+pentecostarion/week-3-tuesday/	19	Деян. 8, 5–17
+pentecostarion/week-3-wednesday/	20	Деян. 8, 18–25
+pentecostarion/week-3-thursday/	21	Деян. 8, 26–39
+pentecostarion/week-3-friday/	22	Деян. 8, 40 – 9, 19
+pentecostarion/week-3-saturday/	24	Деян. 9, 19–31
+pentecostarion/paralytic/	25	Деян. 9, 32–42
+pentecostarion/week-4-monday/	26	Деян. 10, 1–16
+pentecostarion/week-4-tuesday/	27	Деян. 10, 21–33
+pentecostarion/mid-pentecost/	29	Деян. 14, 6–18
+pentecostarion/week-4-thursday/	30	Деян. 10, 34–43
+pentecostarion/week-4-friday/	31	Деян. 10, 44 – 11, 10
+pentecostarion/week-4-saturday/	32	Деян. 12, 1–11
+pentecostarion/samaritan-woman/	34	Деян. 11, 19–30
+pentecostarion/week-5-monday/	35	Деян. 12, 12–17
+pentecostarion/week-5-tuesday/	36	Деян. 12, 25 – 13, 12
+pentecostarion/week-5-wednesday/	37	Деян. 13, 13–24
+pentecostarion/week-5-thursday/	38	Деян. 14, 20 – 15, 4
+pentecostarion/week-5-friday/	40	Деян. 15, 5–12
+pentecostarion/week-5-saturday/	41	Деян. 15, 35–41
+pentecostarion/blind-man/	42	Деян. 16, 16–34
+pentecostarion/week-6-monday/	43	Деян. 17, 1–15
+pentecostarion/week-6-tuesday/	45	Деян. 17, 19–28
+pentecostarion/week-6-wednesday/	46	Деян. 18, 22–28
+pentecostarion/ascension/	47	Деян. 1, 1–12
+pentecostarion/week-6-friday/	48	Деян. 19, 1–8
+pentecostarion/week-6-saturday/	49	Деян. 20, 7–12
+pentecostarion/holy-fathers/	50	Деян. 20, 16–18, 28–36
+pentecostarion/week-7-monday/	51	Деян. 21, 8–14
+pentecostarion/week-7-tuesday/	52	Деян. 21, 26–32
+pentecostarion/week-7-wednesday/	53	Деян. 23, 1–11
+pentecostarion/week-7-thursday/	54	Деян. 25, 13–19
+pentecostarion/week-7-friday/	55	Деян. 27, 1–44
+pentecostarion/week-7-saturday/	58	Деян. 28, 1–31
+pentecostarion/pentecost/	61	Деян. 2, 1–11
+weeks/1/monday/	63	Ефес. 5, 8–19
+weeks/1/tuesday/	64	Рим. 1, 1–7, 13–17
+weeks/1/wednesday/	65	Рим. 1, 18–27
+weeks/1/thursday/	66	Рим. 1, 28 – 2, 9
+weeks/1/friday/	67	Рим. 2, 14–29
+weeks/1/saturday/	69	Рим. 1, 7–12
+weeks/1/sunday/	70	Евр. 11, 33 – 12, 2
+weeks/2/monday/	71	Рим. 2, 28 – 3, 18
+weeks/2/tuesday/	72	Рим. 4, 4–12
+weeks/2/wednesday/	73	Рим. 4, 13–25
+weeks/2/thursday/	74	Рим. 5, 10–16
+weeks/2/friday/	75	Рим. 5, 17 – 6, 2
+weeks/2/saturday/	76	Рим. 3, 19–26
+weeks/2/sunday/	77	Рим. 2, 10–16
+weeks/3/monday/	78	Рим. 7, 1–13
+weeks/3/tuesday/	79	Рим. 7, 14 – 8, 2
+weeks/3/wednesday/	81	Рим. 8, 2–13
+weeks/3/thursday/	82	Рим. 8, 22–27
+weeks/3/friday/	83	Рим. 9, 6–19
+weeks/3/saturday/	84	Рим. 3, 28 – 4, 3
+weeks/3/sunday/	85	Рим. 5, 1–10
+weeks/4/monday/	86	Рим. 9, 18–33
+weeks/4/tuesday/	87	Рим. 10, 11 – 11, 2
+weeks/4/wednesday/	88	Рим. 11, 2–12
+weeks/4/thursday/	90	Рим. 11, 13–24
+weeks/4/friday/	91	Рим. 11, 25–36
+weeks/4/saturday/	92	Рим. 6, 11–17
+weeks/4/sunday/	93	Рим. 6, 18–23
+weeks/5/monday/	94	Рим. 12, 4–5, 15–21
+weeks/5/tuesday/	95	Рим. 14, 9–18
+weeks/5/wednesday/	96	Рим. 15, 7–16
+weeks/5/thursday/	97	Рим. 15, 17–29
+weeks/5/friday/	98	Рим. 16, 1–16
+weeks/5/saturday/	99	Рим. 8, 14–21
+weeks/5/sunday/	100	Рим. 10, 1–10
+weeks/6/monday/	101	Рим. 16, 17–24
+weeks/6/tuesday/	102	1 Кор. 1, 1–9
+weeks/6/wednesday/	103	1 Кор. 2, 9 – 3, 8
+weeks/6/thursday/	104	1 Кор. 3, 18–23
+weeks/6/friday/	105	1 Кор. 4, 5–8
+weeks/6/saturday/	106	Рим. 9, 1–5
+weeks/6/sunday/	106	Рим. 12, 6–14
+weeks/7/monday/	107	1 Кор. 5, 9 – 6, 11
+weeks/7/tuesday/	109	1 Кор. 6, 20 – 7, 12
+weeks/7/wednesday/	110	1 Кор. 7, 12–24
+weeks/7/thursday/	111	1 Кор. 7, 24–35
+weeks/7/friday/	112	1 Кор. 7, 35 – 8, 7
+weeks/7/saturday/	114	Рим. 12, 1–3
+weeks/7/sunday/	114	Рим. 15, 1–7
+weeks/8/monday/	115	1 Кор. 9, 13–18
+weeks/8/tuesday/	116	1 Кор. 10, 5–12
+weeks/8/wednesday/	117	1 Кор. 10, 12–22
+weeks/8/thursday/	118	1 Кор. 10, 28 – 11, 8
+weeks/8/friday/	119	1 Кор. 11, 8–23
+weeks/8/saturday/	120	Рим. 13, 1–10
+weeks/8/sunday/	121	1 Кор. 1, 10–18
+weeks/9/monday/	122	1 Кор. 11, 31 – 12, 6
+weeks/9/tuesday/	123	1 Кор. 12, 12–26
+weeks/9/wednesday/	124	1 Кор. 13, 4 – 14, 5
+weeks/9/thursday/	126	1 Кор. 14, 6–19
+weeks/9/friday/	127	1 Кор. 14, 26–40
+weeks/9/saturday/	128	Рим. 14, 6–9
+weeks/9/sunday/	129	1 Кор. 3, 9–17
+weeks/10/monday/	130	1 Кор. 15, 12–19
+weeks/10/tuesday/	131	1 Кор. 15, 29–38
+weeks/10/wednesday/	132	1 Кор. 16, 4–12
+weeks/10/thursday/	133	2 Кор. 1, 1–7
+weeks/10/friday/	134	2 Кор. 1, 12–20
+weeks/10/saturday/	135	Рим. 15, 30–33
+weeks/10/sunday/	135	1 Кор. 4, 9–16
+weeks/11/monday/	136	2 Кор. 2, 3–15
+weeks/11/tuesday/	137	2 Кор. 2, 14 – 3, 3
+weeks/11/wednesday/	138	2 Кор. 3, 4–9
+weeks/11/thursday/	139	2 Кор. 4, 1–12
+weeks/11/friday/	140	2 Кор. 4, 13–18
+weeks/11/saturday/	141	1 Кор. 1, 3–9
+weeks/11/sunday/	142	1 Кор. 9, 2–12
+weeks/12/monday/	143	2 Кор. 5, 10–15
+weeks/12/tuesday/	144	2 Кор. 5, 15–21
+weeks/12/wednesday/	145	2 Кор. 6, 11–16
+weeks/12/thursday/	146	2 Кор. 7, 1–10
+weeks/12/friday/	147	2 Кор. 7, 10–16
+weeks/12/saturday/	148	1 Кор. 1, 26 – 2, 5
+weeks/12/sunday/	149	1 Кор. 15, 1–11
+weeks/13/monday/	150	2 Кор. 8, 7–15
+weeks/13/tuesday/	151	2 Кор. 8, 16 – 9, 5
+weeks/13/wednesday/	152	2 Кор. 9, 12 – 10, 7
+weeks/13/thursday/	153	2 Кор. 10, 7–18
+weeks/13/friday/	155	2 Кор. 11, 5–21
+weeks/13/saturday/	156	1 Кор. 2, 6–9
+weeks/13/sunday/	157	1 Кор. 16, 13–24
+weeks/14/monday/	158	2 Кор. 12, 10–19
+weeks/14/tuesday/	159	2 Кор. 12, 20 – 13, 2
+weeks/14/wednesday/	160	2 Кор. 13, 3–13
+weeks/14/thursday/	161	Гал. 1, 1–3, 20 – 2, 5
+weeks/14/friday/	162	Гал. 2, 6–10
+weeks/14/saturday/	163	1 Кор. 4, 1–5
+weeks/14/sunday/	164	2 Кор. 1, 21 – 2, 4
+weeks/15/monday/	165	Гал. 2, 11–16
+weeks/15/tuesday/	166	Гал. 2, 21 – 3, 7
+weeks/15/wednesday/	167	Гал. 3, 15–22
+weeks/15/thursday/	168	Гал. 3, 23 – 4, 5
+weeks/15/friday/	169	Гал. 4, 8–21
+weeks/15/saturday/	170	1 Кор. 4, 17 – 5, 5
+weeks/15/sunday/	171	2 Кор. 4, 6–15
+weeks/16/monday/	172	Гал. 4, 28 – 5, 10
+weeks/16/tuesday/	173	Гал. 5, 11–21
+weeks/16/wednesday/	174	Гал. 6, 2–10
+weeks/16/thursday/	175	Ефес. 1, 1–7
+weeks/16/friday/	176	Ефес. 1, 7–17
+weeks/16/saturday/	177	1 Кор. 10, 23–28
+weeks/16/sunday/	178	2 Кор. 6, 1–10
+weeks/17/monday/	179	Ефес. 1, 22 – 2, 6
+weeks/17/tuesday/	180	Ефес. 2, 19 – 3, 7
+weeks/17/wednesday/	181	Ефес. 3, 8–21
+weeks/17/thursday/	182	Ефес. 4, 14–17
+weeks/17/friday/	183	Ефес. 4, 17–24
+weeks/17/saturday/	184	1 Кор. 14, 20–25
+weeks/17/sunday/	185	2 Кор. 6, 16 – 7, 1
+weeks/18/monday/	186	Ефес. 4, 25–32
+weeks/18/tuesday/	187	Ефес. 5, 20–25
+weeks/18/wednesday/	187	Ефес. 5, 25–33
+weeks/18/thursday/	188	Ефес. 5, 33 – 6, 9
+weeks/18/friday/	189	Ефес. 6, 18–24
+weeks/18/saturday/	190	1 Кор. 15, 39–45
+weeks/18/sunday/	191	2 Кор. 9, 6–11
+weeks/19/monday/	192	Филип. 1, 1–7
+weeks/19/tuesday/	193	Филип. 1, 8–14
+weeks/19/wednesday/	194	Филип. 1, 12–20
+weeks/19/thursday/	195	Филип. 1, 20–27
+weeks/19/friday/	196	Филип. 1, 27 – 2, 4
+weeks/19/saturday/	197	1 Кор. 15, 58 – 16, 3
+weeks/19/sunday/	197	2 Кор. 11, 31 – 12, 9
+weeks/20/monday/	199	Филип. 2, 12–16
+weeks/20/tuesday/	199	Филип. 2, 16–23
+weeks/20/wednesday/	200	Филип. 2, 24–30
+weeks/20/thursday/	201	Филип. 3, 1–8
+weeks/20/friday/	202	Филип. 3, 8–19
+weeks/20/saturday/	203	2 Кор. 1, 8–11
+weeks/20/sunday/	204	Гал. 1, 11–19
+weeks/21/monday/	205	Филип. 4, 10–23
+weeks/21/tuesday/	206	Кол. 1, 1–3, 6–11
+weeks/21/wednesday/	207	Кол. 1, 18–23
+weeks/21/thursday/	208	Кол. 1, 24 – 2, 1
+weeks/21/friday/	209	Кол. 2, 1–7
+weeks/21/saturday/	210	2 Кор. 3, 12–18
+weeks/21/sunday/	211	Гал. 2, 16–20
+weeks/22/monday/	212	Кол. 2, 13–20
+weeks/22/tuesday/	213	Кол. 2, 20 – 3, 3
+weeks/22/wednesday/	214	Кол. 3, 17 – 4, 1
+weeks/22/thursday/	215	Кол. 4, 2–9
+weeks/22/friday/	216	Кол. 4, 10–18
+weeks/22/saturday/	217	2 Кор. 5, 1–10
+weeks/22/sunday/	218	Гал. 6, 11–18
+weeks/23/monday/	219	1 Сол. 1, 1–5
+weeks/23/tuesday/	220	1 Сол. 1, 6–10
+weeks/23/wednesday/	221	1 Сол. 2, 1–8
+weeks/23/thursday/	222	1 Сол. 2, 9–14
+weeks/23/friday/	223	1 Сол. 2, 14–20
+weeks/23/saturday/	224	2 Кор. 8, 1–5
+weeks/23/sunday/	224	Ефес. 2, 4–10
+weeks/24/monday/	225	1 Сол. 2, 20 – 3, 8
+weeks/24/tuesday/	226	1 Сол. 3, 8–13
+weeks/24/wednesday/	227	1 Сол. 4, 1–12
+weeks/24/thursday/	228	1 Сол. 4, 18 – 5, 10
+weeks/24/friday/	229	1 Сол. 5, 9–13, 24–28
+weeks/24/saturday/	230	2 Кор. 11, 1–6
+weeks/24/sunday/	231	Ефес. 2, 14–22
+weeks/25/monday/	232	2 Сол. 1, 1–10
+weeks/25/tuesday/	233	2 Сол. 1, 10 – 2, 2
+weeks/25/wednesday/	234	2 Сол. 2, 1–12
+weeks/25/thursday/	235	2 Сол. 2, 13 – 3, 5
+weeks/25/friday/	236	2 Сол. 3, 6–18
+weeks/25/saturday/	237	Гал. 1, 3–10
+weeks/25/sunday/	238	Ефес. 4, 1–7
+weeks/26/monday/	239	1 Тим. 1, 1–7
+weeks/26/tuesday/	240	1 Тим. 1, 7–14
+weeks/26/wednesday/	241	1 Тим. 1, 18–20; 2, 8–15
+weeks/26/thursday/	242	1 Тим. 3, 1–13
+weeks/26/friday/	243	1 Тим. 4, 4–8, 16
+weeks/26/saturday/	244	Гал. 3, 8–12
+weeks/26/sunday/	245	Ефес. 5, 8–19
+weeks/27/monday/	246	1 Тим. 5, 1–10
+weeks/27/tuesday/	247	1 Тим. 5, 11–21
+weeks/27/wednesday/	248	1 Тим. 5, 22 – 6, 11
+weeks/27/thursday/	249	1 Тим. 6, 17–21
+weeks/27/friday/	250	2 Тим. 1, 1–2, 8–18
+weeks/27/saturday/	251	Гал. 5, 22 – 6, 2
+weeks/27/sunday/	252	Ефес. 6, 10–17
+weeks/28/monday/	253	2 Тим. 2, 20–26
+weeks/28/tuesday/	254	2 Тим. 3, 16 – 4, 4
+weeks/28/wednesday/	255	2 Тим. 4, 9–22
+weeks/28/thursday/	256	Тит 1, 5–14
+weeks/28/friday/	257	Тит 1, 15 – 2, 10
+weeks/28/saturday/	258	Ефес. 1, 16–23
+weeks/28/sunday/	259	Кол. 1, 12–18
+weeks/29/monday/	260	Евр. 3, 5–11, 17–19
+weeks/29/tuesday/	261	Евр. 4, 1–13
+weeks/29/wednesday/	262	Евр. 5, 11 – 6, 8
+weeks/29/thursday/	263	Евр. 7, 1–6
+weeks/29/friday/	264	Евр. 7, 18–25
+weeks/29/saturday/	265	Ефес. 2, 11–13
+weeks/29/sunday/	266	Кол. 3, 4–11
+weeks/30/monday/	267	Евр. 8, 7–13
+weeks/30/tuesday/	268	Евр. 9, 8–23
+weeks/30/wednesday/	269	Евр. 10, 1–18
+weeks/30/thursday/	271	Евр. 10, 35 – 11, 7
+weeks/30/friday/	272	Евр. 11, 8–16
+weeks/30/saturday/	273	Ефес. 5, 1–8
+weeks/30/sunday/	274	Кол. 3, 12–16
+weeks/31/monday/	275	Евр. 11, 17–31
+weeks/31/tuesday/	276	Евр. 12, 25–27; 13, 22–25
+weeks/31/wednesday/	277	Иак. 1, 1–18
+weeks/31/thursday/	278	Иак. 1, 19–27
+weeks/31/friday/	279	Иак. 2, 1–13
+weeks/31/saturday/	280	Кол. 1, 1–6
+weeks/31/sunday/	281	1 Тим. 1, 15–17
+weeks/32/monday/	282	Иак. 2, 14–26
+weeks/32/tuesday/	283	Иак. 3, 1–10
+weeks/32/wednesday/	284	Иак. 3, 11 – 4, 6
+weeks/32/thursday/	285	Иак. 4, 7 – 5, 9
+weeks/32/friday/	287	1 Петр. 1, 1 – 2, 10
+weeks/32/saturday/	290	1 Сол. 5, 14–23
+weeks/32/sunday/	291	1 Тим. 4, 9–15
+weeks/33/monday/	292	1 Петр. 2, 21 – 3, 9
+weeks/33/tuesday/	293	1 Петр. 3, 10–22
+weeks/33/wednesday/	294	1 Петр. 4, 1–11
+weeks/33/thursday/	296	1 Петр. 4, 12 – 5, 5
+weeks/33/friday/	297	2 Петр. 1, 1–10
+weeks/33/saturday/	298	2 Тим. 2, 11–19
+triodion/publican-and-pharisee/	299	2 Тим. 3, 10–15
+weeks/34/monday/	300	2 Петр. 1, 20 – 2, 9
+weeks/34/tuesday/	301	2 Петр. 2, 9–22
+weeks/34/wednesday/	303	2 Петр. 3, 1–18
+weeks/34/thursday/	305	1 Иоан. 1, 8 – 2, 6
+weeks/34/friday/	306	1 Иоан. 2, 7–17
+weeks/34/saturday/	307	1 Тим. 6, 11–16
+triodion/prodigal-son/	308	1 Кор. 6, 12–20
+triodion/meatfare-monday/	309	1 Иоан. 2, 18 – 3, 8
+triodion/meatfare-tuesday/	311	1 Иоан. 3, 9–22
+triodion/meatfare-wednesday/	312	1 Иоан. 3, 21 – 4, 11
+triodion/meatfare-thursday/	313	1 Иоан. 4, 20 – 5, 21
+triodion/meatfare-friday/	315	2 Иоан. 1, 1–13
+triodion/meatfare-saturday/	316	1 Сол. 4, 13–17
+triodion/meatfare-sunday/	317	1 Кор. 8, 8 – 9, 2
+triodion/cheesefare-monday/	318	3 Иоан. 1, 1–15
+triodion/cheesefare-tuesday/	319	Иуда 1, 1–10
+triodion/cheesefare-thursday/	321	Иуда 1, 11–25
+triodion/cheesefare-saturday/	322	Рим. 14, 19–26
+triodion/cheesefare-sunday/	323	Рим. 13, 11 – 14, 4
+triodion/theodore-saturday/	324	2 Тим. 2, 1–10
+triodion/sunday-of-orthodoxy/	325	Евр. 11, 24–26, 32–40; 12, 1–2
+triodion/week-2-saturday/	326	Евр. 3, 12–16
+triodion/gregory-palamas/	327	Евр. 1, 10 – 2, 3
+triodion/week-3-saturday/	328	Евр. 10, 32–38
+triodion/veneration-of-the-cross/	329	Евр. 4, 13 – 5, 6
+triodion/week-4-saturday/	330	Евр. 6, 9–12
+triodion/john-of-the-ladder/	330	Евр. 6, 13–20
+triodion/week-5-saturday/	331	Евр. 9, 1–7
+triodion/mary-of-egypt/	332	Евр. 9, 11–14
+triodion/lazarus-saturday/	333	Евр. 12, 28 – 13, 8
+triodion/palm-sunday/	334	Филип. 4, 4–9
+triodion/great-thursday/	335	1 Кор. 11, 23–32
+triodion/great-friday/		
+triodion/great-friday/#first-hour	336	Гал. 6, 14–18
+triodion/great-friday/#third-hour	336	Рим. 5, 6–11
+triodion/great-friday/#sixth-hour	337	Евр. 2, 11–18
+triodion/great-friday/#ninth-hour	338	Евр. 10, 19–31
+triodion/great-friday/#vespers	339	1 Кор. 1, 18 – 2, 2
+triodion/great-saturday/		
+triodion/great-saturday/#matins	340	1 Кор. 5, 6–8; Гал. 3, 13–14
+triodion/great-saturday/#liturgy	341	Рим. 6, 3–11
+general/mother-of-god/		
+general/mother-of-god/#1	343	Филип. 2, 5–11
+general/mother-of-god/#2	344	Евр. 9, 1–7
+general/bodiless-powers/	345	Евр. 2, 2–10
+general/prophets/		
+general/prophets/#1	346	Евр. 6, 13–20
+general/prophets/#2	347	1 Кор. 14, 20–25
+general/prophets/#3	348	Иак. 5, 10–20
+general/apostles/	349	1 Кор. 4, 9–16
+general/hierarch/		
+general/hierarch/#1	350	Евр. 7, 26 – 8, 2
+general/hierarch/#2	351	Евр. 8, 1–6
+general/hierarchs/	352	Евр. 13, 17–21
+general/hieromartyr/	353	Евр. 13, 7–16
+general/hieromartyrs/		
+general/hieromartyrs/#1	354	Филип. 3, 20 – 4, 3
+general/hieromartyrs/#2	354	Евр. 5, 4–10
+general/monk-martyr/	355	2 Тим. 1, 8–18
+general/monk-martyrs/	356	Рим. 8, 28–39
+general/martyr/		
+general/martyr/#1	357	2 Тим. 2, 1–10
+general/martyr/#2	358	Кол. 1, 24–29
+general/martyrs/	359	Евр. 11, 33 – 12, 2
+general/venerables/	360	Гал. 5, 22 – 6, 2
+general/venerable/	361	Гал. 5, 22 – 6, 2
+general/unmercenaries/	362	1 Кор. 12, 27 – 13, 8
+general/women-martyrs/		
+general/women-martyrs/#1	363	Евр. 11, 33 – 12, 2
+general/women-martyrs/#2	364	Гал. 3, 23–29
+general/women-martyrs/#3	365	2 Кор. 6, 1–10
+general/women-monk-martyrs/	366	2 Кор. 6, 1–10
+general/venerable-women/	367	Гал. 3, 23 – 4, 5
+general/confessors/	368	Гал. 5, 22 – 6, 2
+september/1/	369	1 Тим. 2, 1–7
+september/2/	370	Рим. 8, 28–39
+september/3/	371	Евр. 13, 7–16
+september/5/	372	Евр. 6, 13–20
+september/6/	373	Евр. 2, 2–10
+september/8/	374	Филип. 2, 5–11
+september/9/	375	Гал. 4, 22–27
+september/11/	376	Гал. 3, 23–29
+september/13/	377	Евр. 3, 1–4
+september/saturday-before-exaltation/	378	1 Кор. 2, 6–9
+september/sunday-before-exaltation/	378	Гал. 6, 11–18
+september/14/	379	1 Кор. 1, 18–24
+september/saturday-after-exaltation/	380	1 Кор. 1, 26 – 2, 5
+september/sunday-after-exaltation/	381	Гал. 2, 16–20
+september/15/	382	Кол. 1, 24 – 2, 1
+september/16/	383	2 Кор. 6, 1–10
+september/17/	384	Евр. 11, 33 – 12, 2
+september/20/	385	Ефес. 6, 10–17
+september/22/	386	2 Тим. 1, 8–18
+september/23/	387	Гал. 4, 22–31
+september/24/	388	2 Тим. 3, 10–15
+september/26/	389	1 Иоан. 4, 12–19
+september/28/	390	2 Кор. 4, 6–15
+september/30/	391	1 Кор. 16, 13–24
+october/1/	392	2 Тим. 1, 8–18
+october/6/	393	1 Кор. 4, 9–16
+october/9/	394	1 Кор. 4, 9–16
+october/10/	395	Евр. 13, 7–16
+october/11/	396	Деян. 8, 26–39
+october/sunday-of-the-fathers/	398	Тит 3, 8–15
+october/14/	399	Гал. 3, 23–29
+october/18/	400	Кол. 4, 5–18
+october/19/	401	Гал. 5, 22 – 6, 2
+october/21/	402	Евр. 7, 26 – 8, 2
+october/23/	403	Гал. 1, 11–19
+october/26/	404	2 Тим. 2, 1–10
+october/28/	405	2 Кор. 6, 1–10
+november/1/	406	1 Кор. 12, 27 – 13, 8
+november/8/	408	Евр. 2, 2–10
+november/11/	409	2 Кор. 4, 6–15
+november/12/	410	2 Кор. 9, 6–11
+november/13/	411	Евр. 7, 26 – 8, 2
+november/14/	412	Деян. 8, 26–39
+november/16/	413	1 Кор. 4, 9–16
+november/17/	414	1 Кор. 12, 7–11
+november/21/	415	Евр. 9, 1–7
+november/22/	416	Филим. 1, 1–24
+november/24/	418	Гал. 3, 23 – 4, 5
+november/25/	419	Евр. 7, 26 – 8, 2
+november/28/	420	Евр. 13, 7–16
+november/30/	421	1 Кор. 4, 9–16
+december/4/	422	Гал. 3, 23 – 4, 5
+december/5/	423	Гал. 5, 22 – 6, 2
+december/6/	424	Евр. 13, 17–21
+december/9/	425	Гал. 4, 22–27
+december/sunday-of-the-forefathers/	426	Кол. 3, 4–11
+december/12/	427	Евр. 13, 17–21
+december/15/	428	2 Тим. 1, 8–18
+december/17/	429	Евр. 11, 33 – 12, 2
+december/saturday-before-nativity/	430	Гал. 3, 8–12
+december/sunday-before-nativity/	431	Евр. 11, 9–10, 17–23, 32–40
+december/20/	433	Евр. 10, 32–38
+december/23/	434	Гал. 5, 22 – 6, 2
+december/24/		
+december/24/#first-hour	435	Евр. 1, 1–12
+december/24/#third-hour	436	Гал. 3, 23–29
+december/24/#sixth-hour	437	Евр. 1, 10 – 2, 3
+december/24/#ninth-hour	437	Евр. 2, 11–18
+december/24/#vespers	438	Евр. 1, 1–12
+december/25/	440	Гал. 4, 4–7
+december/26/	440	Евр. 2, 11–18
+december/saturday-after-nativity/	441	1 Тим. 6, 11–16
+december/sunday-after-nativity/	442	Гал. 1, 11–19
+december/27/	443	Деян. 6, 8–15; 7, 1–5, 47–60
+december/29/	445	2 Кор. 5, 15–21
+january/1/	446	Кол. 2, 8–12
+january/saturday-before-theophany/	447	1 Тим. 3, 13 – 4, 5
+january/sunday-before-theophany/	448	2 Тим. 4, 5–8
+january/5/		
+january/5/#first-hour	449	Деян. 13, 25–32
+january/5/#third-hour	450	Деян. 19, 1–8
+january/5/#sixth-hour	450	Рим. 6, 3–11
+january/5/#ninth-hour	451	Тит 2, 11–14; 3, 4–7
+january/5/#vespers	452	1 Кор. 9, 19–27
+january/5/#water-blessing	453	1 Кор. 10, 1–4
+january/6/		
+january/6/#liturgy	454	Тит 2, 11–14; 3, 4–7
+january/6/#water-blessing	455	1 Кор. 10, 1–4
+january/7/	455	Деян. 19, 1–8
+january/saturday-after-theophany/	456	Ефес. 6, 10–17
+january/sunday-after-theophany/	457	Ефес. 4, 7–13
+january/11/	458	Евр. 13, 7–16
+january/15/	459	Гал. 5, 22 – 6, 2
+january/16/	460	Деян. 12, 1–11
+january/17/	461	Евр. 13, 17–21
+january/18/	462	Евр. 13, 7–16
+january/20/	463	Евр. 13, 17–21
+january/21/	464	Евр. 11, 33 – 12, 2
+january/22/	465	2 Тим. 1, 3–12
+january/25/	466	Евр. 7, 26 – 8, 2
+january/27/	467	Евр. 7, 26 – 8, 2
+january/30/	468	Евр. 13, 7–16
+february/1/	469	Рим. 8, 28–39
+february/2/	471	Евр. 7, 7–17
+february/3/	472	Евр. 9, 11–14
+february/10/	473	2 Тим. 2, 1–10
+february/14/	474	Евр. 7, 26 – 8, 2
+february/24/	476	2 Кор. 4, 6–15
+march/9/	478	Евр. 12, 1–10
+march/25/	481	Евр. 2, 11–18
+april/6/	483	Евр. 7, 26 – 8, 2
+april/23/	485	Деян. 12, 1–11
+april/25/	487	1 Петр. 5, 6–14
+april/30/	488	Деян. 12, 1–11
+may/2/	490	1 Кор. 14, 6–19
+may/7/	492	1 Кор. 1, 18–24
+may/8/	493	1 Иоан. 1, 1–7
+may/10/	494	1 Кор. 4, 9–16
+may/11/	495	Евр. 13, 7–16
+may/17/	496	2 Тим. 2, 1–10
+may/21/	497	Деян. 26, 1–5, 11–20
+may/22/	499	2 Тим. 2, 1–10
+may/25/	500	2 Кор. 4, 6–15
+may/26/	501	2 Тим. 2, 1–10
+may/27/	502	2 Тим. 2, 1–10
+june/11/	504	Деян. 11, 19–30
+june/19/	506	Иуда 1, 1–10
+june/20/	508	Гал. 5, 22 – 6, 2
+june/24/	509	Рим. 13, 11 – 14, 4
+june/29/	510	2 Кор. 11, 21 – 12, 9
+june/30/	512	1 Кор. 4, 9–16
+july/1/	513	1 Кор. 12, 27 – 13, 8
+july/2/	514	Евр. 9, 1–7
+july/5/	515	Гал. 5, 22 – 6, 2
+july/7/	516	Гал. 3, 23 – 4, 5
+july/8/	517	2 Тим. 2, 1–10
+july/11/	518	2 Кор. 6, 1–10
+july/13/	519	Евр. 2, 2–10
+july/sunday-of-the-fathers/	520	Тит 3, 8–15
+july/15/	521	1 Кор. 13, 11 – 14, 5
+july/17/	522	Гал. 3, 23 – 4, 5
+july/20/	523	Иак. 5, 10–20
+july/22/	524	1 Кор. 9, 2–12
+july/25/	526	Гал. 4, 22–31
+july/26/	527	1 Тим. 3, 13 – 4, 5
+july/27/	528	Евр. 7, 26 – 8, 2
+august/1/	529	Евр. 11, 33 – 12, 2
+august/2/	530	Деян. 6, 8–15; 7, 1–5, 47–60
+august/6/	532	2 Петр. 1, 10–19
+august/9/	534	Деян. 1, 12–17, 21–26
+august/15/	535	Филип. 2, 5–11
+august/16/	536	Кол. 1, 12–18
+august/18/	537	Гал. 5, 22 – 6, 2
+august/25/	538	Тит 1, 1–5; 2, 15; 3, 1–3, 12–15
+august/29/	540	Деян. 13, 25–32
+august/30/	541	Гал. 5, 22 – 6, 2
+august/31/	542	Евр. 9, 1–7
+occasions/unction/		
+occasions/unction/#1	543	Иак. 5, 10–16
+occasions/unction/#2	544	Рим. 15, 1–7
+occasions/unction/#3	545	1 Кор. 12, 27 – 13, 8
+occasions/unction/#4	546	2 Кор. 6, 16 – 7, 1
+occasions/unction/#5	546	2 Кор. 1, 8–11
+occasions/unction/#6	547	Гал. 5, 22 – 6, 2
+occasions/unction/#7	548	1 Сол. 5, 14–23
+occasions/water-blessing/	549	Евр. 2, 11–18
+occasions/church-foundation/	550	Евр. 3, 1–4
+occasions/church-consecration/		
+occasions/church-consecration/#1	550	Евр. 2, 11–18
+occasions/church-consecration/#2	551	Евр. 9, 1–7
+occasions/church-consecration/#3	552	Евр. 3, 1–4
+occasions/city-foundation/	553	Деян. 9, 10–19
+occasions/drought/	554	Иак. 5, 7–9, 17–18
+occasions/heavy-rain/	554	Рим. 8, 22–27
+occasions/earthquake/	555	Евр. 12, 6–13, 25–27
+occasions/plague/	556	Евр. 12, 6–13
+occasions/war/	557	Ефес. 6, 10–17
+occasions/invasion/	558	Ефес. 2, 4–10
+occasions/fire/	558	Евр. 12, 14–24
+occasions/sickness/	560	Иак. 5, 10–16
+occasions/monastic-tonsure/	561	Ефес. 6, 10–17
+occasions/any-petition/	562	Ефес. 5, 8–21
+occasions/baptism/	563	Рим. 6, 3–11
+occasions/marriage/	564	Ефес. 5, 20–33
+occasions/funeral/		
+occasions/funeral/#1	565	1 Сол. 4, 13–17
+occasions/funeral/#2	565	1 Кор. 15, 20–28
+occasions/funeral/#3	566	1 Кор. 15, 47–57
+occasions/funeral/#4	567	Рим. 14, 6–9
+occasions/funeral-of-children/	568	1 Кор. 15, 39–45
+occasions/peace/	568	Ефес. 2, 14–22
+occasions/memorial-service/		
+occasions/memorial-service/#1	569	1 Сол. 4, 13–17
+occasions/memorial-service/#2	570	1 Кор. 15, 47–57
+occasions/memorial-service/#3	571	1 Кор. 15, 20–28
+occasions/memorial-service/#4	571	Рим. 14, 6–9
+occasions/memorial-service/#5	572	1 Кор. 15, 12–22
+occasions/thanksgiving/	573	Ефес. 5, 8–21
+occasions/royal-birthdays/	574	1 Тим. 2, 1–6
+occasions/victory-days/	574	2 Кор. 2, 14–16; 1 Тим. 1, 17
+occasions/school-year/	575	Ефес. 1, 16–19; 3, 19–21
+occasions/new-year/	576	1 Тим. 2, 1–6

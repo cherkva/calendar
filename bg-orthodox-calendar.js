@@ -1342,6 +1342,265 @@
     return citation('general/weekdays/#' + (menaion ? 'menaion-only' : ctx.wd === 6 ? 'saturday' : 'weekday'), weekdays[0], weekdays[1]);
   }
 
+  // ----------------------------------------------------------- Apostle ---
+
+  // The Epistle readings of the Apostle (Sofia, 1926) at cherkva.org/apostol, with their places in the Bible as the book gives them.
+  // It is the book that the Typikon and the Patriarchate's calendar cite by page. 'page=place' is a page of the site and the reading on it.
+  // An empty place means several readings on one page.
+  var APOSTLE = 'https://cherkva.org/apostol/';
+  var APOSTLE_PASCHA = [ // the 50 days from Pascha to Pentecost
+    'pascha=Деян. 1, 1–8', 'bright-monday=Деян. 1, 12–17, 21–26', 'bright-tuesday=Деян. 2, 14–21', 'bright-wednesday=Деян. 2, 22–38',
+    'bright-thursday=Деян. 2, 38–43', 'bright-friday=Деян. 3, 1–8', 'bright-saturday=Деян. 3, 11–16', 'thomas-sunday=Деян. 5, 12–20',
+    'week-2-monday=Деян. 3, 19–26', 'week-2-tuesday=Деян. 4, 1–10', 'week-2-wednesday=Деян. 4, 13–22', 'week-2-thursday=Деян. 4, 23–31',
+    'week-2-friday=Деян. 5, 1–11', 'week-2-saturday=Деян. 5, 21–32', 'myrrh-bearing-women=Деян. 6, 1–7',
+    'week-3-monday=Деян. 6, 8–15; 7, 1–5, 47–60', 'week-3-tuesday=Деян. 8, 5–17', 'week-3-wednesday=Деян. 8, 18–25',
+    'week-3-thursday=Деян. 8, 26–39', 'week-3-friday=Деян. 8, 40 – 9, 19', 'week-3-saturday=Деян. 9, 19–31', 'paralytic=Деян. 9, 32–42',
+    'week-4-monday=Деян. 10, 1–16', 'week-4-tuesday=Деян. 10, 21–33', 'mid-pentecost=Деян. 14, 6–18', 'week-4-thursday=Деян. 10, 34–43',
+    'week-4-friday=Деян. 10, 44 – 11, 10', 'week-4-saturday=Деян. 12, 1–11', 'samaritan-woman=Деян. 11, 19–30', 'week-5-monday=Деян. 12, 12–17',
+    'week-5-tuesday=Деян. 12, 25 – 13, 12', 'week-5-wednesday=Деян. 13, 13–24', 'week-5-thursday=Деян. 14, 20 – 15, 4',
+    'week-5-friday=Деян. 15, 5–12', 'week-5-saturday=Деян. 15, 35–41', 'blind-man=Деян. 16, 16–34', 'week-6-monday=Деян. 17, 1–15',
+    'week-6-tuesday=Деян. 17, 19–28', 'week-6-wednesday=Деян. 18, 22–28', 'ascension=Деян. 1, 1–12', 'week-6-friday=Деян. 19, 1–8',
+    'week-6-saturday=Деян. 20, 7–12', 'holy-fathers=Деян. 20, 16–18, 28–36', 'week-7-monday=Деян. 21, 8–14', 'week-7-tuesday=Деян. 21, 26–32',
+    'week-7-wednesday=Деян. 23, 1–11', 'week-7-thursday=Деян. 25, 13–19', 'week-7-friday=Деян. 27, 1–44', 'week-7-saturday=Деян. 28, 1–31',
+    'pentecost=Деян. 2, 1–11'
+  ];
+  var APOSTLE_WEEKS = [ // Monday to Sunday of the weeks after Pentecost
+    'Ефес. 5, 8–19|Рим. 1, 1–7, 13–17|Рим. 1, 18–27|Рим. 1, 28 – 2, 9|Рим. 2, 14–29|Рим. 1, 7–12|Евр. 11, 33 – 12, 2',
+    'Рим. 2, 28 – 3, 18|Рим. 4, 4–12|Рим. 4, 13–25|Рим. 5, 10–16|Рим. 5, 17 – 6, 2|Рим. 3, 19–26|Рим. 2, 10–16',
+    'Рим. 7, 1–13|Рим. 7, 14 – 8, 2|Рим. 8, 2–13|Рим. 8, 22–27|Рим. 9, 6–19|Рим. 3, 28 – 4, 3|Рим. 5, 1–10',
+    'Рим. 9, 18–33|Рим. 10, 11 – 11, 2|Рим. 11, 2–12|Рим. 11, 13–24|Рим. 11, 25–36|Рим. 6, 11–17|Рим. 6, 18–23',
+    'Рим. 12, 4–5, 15–21|Рим. 14, 9–18|Рим. 15, 7–16|Рим. 15, 17–29|Рим. 16, 1–16|Рим. 8, 14–21|Рим. 10, 1–10',
+    'Рим. 16, 17–24|1 Кор. 1, 1–9|1 Кор. 2, 9 – 3, 8|1 Кор. 3, 18–23|1 Кор. 4, 5–8|Рим. 9, 1–5|Рим. 12, 6–14',
+    '1 Кор. 5, 9 – 6, 11|1 Кор. 6, 20 – 7, 12|1 Кор. 7, 12–24|1 Кор. 7, 24–35|1 Кор. 7, 35 – 8, 7|Рим. 12, 1–3|Рим. 15, 1–7',
+    '1 Кор. 9, 13–18|1 Кор. 10, 5–12|1 Кор. 10, 12–22|1 Кор. 10, 28 – 11, 8|1 Кор. 11, 8–23|Рим. 13, 1–10|1 Кор. 1, 10–18',
+    '1 Кор. 11, 31 – 12, 6|1 Кор. 12, 12–26|1 Кор. 13, 4 – 14, 5|1 Кор. 14, 6–19|1 Кор. 14, 26–40|Рим. 14, 6–9|1 Кор. 3, 9–17',
+    '1 Кор. 15, 12–19|1 Кор. 15, 29–38|1 Кор. 16, 4–12|2 Кор. 1, 1–7|2 Кор. 1, 12–20|Рим. 15, 30–33|1 Кор. 4, 9–16',
+    '2 Кор. 2, 3–15|2 Кор. 2, 14 – 3, 3|2 Кор. 3, 4–9|2 Кор. 4, 1–12|2 Кор. 4, 13–18|1 Кор. 1, 3–9|1 Кор. 9, 2–12',
+    '2 Кор. 5, 10–15|2 Кор. 5, 15–21|2 Кор. 6, 11–16|2 Кор. 7, 1–10|2 Кор. 7, 10–16|1 Кор. 1, 26 – 2, 5|1 Кор. 15, 1–11',
+    '2 Кор. 8, 7–15|2 Кор. 8, 16 – 9, 5|2 Кор. 9, 12 – 10, 7|2 Кор. 10, 7–18|2 Кор. 11, 5–21|1 Кор. 2, 6–9|1 Кор. 16, 13–24',
+    '2 Кор. 12, 10–19|2 Кор. 12, 20 – 13, 2|2 Кор. 13, 3–13|Гал. 1, 1–3, 20 – 2, 5|Гал. 2, 6–10|1 Кор. 4, 1–5|2 Кор. 1, 21 – 2, 4',
+    'Гал. 2, 11–16|Гал. 2, 21 – 3, 7|Гал. 3, 15–22|Гал. 3, 23 – 4, 5|Гал. 4, 8–21|1 Кор. 4, 17 – 5, 5|2 Кор. 4, 6–15',
+    'Гал. 4, 28 – 5, 10|Гал. 5, 11–21|Гал. 6, 2–10|Ефес. 1, 1–7|Ефес. 1, 7–17|1 Кор. 10, 23–28|2 Кор. 6, 1–10',
+    'Ефес. 1, 22 – 2, 6|Ефес. 2, 19 – 3, 7|Ефес. 3, 8–21|Ефес. 4, 14–17|Ефес. 4, 17–24|1 Кор. 14, 20–25|2 Кор. 6, 16 – 7, 1',
+    'Ефес. 4, 25–32|Ефес. 5, 20–25|Ефес. 5, 25–33|Ефес. 5, 33 – 6, 9|Ефес. 6, 18–24|1 Кор. 15, 39–45|2 Кор. 9, 6–11',
+    'Филип. 1, 1–7|Филип. 1, 8–14|Филип. 1, 12–20|Филип. 1, 20–27|Филип. 1, 27 – 2, 4|1 Кор. 15, 58 – 16, 3|2 Кор. 11, 31 – 12, 9',
+    'Филип. 2, 12–16|Филип. 2, 16–23|Филип. 2, 24–30|Филип. 3, 1–8|Филип. 3, 8–19|2 Кор. 1, 8–11|Гал. 1, 11–19',
+    'Филип. 4, 10–23|Кол. 1, 1–3, 6–11|Кол. 1, 18–23|Кол. 1, 24 – 2, 1|Кол. 2, 1–7|2 Кор. 3, 12–18|Гал. 2, 16–20',
+    'Кол. 2, 13–20|Кол. 2, 20 – 3, 3|Кол. 3, 17 – 4, 1|Кол. 4, 2–9|Кол. 4, 10–18|2 Кор. 5, 1–10|Гал. 6, 11–18',
+    '1 Сол. 1, 1–5|1 Сол. 1, 6–10|1 Сол. 2, 1–8|1 Сол. 2, 9–14|1 Сол. 2, 14–20|2 Кор. 8, 1–5|Ефес. 2, 4–10',
+    '1 Сол. 2, 20 – 3, 8|1 Сол. 3, 8–13|1 Сол. 4, 1–12|1 Сол. 4, 18 – 5, 10|1 Сол. 5, 9–13, 24–28|2 Кор. 11, 1–6|Ефес. 2, 14–22',
+    '2 Сол. 1, 1–10|2 Сол. 1, 10 – 2, 2|2 Сол. 2, 1–12|2 Сол. 2, 13 – 3, 5|2 Сол. 3, 6–18|Гал. 1, 3–10|Ефес. 4, 1–7',
+    '1 Тим. 1, 1–7|1 Тим. 1, 7–14|1 Тим. 1, 18–20; 2, 8–15|1 Тим. 3, 1–13|1 Тим. 4, 4–8, 16|Гал. 3, 8–12|Ефес. 5, 8–19',
+    '1 Тим. 5, 1–10|1 Тим. 5, 11–21|1 Тим. 5, 22 – 6, 11|1 Тим. 6, 17–21|2 Тим. 1, 1–2, 8–18|Гал. 5, 22 – 6, 2|Ефес. 6, 10–17',
+    '2 Тим. 2, 20–26|2 Тим. 3, 16 – 4, 4|2 Тим. 4, 9–22|Тит 1, 5–14|Тит 1, 15 – 2, 10|Ефес. 1, 16–23|Кол. 1, 12–18',
+    'Евр. 3, 5–11, 17–19|Евр. 4, 1–13|Евр. 5, 11 – 6, 8|Евр. 7, 1–6|Евр. 7, 18–25|Ефес. 2, 11–13|Кол. 3, 4–11',
+    'Евр. 8, 7–13|Евр. 9, 8–23|Евр. 10, 1–18|Евр. 10, 35 – 11, 7|Евр. 11, 8–16|Ефес. 5, 1–8|Кол. 3, 12–16',
+    'Евр. 11, 17–31|Евр. 12, 25–27; 13, 22–25|Иак. 1, 1–18|Иак. 1, 19–27|Иак. 2, 1–13|Кол. 1, 1–6|1 Тим. 1, 15–17',
+    'Иак. 2, 14–26|Иак. 3, 1–10|Иак. 3, 11 – 4, 6|Иак. 4, 7 – 5, 9|1 Петр. 1, 1 – 2, 10|1 Сол. 5, 14–23|1 Тим. 4, 9–15',
+    '1 Петр. 2, 21 – 3, 9|1 Петр. 3, 10–22|1 Петр. 4, 1–11|1 Петр. 4, 12 – 5, 5|2 Петр. 1, 1–10|2 Тим. 2, 11–19',
+    '2 Петр. 1, 20 – 2, 9|2 Петр. 2, 9–22|2 Петр. 3, 1–18|1 Иоан. 1, 8 – 2, 6|1 Иоан. 2, 7–17|1 Тим. 6, 11–16'
+  ];
+  var APOSTLE_TRIODION = { // by days from Pascha
+    '-70': 'publican-and-pharisee=2 Тим. 3, 10–15', '-63': 'prodigal-son=1 Кор. 6, 12–20', '-62': 'meatfare-monday=1 Иоан. 2, 18 – 3, 8',
+    '-61': 'meatfare-tuesday=1 Иоан. 3, 9–22', '-60': 'meatfare-wednesday=1 Иоан. 3, 21 – 4, 11', '-59': 'meatfare-thursday=1 Иоан. 4, 20 – 5, 21',
+    '-58': 'meatfare-friday=2 Иоан. 1, 1–13', '-57': 'meatfare-saturday=1 Сол. 4, 13–17', '-56': 'meatfare-sunday=1 Кор. 8, 8 – 9, 2',
+    '-55': 'cheesefare-monday=3 Иоан. 1, 1–15', '-54': 'cheesefare-tuesday=Иуда 1, 1–10', '-52': 'cheesefare-thursday=Иуда 1, 11–25',
+    '-50': 'cheesefare-saturday=Рим. 14, 19–26', '-49': 'cheesefare-sunday=Рим. 13, 11 – 14, 4', '-43': 'theodore-saturday=2 Тим. 2, 1–10',
+    '-42': 'sunday-of-orthodoxy=Евр. 11, 24–26, 32–40; 12, 1–2', '-36': 'week-2-saturday=Евр. 3, 12–16', '-35': 'gregory-palamas=Евр. 1, 10 – 2, 3',
+    '-29': 'week-3-saturday=Евр. 10, 32–38', '-28': 'veneration-of-the-cross=Евр. 4, 13 – 5, 6', '-22': 'week-4-saturday=Евр. 6, 9–12',
+    '-21': 'john-of-the-ladder=Евр. 6, 13–20', '-15': 'week-5-saturday=Евр. 9, 1–7', '-14': 'mary-of-egypt=Евр. 9, 11–14',
+    '-8': 'lazarus-saturday=Евр. 12, 28 – 13, 8', '-7': 'palm-sunday=Филип. 4, 4–9', '-3': 'great-thursday=1 Кор. 11, 23–32', '-2': 'great-friday=',
+    '-1': 'great-saturday='
+  };
+  var APOSTLE_FIXED = { // dates with a reading of their own
+    '01-01': 'Кол. 2, 8–12', '01-05': '', '01-06': 'Тит 2, 11–14; 3, 4–7', '01-07': 'Деян. 19, 1–8', '01-11': 'Евр. 13, 7–16',
+    '01-15': 'Гал. 5, 22 – 6, 2', '01-16': 'Деян. 12, 1–11', '01-17': 'Евр. 13, 17–21', '01-18': 'Евр. 13, 7–16', '01-20': 'Евр. 13, 17–21',
+    '01-21': 'Евр. 11, 33 – 12, 2', '01-22': '2 Тим. 1, 3–12', '01-25': 'Евр. 7, 26 – 8, 2', '01-27': 'Евр. 7, 26 – 8, 2', '01-30': 'Евр. 13, 7–16',
+    '02-01': 'Рим. 8, 28–39', '02-02': 'Евр. 7, 7–17', '02-03': 'Евр. 9, 11–14', '02-10': '2 Тим. 2, 1–10', '02-14': 'Евр. 7, 26 – 8, 2',
+    '02-24': '2 Кор. 4, 6–15', '03-09': 'Евр. 12, 1–10', '03-25': 'Евр. 2, 11–18', '04-06': 'Евр. 7, 26 – 8, 2', '04-23': 'Деян. 12, 1–11',
+    '04-25': '1 Петр. 5, 6–14', '04-30': 'Деян. 12, 1–11', '05-02': '1 Кор. 14, 6–19', '05-07': '1 Кор. 1, 18–24', '05-08': '1 Иоан. 1, 1–7',
+    '05-10': '1 Кор. 4, 9–16', '05-11': 'Евр. 13, 7–16', '05-17': '2 Тим. 2, 1–10', '05-21': 'Деян. 26, 1–5, 11–20', '05-22': '2 Тим. 2, 1–10',
+    '05-25': '2 Кор. 4, 6–15', '05-26': '2 Тим. 2, 1–10', '05-27': '2 Тим. 2, 1–10', '06-11': 'Деян. 11, 19–30', '06-19': 'Иуда 1, 1–10',
+    '06-20': 'Гал. 5, 22 – 6, 2', '06-24': 'Рим. 13, 11 – 14, 4', '06-29': '2 Кор. 11, 21 – 12, 9', '06-30': '1 Кор. 4, 9–16',
+    '07-01': '1 Кор. 12, 27 – 13, 8', '07-02': 'Евр. 9, 1–7', '07-05': 'Гал. 5, 22 – 6, 2', '07-07': 'Гал. 3, 23 – 4, 5', '07-08': '2 Тим. 2, 1–10',
+    '07-11': '2 Кор. 6, 1–10', '07-13': 'Евр. 2, 2–10', '07-15': '1 Кор. 13, 11 – 14, 5', '07-17': 'Гал. 3, 23 – 4, 5', '07-20': 'Иак. 5, 10–20',
+    '07-22': '1 Кор. 9, 2–12', '07-25': 'Гал. 4, 22–31', '07-26': '1 Тим. 3, 13 – 4, 5', '07-27': 'Евр. 7, 26 – 8, 2',
+    '08-01': 'Евр. 11, 33 – 12, 2', '08-02': 'Деян. 6, 8–15; 7, 1–5, 47–60', '08-06': '2 Петр. 1, 10–19', '08-09': 'Деян. 1, 12–17, 21–26',
+    '08-15': 'Филип. 2, 5–11', '08-16': 'Кол. 1, 12–18', '08-18': 'Гал. 5, 22 – 6, 2', '08-25': 'Тит 1, 1–5; 2, 15; 3, 1–3, 12–15',
+    '08-29': 'Деян. 13, 25–32', '08-30': 'Гал. 5, 22 – 6, 2', '08-31': 'Евр. 9, 1–7', '09-01': '1 Тим. 2, 1–7', '09-02': 'Рим. 8, 28–39',
+    '09-03': 'Евр. 13, 7–16', '09-05': 'Евр. 6, 13–20', '09-06': 'Евр. 2, 2–10', '09-08': 'Филип. 2, 5–11', '09-09': 'Гал. 4, 22–27',
+    '09-11': 'Гал. 3, 23–29', '09-13': 'Евр. 3, 1–4', '09-14': '1 Кор. 1, 18–24', '09-15': 'Кол. 1, 24 – 2, 1', '09-16': '2 Кор. 6, 1–10',
+    '09-17': 'Евр. 11, 33 – 12, 2', '09-20': 'Ефес. 6, 10–17', '09-22': '2 Тим. 1, 8–18', '09-23': 'Гал. 4, 22–31', '09-24': '2 Тим. 3, 10–15',
+    '09-26': '1 Иоан. 4, 12–19', '09-28': '2 Кор. 4, 6–15', '09-30': '1 Кор. 16, 13–24', '10-01': '2 Тим. 1, 8–18', '10-06': '1 Кор. 4, 9–16',
+    '10-09': '1 Кор. 4, 9–16', '10-10': 'Евр. 13, 7–16', '10-11': 'Деян. 8, 26–39', '10-14': 'Гал. 3, 23–29', '10-18': 'Кол. 4, 5–18',
+    '10-19': 'Гал. 5, 22 – 6, 2', '10-21': 'Евр. 7, 26 – 8, 2', '10-23': 'Гал. 1, 11–19', '10-26': '2 Тим. 2, 1–10', '10-28': '2 Кор. 6, 1–10',
+    '11-01': '1 Кор. 12, 27 – 13, 8', '11-08': 'Евр. 2, 2–10', '11-11': '2 Кор. 4, 6–15', '11-12': '2 Кор. 9, 6–11', '11-13': 'Евр. 7, 26 – 8, 2',
+    '11-14': 'Деян. 8, 26–39', '11-16': '1 Кор. 4, 9–16', '11-17': '1 Кор. 12, 7–11', '11-21': 'Евр. 9, 1–7', '11-22': 'Филим. 1, 1–24',
+    '11-24': 'Гал. 3, 23 – 4, 5', '11-25': 'Евр. 7, 26 – 8, 2', '11-28': 'Евр. 13, 7–16', '11-30': '1 Кор. 4, 9–16', '12-04': 'Гал. 3, 23 – 4, 5',
+    '12-05': 'Гал. 5, 22 – 6, 2', '12-06': 'Евр. 13, 17–21', '12-09': 'Гал. 4, 22–27', '12-12': 'Евр. 13, 17–21', '12-15': '2 Тим. 1, 8–18',
+    '12-17': 'Евр. 11, 33 – 12, 2', '12-20': 'Евр. 10, 32–38', '12-23': 'Гал. 5, 22 – 6, 2', '12-24': '', '12-25': 'Гал. 4, 4–7',
+    '12-26': 'Евр. 2, 11–18', '12-27': 'Деян. 6, 8–15; 7, 1–5, 47–60', '12-29': '2 Кор. 5, 15–21'
+  };
+
+  // Saturdays and Sundays around the great feasts: [weekday, first, last, page, bg, en, place, does it stand instead of the reading of the week].
+  var APOSTLE_WITHIN = [
+    [6, '09-07', '09-13', 'september/saturday-before-exaltation/', 'Събота пред Въздвижение', 'Saturday before the Exaltation', '1 Кор. 2, 6–9'],
+    [0, '09-07', '09-13', 'september/sunday-before-exaltation/', 'Неделя пред Въздвижение', 'Sunday before the Exaltation', 'Гал. 6, 11–18'],
+    [6, '09-15', '09-21', 'september/saturday-after-exaltation/', 'Събота след Въздвижение', 'Saturday after the Exaltation', '1 Кор. 1, 26 – 2, 5'],
+    [0, '09-15', '09-21', 'september/sunday-after-exaltation/', 'Неделя след Въздвижение', 'Sunday after the Exaltation', 'Гал. 2, 16–20'],
+    [0, '10-11', '10-17', 'october/sunday-of-the-fathers/', 'Неделя на св. отци от Седмия вселенски събор', 'Sunday of the Fathers of the Seventh Ecumenical Council', 'Тит 3, 8–15'],
+    [0, '12-11', '12-17', 'december/sunday-of-the-forefathers/', 'Неделя на св. праотци', 'Sunday of the Holy Forefathers', 'Кол. 3, 4–11', true],
+    [6, '12-18', '12-24', 'december/saturday-before-nativity/', 'Събота пред Рождество Христово', 'Saturday before the Nativity of Christ', 'Гал. 3, 8–12', true],
+    [0, '12-18', '12-24', 'december/sunday-before-nativity/', 'Неделя пред Рождество Христово', 'Sunday before the Nativity of Christ', 'Евр. 11, 9–10, 17–23, 32–40', true],
+    [6, '12-26', '12-31', 'december/saturday-after-nativity/', 'Събота след Рождество Христово', 'Saturday after the Nativity of Christ', '1 Тим. 6, 11–16', true],
+    [0, '12-26', '12-29', 'december/sunday-after-nativity/', 'Неделя след Рождество Христово', 'Sunday after the Nativity of Christ', 'Гал. 1, 11–19', true],
+    [0, '12-30', '12-31', 'january/sunday-before-theophany/', 'Неделя пред Богоявление', 'Sunday before Theophany', '2 Тим. 4, 5–8', true],
+    [6, '01-01', '01-05', 'january/saturday-before-theophany/', 'Събота пред Богоявление', 'Saturday before Theophany', '1 Тим. 3, 13 – 4, 5', true],
+    [0, '01-02', '01-05', 'january/sunday-before-theophany/', 'Неделя пред Богоявление', 'Sunday before Theophany', '2 Тим. 4, 5–8', true],
+    [6, '01-07', '01-13', 'january/saturday-after-theophany/', 'Събота след Богоявление', 'Saturday after Theophany', 'Ефес. 6, 10–17', true],
+    [0, '01-07', '01-13', 'january/sunday-after-theophany/', 'Неделя след Богоявление', 'Sunday after Theophany', 'Ефес. 4, 7–13', true],
+    [0, '07-13', '07-19', 'july/sunday-of-the-fathers/', 'Неделя на св. отци от шестте вселенски събори', 'Sunday of the Fathers of the Six Ecumenical Councils', 'Тит 3, 8–15']
+  ];
+
+  // Readings that the book does not place on these days, but the Typikon (T) or the Patriarchate's calendars (P, with the years) do.
+  // They come after the book's own. Where the two differ, see decisions/#epistle-readings.
+  var APOSTLE_ALSO = {
+    '-35': ['general/hierarch/', 'св. Григорий Палама (общ апостол на светител)', 'St Gregory Palamas (common of a hierarch)', ''], // P 2024–2026
+    '-21': ['weeks/1/monday/', 'преподобни Йоан Лествичник', 'St John of the Ladder', 'Ефес. 5, 8–19'], // P 2023–2026
+    '-14': ['general/venerable-women/', 'преподобна Мария Египетска (общ апостол на преподобни жени)', 'St Mary of Egypt (common of venerable women)', 'Гал. 3, 23 – 4, 5'], // P 2023–2026
+    '63': ['weeks/15/sunday/', 'всички български светии', 'All Saints of Bulgaria', '2 Кор. 4, 6–15'], // T, P 2009–2026
+    '70': ['april/23/', 'Доростолски мъченици', 'Martyrs of Dorostol', 'Деян. 12, 1–11'], // P 2024–2026
+    '01-04': ['general/venerable/', 'преподобни Онуфрий Габровски (общ апостол на преподобен)', 'St Onuphrius of Gabrovo (common of a venerable)', 'Гал. 5, 22 – 6, 2'], // T, P 2009, 2015
+    '01-16': ['general/venerable/', 'преподобни Ромил Видински (общ апостол на преподобен)', 'St Romil of Vidin (common of a venerable)', 'Гал. 5, 22 – 6, 2'], // T, P 2011
+    '01-18': ['general/hierarch/#1', 'св. Йоаким Търновски (общ апостол на светител)', 'St Joachim of Tarnovo (common of a hierarch)', 'Евр. 7, 26 – 8, 2'], // P 2026
+    '02-11': ['general/martyr/#1', 'св. Георги Софийски Нови (общ апостол на мъченик)', 'St George the New of Sofia (common of a martyr)', '2 Тим. 2, 1–10'], // T p. 501, the same text, and P 2024
+    '05-09': ['december/6/', 'св. Николай Мирликийски', 'St Nicholas of Myra', 'Евр. 13, 17–21'], // T, P 2021
+    '07-01': ['october/19/', 'преподобни Йоан Рилски', 'St John of Rila', 'Гал. 5, 22 – 6, 2'], // T
+    '07-27': ['october/26/', 'св. Пантелеймон', 'St Panteleimon', '2 Тим. 2, 1–10'], // P 2025
+    '08-23': ['august/15/', 'отдание на Успение Богородично', 'Leavetaking of the Dormition', 'Филип. 2, 5–11'], // T, P 2015–2026
+    '09-25': ['september/28/', 'преподобни Сергий Радонежки', 'St Sergius of Radonezh', '2 Кор. 4, 6–15'], // T
+    '10-18': ['september/16/', 'св. Злата Мъгленска', 'St Zlata of Maglen', '2 Кор. 6, 1–10'], // P 2026
+    '10-27': ['general/venerable/', 'преподобни Димитрий Басарбовски (общ апостол на преподобен)', 'St Demetrius of Basarbovo (common of a venerable)', 'Гал. 5, 22 – 6, 2'], // P 2024
+    '11-09': ['weeks/1/monday/', 'св. Нектарий Егински', 'St Nectarius of Aegina', 'Ефес. 5, 8–19'], // P 2025
+    '11-27': ['general/venerable/', 'преподобни Теодосий Търновски (общ апостол на преподобен)', 'St Theodosius of Tarnovo (common of a venerable)', 'Гал. 5, 22 – 6, 2'], // T
+    '12-07': ['general/women-martyrs/#2', 'преподобна Филотея Търновска', 'St Philothea of Tarnovo', 'Гал. 3, 23–29'] // P 2025
+  };
+  // On these days nothing else is read, on a Sunday either.
+  var APOSTLE_ALONE = ['12-25', '01-01', '01-06', '02-02', '08-06', '08-15', '09-14', '11-21'];
+  // Typikon, Appendix 1: the Sundays between the Sunday after Theophany and the Publican, by how many there are.
+  // The number is that of the Sunday after Pentecost whose reading is taken.
+  var APOSTLE_AFTER_THEOPHANY = { 1: [32], 2: [29, 32], 3: [29, 31, 32], 4: [29, 31, 32, 17], 5: [29, 31, 32, 16, 17], 6: [29, 31, 32, 15, 16, 17] };
+  // Pages with several readings.
+  var APOSTLE_SEVERAL = {
+    '12-24': ['царските часове и вечернята', 'the Royal Hours and Vespers'], '01-05': ['царските часове, вечернята и водосветът', 'the Royal Hours, Vespers and the Blessing of Waters'],
+    '-2': ['царските часове и вечернята', 'the Royal Hours and Vespers'], '-1': ['утренята и литургията', 'Matins and the Liturgy']
+  };
+  var BIBLE_EN = { 'Деян.': 'Acts', 'Рим.': 'Rom.', '1 Кор.': '1 Cor.', '2 Кор.': '2 Cor.', 'Гал.': 'Gal.', 'Ефес.': 'Eph.', 'Филип.': 'Phil.', 'Кол.': 'Col.',
+    '1 Сол.': '1 Thess.', '2 Сол.': '2 Thess.', '1 Тим.': '1 Tim.', '2 Тим.': '2 Tim.', 'Тит': 'Titus', 'Филим.': 'Philem.', 'Евр.': 'Heb.', 'Иак.': 'Jas.',
+    '1 Петр.': '1 Pet.', '2 Петр.': '2 Pet.', '1 Иоан.': '1 John', '2 Иоан.': '2 John', '3 Иоан.': '3 John', 'Иуда': 'Jude' };
+  // Verses that English Bibles number in another way.
+  var BIBLE_EN_VERSES = { 'Рим. 14, 19–26': 'Rom. 14:19–23; 16:25–27', '2 Кор. 13, 3–13': '2 Cor. 13:3–14' };
+
+  // 'Рим. 13, 11 – 14, 4' is 'Rom. 13:11 – 14:4'.
+  function bibleEn(place) {
+    return BIBLE_EN_VERSES[place] || place.split('; ').map(function (part) {
+      var m = /^(\d? ?[А-я]+\.?) (?=\d+, )/.exec(part), rest = m ? part.slice(m[0].length) : part;
+      return (m ? BIBLE_EN[m[1]] + ' ' : '') + rest.replace(/^(\d+), /, '$1:').replace(/ – (\d+), /g, ' – $1:');
+    }).join('; ');
+  }
+
+  function reading(path, bg, en, place) {
+    return { bg: 'Апостол, ' + bg + (place ? ': ' + place : ''), en: 'Apostle, ' + en + (place ? ': ' + bibleEn(place) : ''), url: APOSTLE + path };
+  }
+
+  // The day of the movable cycle. 'from' is the days from the Pascha that the cycle is counted from.
+  function weekReading(from, wd) {
+    var n = Math.floor((from - 50) / 7) + 1, place = (APOSTLE_WEEKS[n - 1] || '').split('|')[(wd + 6) % 7];
+    if (!place) return null;
+    return reading('weeks/' + n + '/' + WEEKDAYS.en[wd].toLowerCase() + '/', wd ? WEEKDAYS.bg[wd] + ', ' + n + '. седмица след Петдесетница' : n + '. неделя след Петдесетница',
+      wd ? WEEKDAYS.en[wd] + ', week ' + n + ' after Pentecost' : 'Sunday ' + n + ' after Pentecost', place);
+  }
+
+  function movableName(off, wd) {
+    for (var i = 0; i < TYPIKON_MOVABLE.length; i++) {
+      var t = TYPIKON_MOVABLE[i];
+      if (t[0] === off && t[1] === off && t[2].indexOf('#') < 0 && t[2].indexOf('leavetaking') < 0 && t[2].indexOf('week-2-saturday') < 0) return [t[3], t[4]];
+    }
+    var day = WEEKDAYS.bg[wd], dayEn = WEEKDAYS.en[wd], n;
+    if (off > 0 && off < 7) return ['Светл' + (wd === 3 || wd === 6 ? 'а ' : 'и ') + day, 'Bright ' + dayEn];
+    if (off >= 7) { n = Math.floor(off / 7) + 1; return [day + ', ' + n + '. седмица след Пасха', dayEn + ', week ' + n + ' of Pascha']; }
+    if (off >= -48) { n = Math.floor((off + 48) / 7) + 1; return [day + ', ' + n + '. седмица от поста', dayEn + ', week ' + n + ' of Great Lent']; }
+    return off >= -55 ? [day + ' от сирната седмица', dayEn + ' of Cheesefare Week'] : [day + ' от месопустната седмица', dayEn + ' of Meatfare Week'];
+  }
+
+  function cycleReading(ctx, year) {
+    var off = ctx.off, wd = ctx.wd, md = ctx.md, entry = off >= 0 && off < 50 ? APOSTLE_PASCHA[off] : APOSTLE_TRIODION[off];
+    if (entry) {
+      var e = entry.split('='), name = movableName(off, wd), several = APOSTLE_SEVERAL[off];
+      return reading((off < 0 ? 'triodion/' : 'pentecostarion/') + e[0] + '/', name[0] + (several ? ' – ' + several[0] : ''), name[1] + (several ? ': ' + several[1] : ''), e[1]);
+    }
+    if (off >= 50) return weekReading(off, wd);
+    // The weekdays between the Publican and the Prodigal Son stand under week 34.
+    if (off > -70 && off < -63) return weekReading(50 + 33 * 7 + wd - 1, wd);
+    if (off > -70) return null;
+    if (wd === 0) {
+      if (md < '01-14') return null;
+      // How many Sundays there are after the one of 7–13 January, and which of them this is.
+      var day = +md.slice(3) + (md > '02' ? 31 : 0) + (md > '03' ? 28 : 0), first = (day - 7) % 7 + 7, nth = (day - first) / 7;
+      var weeks = APOSTLE_AFTER_THEOPHANY[nth + (-70 - off) / 7 - 1];
+      return weeks ? weekReading(49 + weeks[nth - 1] * 7, 0) : null;
+    }
+    // Weekdays go on by the count from last year's Pascha. When Pascha is late, the Typikon does not say what is read after week 33.
+    var from = off + paschaJdn(year) - paschaJdn(year - 1);
+    return from < 50 + 33 * 7 ? weekReading(from, wd) : null;
+  }
+
+  // The readings of a date. St George is under 23 April in the book, as in the Typikon.
+  function datedReadings(date, moved) {
+    var under = TYPIKON_UNDER[date], md = under ? under[0] : date, place = date === '04-23' ? undefined : APOSTLE_FIXED[md], also = APOSTLE_ALSO[date], out = [];
+    var m = +md.slice(0, 2) - 1, d = +md.slice(3), several = APOSTLE_SEVERAL[date], bg = d + ' ' + MONTH_NAMES.bg[m], en = d + ' ' + MONTH_NAMES.en[m];
+    var tail = moved ? [' (преместена служба)', ' (service moved here)'] : ['', ''];
+    if (place !== undefined) {
+      out.push(reading(MONTH_NAMES.slug[m] + '/' + d + '/', bg + (under ? under[1] : '') + tail[0] + (several ? ' – ' + several[0] : ''),
+        en + (under ? under[2] : '') + tail[1] + (several ? ': ' + several[1] : ''), place));
+    }
+    if (also) out.push(reading(also[0], bg + ', ' + also[1] + tail[0], en + ', ' + also[2] + tail[1], also[3]));
+    return out;
+  }
+
+  // The readings of a day. On a Sunday its own comes first and the saint's after it, as the Patriarchate's calendar prints them; on a weekday the saint's comes first.
+  function apostle(ctx, year) {
+    if (ctx.old) return [];
+    var off = ctx.off, wd = ctx.wd, md = ctx.md, eve = md === '12-24' ? '12-24' : md === '01-05' ? '01-05' : '';
+    // Before a Nativity or Theophany on a Sunday or Monday the Royal Hours are read on Friday, and that Friday has no Liturgy.
+    if (wd === 5 && (md === '12-22' || md === '12-23' || md === '01-03' || md === '01-04')) {
+      var hours = md < '02' ? ['january/5/#first-hour', 'царските часове пред Богоявление', 'the Royal Hours before Theophany']
+        : ['december/24/#first-hour', 'царските часове пред Рождество Христово', 'the Royal Hours before the Nativity of Christ'];
+      return [reading(hours[0], hours[1], hours[2], '')];
+    }
+    if (eve && wd > 0 && wd < 6) return datedReadings(eve);
+    if (APOSTLE_ALONE.indexOf(md) >= 0 && (off < -6 || off > 0)) return datedReadings(md);
+
+    var own = fixedCase(md, off, wd), saints = [], cycle = cycleReading(ctx, year), out = [];
+    movedIn(year, off).forEach(function (m) { saints = saints.concat(datedReadings(m.md, true)); });
+    // A saint's day in Holy Week or on Pascha has no reading of its own unless the Typikon names the day.
+    if (!(own && own.moved !== undefined) && (own || off < -6 || off > 0) && !eve) saints = saints.concat(datedReadings(md));
+    if (APOSTLE_ALSO[off] && !(off === 70 && year < MOVABLE_SINCE['dorostol-martyrs'])) saints.push(reading.apply(null, APOSTLE_ALSO[off]));
+    // The day after an Annunciation on the Friday of weeks 2 to 4 of Great Lent: Typikon, 25 March, case 5.
+    if (md === '03-26' && wd === 6 && off >= -36 && off <= -22) saints.push(reading('september/6/', '26 март, св. архангел Гавриил', '26 March, Archangel Gabriel', 'Евр. 2, 2–10'));
+    APOSTLE_WITHIN.forEach(function (w) {
+      if (w[0] !== wd || md < w[1] || md > w[2]) return;
+      if (w[7]) cycle = null;
+      out.push(reading(w[3], w[4], w[5], w[6]));
+    });
+    if (eve) out.push(reading(eve === '12-24' ? 'december/24/#vespers' : 'january/5/#vespers', eve === '12-24' ? 'вечернята срещу Рождество Христово' : 'вечернята срещу Богоявление',
+      eve === '12-24' ? 'Vespers of the Nativity of Christ' : 'Vespers of Theophany', eve === '12-24' ? 'Евр. 1, 1–12' : '1 Кор. 9, 19–27'));
+    // A great feast of a saint on an ordinary weekday, and the leavetaking of the Dormition, stand alone.
+    var great = saints.length && wd > 0 && (FIXED[md][0] === 'G' || md === '08-23') && (off < -70 || off > 55);
+    if (cycle && !great) out.unshift(cycle);
+    return wd === 0 || off >= -8 && off < 50 || off === 50 ? out.concat(saints) : saints.concat(out);
+  }
+
   function names(bg, en) { var o = { bg: bg }; if (en) o.en = en; return o; }
 
   // The commemorations of one church date: [{ bg, en, since? }].
@@ -1477,7 +1736,8 @@
         period: p ? { id: p, name: names(PERIODS[p][0], PERIODS[p][1]) } : null
       },
       notes: notes,
-      typikon: typikon(ctx, g.y)
+      typikon: typikon(ctx, g.y),
+      apostle: apostle(ctx, g.y)
     };
   }
 
