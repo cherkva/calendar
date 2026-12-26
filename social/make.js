@@ -17,7 +17,7 @@ const VERSION = 2;
 const root = resolve(__dirname, '..'), what = process.argv[2], year = +what;
 if (what !== 'sites' && !Number.isInteger(year)) { console.error('Which year? For example: node social/make.js 2028'); process.exit(1); }
 const PICTURES = what === 'sites'
-  ? [['home', 'bg', '../cherkva.github.io/social'], ['home', 'en', '../cherkva.github.io/social'], ['typikon', 'bg', '../typikon/site/social'], ['epistle', 'bg', '../epistle/site/social'], ['dev', 'en', '../cherkva.dev/social']]
+  ? [['home', 'bg', '../cherkva.github.io/social'], ['home', 'en', '../cherkva.github.io/social'], ['typikon', 'bg', '../typikon/site/social'], ['epistle', 'bg', '../epistle/site/social'], ['liturgy', 'bg', '../cherkva.github.io/social'], ['dev', 'en', '../cherkva.dev/social']]
   : ['calendar', 'print'].flatMap(card => ['bg', 'en'].map(lang => [card, lang, 'social', `-${year}`]));
 const PAGES = ['index.html', 'en/index.html', 'print/index.html', 'print/en/index.html', 'decisions/index.html'];
 const TYPES = { html: 'text/html', js: 'text/javascript', woff2: 'font/woff2', svg: 'image/svg+xml' };

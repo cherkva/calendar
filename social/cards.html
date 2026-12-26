@@ -52,10 +52,11 @@ function doorway(cx, cy, r, w, n, inside) {
   }
   return s + pillar(cx - R, cy, w) + pillar(cx + r, cy, w);
 }
-// The signs of the fasts, from SIGNS in ../index.html, and an open book.
+// The signs of the fasts, from SIGNS in ../index.html, an open book and a chalice.
 const SIGN = {
   fish: 'M.5 8Q5.5 1.5 11 6.7L15.5 3.5V12.5L11 9.3Q5.5 14.5 .5 8z', oil: 'M8 .8Q13 7 13 10.2A5 5 0 0 1 3 10.2Q3 7 8 .8z',
   strict: 'M2 15 1 14 3 11.8Q1.5 2 15 1 14.5 14.5 4.2 13z', dairy: 'M1 8.5 12 2.5q3 1.8 3 6zM1 10h14v4h-3.2a1.8 1.8 0 0 0-3.6 0H1z',
+  chalice: 'M2.8 1.2H13.2C13.2 5.6 11.6 8.3 9 9V12.2Q9.400 13.200 12 13.500V15H4V13.500Q6.600 13.200 7 12.200V9C4.400 8.300 2.800 5.600 2.800 1.200z',
   book: 'M7.4 3.6Q4.6 1.6 .6 2.2V12.8Q4.6 12.2 7.4 14.2zM8.600 3.600Q11.400 1.600 15.400 2.200V12.800Q11.400 12.200 8.600 14.200z'
 };
 const sign = (id, x, y, size, fill) => `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 16 16"><path fill-rule="evenodd" fill="${fill}" d="${SIGN[id]}"/></svg>`;
@@ -95,11 +96,14 @@ const CARDS = {
   epistle() {
     return `<svg class="wall" viewBox="0 0 1200 630">${doorway(926, 268, 172, 62, 15, '#1d1113')}${sign('book', 796, 252, 260, '#f6dd95')}</svg><div class="text"><h1 style="font-size:208px;line-height:.8;color:var(--red)">Апостол</h1><p style="margin-top:34px;font-size:46px">Апостолските четива<br>за всеки ден, на<br>съвременен български</p></div><p class="site">cherkva.org/epistle</p>`;
   },
+  liturgy() {
+    return `<svg class="wall" viewBox="0 0 1200 630">${doorway(926, 268, 172, 62, 15, '#fff')}${sign('chalice', 796, 236, 260, '#a8161c')}</svg><div class="text"><h1 style="font-size:190px;line-height:.8">Литургия</h1><p style="margin-top:34px;font-size:46px">Целият текст<br>за всяка дата, на<br>съвременен български</p></div><p class="site gold">Чернова за отзиви</p>`;
+  },
   dev() {
     return `<svg class="wall" viewBox="0 0 1200 630">${pillar(0, -20, 60)}</svg><div class="text" style="left:112px"><h1 style="font-size:138px">Software for the<br>Bulgarian Orthodox<br>community</h1></div><pre style="position:absolute;left:112px;bottom:44px">cal.day('2027-08-15').title.en;\n<i>// 'Dormition of the Theotokos'</i></pre><p class="site" style="left:auto;right:56px">cherkva.dev</p>`;
   }
 };
-const LOOK = { home: 'red', print: 'red', typikon: 'dark', dev: 'dark' };
+const LOOK = { home: 'red', liturgy: 'red', print: 'red', typikon: 'dark', dev: 'dark' };
 window.draw = async o => {
   document.documentElement.lang = o.lang; document.body.className = LOOK[o.card] || '';
   document.body.setHTMLUnsafe(CARDS[o.card]({ ...o, t: T[o.lang] }));
