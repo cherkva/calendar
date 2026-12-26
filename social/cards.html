@@ -25,7 +25,7 @@ svg.wall{position:absolute;inset:0;width:1200px;height:630px}
 #wheel{position:absolute;right:22px;top:15px;width:600px;height:600px}
 #wheel text{fill:var(--ink);font-size:21px;font-weight:600;text-anchor:middle}
 #wheel .yr{font-size:66px;font-weight:800}#wheel .pa{fill:var(--red);font-weight:800;font-size:23px}
-.sheet{position:absolute;left:560px;top:52px;width:780px;transform:rotate(5deg);transform-origin:0 0;box-shadow:0 18px 50px #0007}
+#sheet{position:absolute;left:540px;top:44px;box-shadow:0 0 50px #0007}
 pre{font:500 31px/1.5 "DejaVu Sans Mono",monospace;color:#fff}pre i{font-style:normal;color:#f6dd95}
 </style>
 </head>
@@ -85,7 +85,9 @@ const CARDS = {
     return `<div class="text"><h1 style="color:var(--red);font-size:134px">${lines(t.cal)}</h1><p style="margin-top:34px">${lines(t.calSub)}</p></div><p class="site">cherkva.org/calendar</p><svg id="wheel" viewBox="-262 -262 524 524">${wheel}</svg>`;
   },
   print({ t, sheet, year }) {
-    return `<img class="sheet" src="${sheet}" alt=""><div class="text"><h1 class="gold" style="font-size:236px;line-height:.74">${year}</h1><h1 style="font-size:126px;margin-top:36px">${lines(t.print)}</h1><p style="margin-top:22px;font-size:42px;line-height:1.15">${lines(t.printSub)}</p></div>`;
+    // The sheet itself, with its own styles, and not a picture of it: that would be blurry. So large that its days can be read in a small preview.
+    const css = sheet.css.replaceAll(':root', ':host');
+    return `<div id="sheet"><template shadowrootmode="open"><style>${css}.sheet{--u:5.1px!important;font-weight:400}</style>${sheet.html}</template></div><div class="text"><h1 class="gold" style="font-size:236px;line-height:.74">${year}</h1><h1 style="font-size:126px;margin-top:36px">${lines(t.print)}</h1><p style="margin-top:22px;font-size:42px;line-height:1.15">${lines(t.printSub)}</p></div>`;
   },
   typikon() {
     return `<svg class="wall" viewBox="0 0 1200 630">${doorway(926, 268, 172, 62, 15, '#fff')}${sign('book', 796, 252, 260, '#a8161c')}</svg><div class="text"><h1 style="font-size:250px;line-height:.8">Типик</h1><p style="margin-top:34px;font-size:46px">Редът на богослужението<br>за всеки празник<br>и всеки случай</p></div><p class="site">cherkva.org/typikon</p>`;
@@ -100,8 +102,8 @@ const CARDS = {
 const LOOK = { home: 'red', print: 'red', typikon: 'dark', dev: 'dark' };
 window.draw = async o => {
   document.documentElement.lang = o.lang; document.body.className = LOOK[o.card] || '';
-  document.body.insertAdjacentHTML('beforeend', CARDS[o.card]({ ...o, t: T[o.lang] }));
-  document.getElementById('hand')?.remove();
+  document.body.setHTMLUnsafe(CARDS[o.card]({ ...o, t: T[o.lang] }));
+  document.getElementById('hand')?.remove(); // the pointer to a day, which the year does not need
   await Promise.all([...document.images].map(i => i.decode())); await document.fonts.ready;
 };
 </script>
