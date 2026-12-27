@@ -99,11 +99,20 @@ const CARDS = {
   liturgy() {
     return `<svg class="wall" viewBox="0 0 1200 630">${doorway(926, 268, 172, 62, 15, '#fff')}${sign('chalice', 796, 236, 260, '#a8161c')}</svg><div class="text"><h1 style="font-size:190px;line-height:.8">Литургия</h1><p style="margin-top:34px;font-size:46px">Целият текст<br>за всяка дата, на<br>съвременен български</p></div><p class="site gold">Чернова за отзиви</p>`;
   },
+  gospel() {
+    return `<svg class="wall" viewBox="0 0 1200 630">${doorway(926, 268, 172, 62, 15, '#a8161c')}${sign('book', 796, 252, 260, '#f6dd95')}</svg><div class="text"><h1 style="font-size:168px;line-height:.8;color:var(--red)">Евангелие</h1><p style="margin-top:34px;font-size:46px">Четивата за всеки ден<br>и четирите евангелия<br>на съвременен български</p></div><p class="site">cherkva.org/gospel</p>`;
+  },
+  'old-testament'() {
+    return `<svg class="wall" viewBox="0 0 1200 630">${doorway(926, 268, 172, 62, 15, '#f6dd95')}${sign('book', 796, 252, 260, '#1d1113')}</svg><div class="text"><h1 style="font-size:116px;line-height:.88">Старозаветни<br>четива</h1><p style="margin-top:34px;font-size:46px">За Великия пост и<br>Страстната седмица,<br>ден по ден</p></div><p class="site">cherkva.org/old-testament</p>`;
+  },
+  hymns() {
+    return `<svg class="wall" viewBox="0 0 1200 630">${doorway(926, 268, 172, 62, 15, '#fff')}${sign('book', 796, 252, 260, '#a8161c')}</svg><div class="text"><h1 style="font-size:148px;line-height:.8">Песнопения</h1><p style="margin-top:34px;font-size:46px">Тропари, кондаци и<br>стихири на съвременен<br>български</p></div><p class="site gold">Чернова за отзиви</p>`;
+  },
   dev() {
     return `<svg class="wall" viewBox="0 0 1200 630">${pillar(0, -20, 60)}</svg><div class="text" style="left:112px"><h1 style="font-size:138px">Software for the<br>Bulgarian Orthodox<br>community</h1></div><pre style="position:absolute;left:112px;bottom:44px">cal.day('2027-08-15').title.en;\n<i>// 'Dormition of the Theotokos'</i></pre><p class="site" style="left:auto;right:56px">cherkva.dev</p>`;
   }
 };
-const LOOK = { home: 'red', liturgy: 'red', print: 'red', typikon: 'dark', dev: 'dark' };
+const LOOK = { home: 'red', liturgy: 'red', hymns: 'red', print: 'red', typikon: 'dark', 'old-testament': 'dark', dev: 'dark' };
 window.draw = async o => {
   document.documentElement.lang = o.lang; document.body.className = LOOK[o.card] || '';
   document.body.setHTMLUnsafe(CARDS[o.card]({ ...o, t: T[o.lang] }));
