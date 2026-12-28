@@ -126,7 +126,7 @@ every printed fasting mark (377), every recognised Sunday title (902), the red w
 Saints' names come from the 2022–2026 calendars; earlier calendars sometimes choose or order the day's saints differently.
 The Patriarchate publishes them in Bulgarian only. The English names are a translation made for this project, using the usual English Orthodox forms.
 Folk names are given in English as the Bulgarian name in Latin letters and its meaning.
-Church Slavonic names (`cu`) are headings from the service books, so most are in the genitive. 497 of the 770 saints and feasts with a fixed date have one. The others, among them most Bulgarian saints, are not in the books we had, and nothing was invented for them.
+Church Slavonic names (`cu`) are headings from the service books, so most are in the genitive. 534 of the 770 saints and feasts with a fixed date have one. The others are not in the books we had, and nothing was invented for them. For 37 of the 534, mostly Bulgarian and Athonite saints, and for one Sunday the book prints civil letters, and the names were spelled in Church Slavonic ones here.
 [NAMES.md](NAMES.md) lists every name whose identity, spelling or translation is in doubt.
 
 Known limits (the choices behind them are in [DECISIONS.md](DECISIONS.md)):
@@ -143,11 +143,11 @@ Known limits (the choices behind them are in [DECISIONS.md](DECISIONS.md)):
 
 - Calendars: <https://bg-patriarshia.bg/calendar>. Nativity and Dormition fasts: <https://bg-patriarshia.bg/birth-post>, <https://bg-patriarshia.bg/mary-post>
 - Degrees of fasting: <https://www.pravoslavieto.com/docs/post/postite_v_BPC.htm>
-- Church Slavonic names: the Trebnik of 1906, the Typikon, the Menaia of 1996–1997 and 2018, the Triodia of 1992 and the Apostle of 1989, from the texts in <https://github.com/slavonic/cu-md-sandbox>
+- Church Slavonic names: the Trebnik of 1906, the Typikon, the Menaia of 1996–1997 and 2018, the Triodia of 1992 and the Apostle of 1989, from the texts in <https://github.com/slavonic/cu-md-sandbox>, and the Menaion of 2002–2003 in civil letters, from <https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/mineja-maj/1> and the same pages for the other months
 - 1968 calendar change: <https://bulgarian-orthodox-church.org/BOOCC-intro-en.html>
 
 ## License
 
-[MIT](LICENSE). The Church Slavonic names were taken from [cu-md-sandbox](https://github.com/slavonic/cu-md-sandbox), also MIT, Copyright (c) 2018 Slavonic Computing Initiative.
+[MIT](LICENSE). Most Church Slavonic names were taken from [cu-md-sandbox](https://github.com/slavonic/cu-md-sandbox), also MIT, Copyright (c) 2018 Slavonic Computing Initiative.
 
 The fonts in `fonts/`, which only the web pages use, are under the SIL Open Font License: [Sofia Sans](https://github.com/lettersoup/Sofia-Sans), unchanged ([licence](fonts/OFL.txt)), and [Ponomar](https://github.com/slavonic/ponomar) for Church Slavonic, version 1.303 with only its Cyrillic letters ([licence](fonts/OFL-Ponomar.txt)). Ponomar is one file, because the marks above a letter find their place only within one font.

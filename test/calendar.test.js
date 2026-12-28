@@ -169,17 +169,18 @@ test('Church Slavonic names stand beside the right saints and feasts, and only w
   const at = md => cal.fixedFeasts().find(f => f.date === md), cu = (md, i) => at(md).names[i].cu, movable = id => cal.movableFeasts().find(f => f.id === id).name.cu;
   // One plain word from the name is enough to see that the lists have not slipped against each other.
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u0305\u0307\u0309-\u036F\u0483-\u0487]/g, '').normalize('NFC');
-  for (const [md, i, word] of [['01-01', 0, 'ѡбрѣзанїе'], ['01-01', 1, 'васілїа'], ['02-11', 1, 'селима'], ['04-01', 1, 'болгарскагѡ'], ['05-06', 0, 'геѡргїа'], ['06-19', 4, 'шанхайскагѡ'],
-    ['07-20', 0, 'илїи'], ['08-13', 1, 'задонскагѡ'], ['09-24', 2, 'аѳѡнскагѡ'], ['10-19', 0, 'рыльскагѡ'], ['11-11', 2, 'вїкентїа'], ['11-25', 2, 'петра'], ['12-26', 2, 'двда'], ['12-31', 0, 'меланїи']]) {
+  for (const [md, i, word] of [['01-01', 0, 'ѡбрѣзанїе'], ['01-01', 1, 'васілїа'], ['02-11', 1, 'селима'], ['04-01', 1, 'болгарскагѡ'], ['05-02', 0, 'бориса'], ['05-06', 0, 'геѡргїа'], ['06-19', 4, 'шанхайскагѡ'],
+    ['07-20', 0, 'илїи'], ['08-13', 1, 'задонскагѡ'], ['08-18', 0, 'рыльскагѡ'], ['09-24', 2, 'аѳѡнскагѡ'], ['10-19', 0, 'рыльскагѡ'], ['11-11', 2, 'вїкентїа'], ['11-25', 2, 'петра'], ['12-23', 0, 'наꙋма'], ['12-26', 2, 'двда'], ['12-31', 0, 'меланїи']]) {
     assert.ok(plain(cu(md, i) || '').includes(word), `${md} #${i + 1} ${at(md).names[i].bg}: ${cu(md, i)}`);
   }
-  for (const [md, i] of [['01-01', 2], ['05-02', 0], ['05-26', 1], ['08-18', 0], ['12-23', 0]]) assert.ok(!('cu' in at(md).names[i]), `${md} #${i + 1} has no name in the books`);
+  for (const [md, i] of [['01-01', 2], ['01-30', 2], ['02-26', 0], ['03-26', 1], ['05-26', 1], ['12-23', 2]]) assert.ok(!('cu' in at(md).names[i]), `${md} #${i + 1} has no name in the books`);
   assert.match(plain(at('01-05').note.cu), /^Навечерїе .*бгоѧвленїѧ$/);
   assert.match(plain(movable('pascha')), /недѣлю пасхи$/);
-  assert.equal(movable('bulgariansaints'), undefined);
-  assert.equal(cal.fixedFeasts().flatMap(f => f.names).filter(n => n.cu).length, 497);
+  assert.match(plain(movable('bulgariansaints')), /въ болгарїи просїѧвшихъ$/);
+  assert.equal(movable('dorostol-martyrs'), undefined);
+  assert.equal(cal.fixedFeasts().flatMap(f => f.names).filter(n => n.cu).length, 534);
   assert.equal(cal.fixedFeasts().filter(f => f.note && f.note.cu).length, 18);
-  assert.equal(cal.movableFeasts().filter(f => f.name.cu).length, 44);
+  assert.equal(cal.movableFeasts().filter(f => f.name.cu).length, 45);
   // The day shows the same names as the rule tables, also where a feast is kept on another date.
   const on = (date, en, calendar) => cal.day(date, { calendar }).observances.find(o => o.name.en.startsWith(en)).name.cu;
   assert.equal(on('2026-12-19', 'Hieromartyr Ignatius'), cu('12-20', 0));
@@ -196,7 +197,7 @@ test('Church Slavonic names stand beside the right saints and feasts, and only w
 test('Church Slavonic names are Church Slavonic and nothing else', () => {
   const names = [...cal.fixedFeasts().flatMap(f => [...f.names, f.note || {}]), ...cal.movableFeasts().map(f => f.name), ...[2025, 2027].flatMap(y => cal.year(y).days.flatMap(d => d.observances.map(o => o.name)))];
   const wrong = new Set();
-  for (const { cu } of names) if (cu !== undefined && (!/^[\p{Script=Cyrillic}\p{M},.: -]+$/u.test(cu) || !/^\p{Lu}/u.test(cu) || /[йъьіѡѣ\p{M}\p{Ll}][,.:]\S| {2}|[ ,.:-]$/u.test(cu) || cu !== cu.normalize('NFC') || /\p{Lu}/u.test(cu.slice(1)))) wrong.add(cu);
+  for (const { cu } of names) if (cu !== undefined && (!/^[\p{Script=Cyrillic}\p{M},.:() -]+$/u.test(cu) || !/^\p{Lu}/u.test(cu) || /[йъьіѡѣ\p{M}\p{Ll}][,.:]\S| {2}|[ ,.:-]$/u.test(cu) || cu !== cu.normalize('NFC') || /\p{Lu}/u.test(cu.slice(1)))) wrong.add(cu);
   assert.deepEqual([...wrong], []);
 });
 
