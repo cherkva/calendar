@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const cal = require('../bg-orthodox-calendar.js');
 const published = require('./published-2009-2026.json');
+const { readFileSync } = require('node:fs');
 const { spawnSync } = require('node:child_process');
 const { join } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -162,6 +163,48 @@ test('every name has an English form, lined up with the Bulgarian', () => {
     for (const d of cal.year(y, { calendar }).days) for (const o of d.observances) if (!o.name.en) missing.push(`${d.date} ${o.name.bg}`);
   }
   assert.deepEqual(missing, []);
+});
+
+test('Church Slavonic names stand beside the right saints and feasts, and only where there is one', () => {
+  const at = md => cal.fixedFeasts().find(f => f.date === md), cu = (md, i) => at(md).names[i].cu, movable = id => cal.movableFeasts().find(f => f.id === id).name.cu;
+  // One plain word from the name is enough to see that the lists have not slipped against each other.
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u0305\u0307\u0309-\u036F\u0483-\u0487]/g, '').normalize('NFC');
+  for (const [md, i, word] of [['01-01', 0, 'ѡбрѣзанїе'], ['01-01', 1, 'васілїа'], ['02-11', 1, 'селима'], ['04-01', 1, 'болгарскагѡ'], ['05-06', 0, 'геѡргїа'], ['06-19', 4, 'шанхайскагѡ'],
+    ['07-20', 0, 'илїи'], ['08-13', 1, 'задонскагѡ'], ['09-24', 2, 'аѳѡнскагѡ'], ['10-19', 0, 'рыльскагѡ'], ['11-11', 2, 'вїкентїа'], ['11-25', 2, 'петра'], ['12-26', 2, 'двда'], ['12-31', 0, 'меланїи']]) {
+    assert.ok(plain(cu(md, i) || '').includes(word), `${md} #${i + 1} ${at(md).names[i].bg}: ${cu(md, i)}`);
+  }
+  for (const [md, i] of [['01-01', 2], ['05-02', 0], ['05-26', 1], ['08-18', 0], ['12-23', 0]]) assert.ok(!('cu' in at(md).names[i]), `${md} #${i + 1} has no name in the books`);
+  assert.match(plain(at('01-05').note.cu), /^Навечерїе .*бгоѧвленїѧ$/);
+  assert.match(plain(movable('pascha')), /недѣлю пасхи$/);
+  assert.equal(movable('bulgariansaints'), undefined);
+  assert.equal(cal.fixedFeasts().flatMap(f => f.names).filter(n => n.cu).length, 497);
+  assert.equal(cal.fixedFeasts().filter(f => f.note && f.note.cu).length, 18);
+  assert.equal(cal.movableFeasts().filter(f => f.name.cu).length, 44);
+  // The day shows the same names as the rule tables, also where a feast is kept on another date.
+  const on = (date, en, calendar) => cal.day(date, { calendar }).observances.find(o => o.name.en.startsWith(en)).name.cu;
+  assert.equal(on('2026-12-19', 'Hieromartyr Ignatius'), cu('12-20', 0));
+  assert.equal(on('1950-05-06', 'St George'), cu('05-06', 0));
+  assert.equal(on('2027-02-09', 'Leave-taking of the Meeting'), at('02-09').note.cu);
+  assert.equal(on('2027-05-02', 'Pascha'), movable('pascha'));
+  assert.equal(on('2027-06-28', "Apostles' Fast begins"), movable('apostles-begins'));
+  assert.match(plain(on('2025-07-13', 'Sunday 5')), /шести соборѡвъ$/);
+  assert.match(plain(on('2027-10-17', 'Sunday 4')), /седьмомъ вселенскомъ/);
+  assert.match(plain(on('2027-12-12', 'Sunday of the Holy Forefathers')), /праѻтєцъ$/);
+  assert.equal(on('2027-10-24', 'Sunday 6'), undefined);
+});
+
+test('Church Slavonic names are Church Slavonic and nothing else', () => {
+  const names = [...cal.fixedFeasts().flatMap(f => [...f.names, f.note || {}]), ...cal.movableFeasts().map(f => f.name), ...[2025, 2027].flatMap(y => cal.year(y).days.flatMap(d => d.observances.map(o => o.name)))];
+  const wrong = new Set();
+  for (const { cu } of names) if (cu !== undefined && (!/^[\p{Script=Cyrillic}\p{M},.: -]+$/u.test(cu) || !/^\p{Lu}/u.test(cu) || /[йъьіѡѣ\p{M}\p{Ll}][,.:]\S| {2}|[ ,.:-]$/u.test(cu) || cu !== cu.normalize('NFC') || /\p{Lu}/u.test(cu.slice(1)))) wrong.add(cu);
+  assert.deepEqual([...wrong], []);
+});
+
+test('FEASTS.md has the names of the calendar', () => {
+  const md = readFileSync(join(__dirname, '../FEASTS.md'), 'utf8');
+  const lost = [...cal.fixedFeasts().flatMap(f => f.names), ...cal.movableFeasts().map(f => f.name)].flatMap(n => [n.bg, n.en, n.cu || n.bg]).filter(s => !md.includes(s));
+  assert.deepEqual(lost, []);
+  for (const f of cal.fixedFeasts()) assert.ok(!f.names.some(n => n.cu) || md.includes(` | ${f.names.map(n => n.cu || '–').join('; ')} | `), f.date);
 });
 
 test('folk names have an English form and stand beside the right feast', () => {
@@ -388,7 +431,7 @@ test('the rule tables say where each folk name, note and start year belongs', ()
   assert.deepEqual(at('01-01').names.map(n => !!n.folk), [false, true, false, false]);
   assert.equal(at('01-05').note.folk.bg, 'Водици');
   assert.equal(at('12-24').note.folk.bg, 'Бъдни вечер');
-  assert.deepEqual(at('02-09').note, { type: 'leavetaking', bg: 'Отдание на Сретение', en: 'Leave-taking of the Meeting' });
+  assert.deepEqual(at('02-09').note, { type: 'leavetaking', bg: 'Отдание на Сретение', en: 'Leave-taking of the Meeting', cu: 'Ѿдае́тсѧ пра́здникъ срѣ́тенїѧ' });
   for (const f of cal.fixedFeasts()) assert.equal([...f.names, f.note || {}].filter(n => n.folk).length, f.folk ? 1 : 0, f.date);
   const rules = cal.movableFeasts().map(f => f.id);
   for (const y of [2024, 2027]) for (const f of cal.feasts(y)) if (f.movable && f.id && !/^(memorial-archangels|before|after|forefathers|lepers|jericho|zacchaeus|lawyer|talents|canaanite|pentecost14)/.test(f.id)) assert.ok(rules.includes(f.id), f.id);

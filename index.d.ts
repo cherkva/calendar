@@ -3,8 +3,8 @@ export type FastingLevel = 'none' | 'dairy' | 'fish' | 'oil' | 'strict' | 'absta
 export type Rank = 'great' | 'feast' | 'ordinary';
 export type ObservanceType = 'sunday' | 'movable' | 'fixed' | 'memorial' | 'forefeast' | 'leavetaking' | 'eve' | 'civil';
 
-/** Every name is given in both languages. */
-export interface Name { bg: string; en: string }
+/** Every name is given in Bulgarian and English. `cu` is the Church Slavonic name of a saint or a feast, a heading from the service books and so mostly in the genitive. It is left out where the books have none. */
+export interface Name { bg: string; en: string; cu?: string }
 /** A place in the Typikon, such as "Типик, 21 май, т. 2", and its permanent address. */
 export interface Citation extends Name { url: string }
 export interface Options {

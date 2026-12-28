@@ -1,6 +1,6 @@
 # Doubtful names and translations
 
-The Patriarchate publishes its calendar in Bulgarian only, so every English name here is my translation. This file lists each one I was unsure of: who the saint is, which form of the name to use, and how the folk names were put into English. Nothing in it affects dates or fasting.
+The Patriarchate publishes its calendar in Bulgarian only, so every English name here is my translation. The Church Slavonic names are not translations: they come from service books, and [section 8](#8-church-slavonic-names) is about them. This file lists each one I was unsure of: who the saint is, which form of the name to use, and how the folk names were put into English. Nothing in it affects dates or fasting.
 
 **How they were checked.** I read all 770 names again beside the Bulgarian, compared how the Patriarchate printed the doubtful ones in 2009–2026, and compared all of them with Wikipedia’s day-by-day lists of Orthodox saints. For 659 names every distinctive word was also found on the same day there. The rest, and the names too short to identify, I looked at one by one. Wikipedia is a cross-check, not an authority: someone who knows the saints should have the last word.
 
@@ -13,6 +13,7 @@ The Patriarchate publishes its calendar in Bulgarian only, so every English name
 5. [Spelling and title choices](#5-spelling-and-title-choices)
 6. [Folk names](#6-folk-names)
 7. [Still open](#7-still-open)
+8. [Church Slavonic names](#8-church-slavonic-names)
 
 ## 1. Names I corrected
 
@@ -268,6 +269,110 @@ I could not settle these. They are the ones to ask a priest or a church historia
 - 28 March: which Zagora George was bishop of, and which Peter of Maglen is meant
 - 28 November: was Hristo a Bulgarian or an Albanian?
 
+## 8. Church Slavonic names
+
+The calendar also gives a Church Slavonic name where the service books have one: for 497 of the 770 saints and feasts with a fixed date, for all 18 forefeasts, leave-takings and eves, and for 53 movable days and Sundays. I invented none. A name that is missing on the page is missing in the books I had, or I was not sure that it is the same saint. A reader of Church Slavonic has not checked them yet.
+
+**The books are Russian.** I found no Church Slavonic month list printed in Bulgaria that I could read as text. The Synod’s Book of Hours (Sofia, 1996) prints the hymns in Church Slavonic, but its headings with the names of saints and feasts are in modern Bulgarian. The names come from the Synodal books of the Russian Church, whose Church Slavonic is also the one used in Bulgarian services:
+
+- 478 fixed days from the month list in the Trebnik (Moscow, 1906), 20 from the Typikon, 11 from the Menaia of 1996–1997, 3 from the Apostle of 1989, 3 from the Supplementary Menaion of 2018
+- the movable days from the Typikon and from the Lenten and Flowery Triodia of 1992, the Sunday of the Forefathers from the Trebnik, the Sunday after the Nativity from the December Menaion
+
+I took the digital text of these books from [cu-md-sandbox](https://github.com/slavonic/cu-md-sandbox) of the Slavonic Computing Initiative, as it was on 25 December 2026. A script then compared every name with the books again: all are there letter for letter, except the ones put together in the first two tables and one name in which I corrected the scan (last table).
+
+**How to read them.**
+
+- They are headings, so most are in the genitive: „Ст҃а́гѡ прⷪ҇ро́ка малахі́и“ means “[memory] of the holy prophet Malachi”. I did not turn them into the nominative, because then the forms would be mine.
+- Only the first letter was made a capital. Abbreviations, accents and spelling are as in the book, also where two days spell a name differently.
+- A heading is given whole, so it can say more than the Bulgarian name beside it, or less.
+- The Trebnik comes first. Another book stands in for it where it has no heading for the saint, has a misprint, or fits our name less well.
+
+**Put together from a heading for several saints.** The name is as in the book. The title before it is the singular of the title the saints share there, as the same book has it on other days.
+
+| Date | Our Bulgarian text | Church Slavonic now | Where the name stands |
+| --- | --- | --- | --- |
+| 8 January | Преп. Георги Хозевит | Прпⷣбнагѡ ѻ҆тца̀ на́шегѡ геѡ́ргїа хозеві́та | Trebnik, the same day |
+| 8 January | Св. Емилиан изповедник | Прпⷣбнагѡ ѻ҆тца̀ на́шегѡ є҆мїлїа́на и҆сповѣ́дника | Trebnik, the same day |
+| 1 April | Св. мъченик Аврамий Български | Ст҃а́гѡ мч҃нка а҆враа́мїѧ болга́рскагѡ | The list of the saints of Russia in the June Menaion, where he is „а҆враа́мїѧ болга́рскагѡ, влади́мїрскагѡ“ among the martyrs. The books have no heading for him on 1 April. |
+| 4 April | Преп. Георги в Малея | Прпⷣбнагѡ ѻ҆тца̀ на́шегѡ геѡ́ргїа, и҆́же въ мале́и | Trebnik, the same day |
+| 7 July | Преп. Тома Малейски | Прпⷣбнагѡ ѻ҆тца̀ на́шегѡ ѳѡмы̀, и҆́же въ мале́и | Trebnik, the same day |
+| 7 July | Преп. Акакий | Прпⷣбнагѡ ѻ҆тца̀ на́шегѡ а҆ка́кїа, и҆́же въ лѣ́ствицѣ | Trebnik, the same day |
+| 25 July | Св. дякониса Олимпиада | Ст҃ы́ѧ ѻ҆лѷмпїа́ды | Trebnik, the same day |
+| 25 July | Св. Евпраксия девица | Ст҃ы́ѧ є҆ѵпраѯі́и | Trebnik, the same day |
+| 1 August | Св. Соломония | Ст҃ы́ѧ соломоні́и | Trebnik, the same day |
+| 1 August | Св. Елеазар | Ст҃а́гѡ є҆леаза́ра | Trebnik, the same day |
+| 1 September | Преп. Марта | Прпⷣбныѧ ма́рѳы | Trebnik, the same day |
+| 11 November | Св. мъченик Мина | Ст҃а́гѡ мч҃нка ми́ны | Trebnik, the same day |
+| 11 November | Св. мъченици Виктор и Стефанида | Ст҃а́гѡ мч҃нка ві́ктора, и҆ ст҃ы́ѧ мч҃нцы стефані́ды | Trebnik, the same day |
+| 11 November | Св. мъченик дякон Викентий | Ст҃а́гѡ мч҃нка вїке́нтїа | Trebnik, the same day |
+| 23 November | Св. Амфилохий, епископ Иконийски | И҆́же во ст҃ы́хъ ѻ҆тца̀ на́шегѡ а҆мфїло́хїа, є҆пⷭ҇кпа і҆коні́йскагѡ | Trebnik, the same day |
+| 23 November | Св. Григорий, епископ Акрагантийски | И҆́же во ст҃ы́хъ ѻ҆тца̀ на́шегѡ григо́рїа, є҆пⷭ҇кпа а҆краганті́йскагѡ | Trebnik, the same day |
+| 25 November | Св. Климент, папа Римски, пръв епископ на Сердика | Ст҃а́гѡ сщ҃енномч҃нка кли́мента па́пы ри́мскагѡ | Trebnik, the same day |
+| 25 November | Св. Петър, епископ Александрийски | Ст҃а́гѡ сщ҃енномч҃нка петра̀ а҆леѯандрі́йскагѡ | Trebnik, the same day |
+| 26 December | Св. Йосиф Обручник | Ст҃а́гѡ и҆ првⷣнагѡ і҆ѡ́сифа ѡ҆брꙋ́чника | The Sunday after the Nativity: „Ст҃ы́хъ и҆ првⷣныхъ …“, three saints together. |
+| 26 December | Св. цар Давид | Ст҃а́гѡ и҆ првⷣнагѡ дв҃да цр҃ѧ̀ | The same. |
+| 26 December | Св. Яков, брат Божий | Ст҃а́гѡ і҆а́кѡва бра́та бж҃їѧ | The same. |
+
+**Two headings joined.** The calendar has one entry where the book has two headings. They are joined with „, и҆“.
+
+| Date | Our Bulgarian text | Church Slavonic now | Source |
+| --- | --- | --- | --- |
+| 21 April | Св. свещеномъченици Януарий и Теодор в Пергия | Ст҃а́гѡ сщ҃енномч҃нка і҆аннꙋа́рїа, и҆ и҆́же съ ни́мъ, и҆ ст҃а́гѡ сщ҃енномч҃нка ѳео́дѡра, и҆́же въ пергі́и | Trebnik, two headings of the day |
+| 5 September | Св. пророк Захария и праведна Елисавета, родители на св. Йоан Предтеча | Ст҃а́гѡ прⷪ҇ро́ка заха́рїи, ѻ҆тца̀ чⷭ҇тна́гѡ і҆ѡа́нна прⷣте́чи, и҆ ст҃ы́ѧ првⷣныѧ є҆лїсаве́ты | Trebnik, two headings of the day |
+| 2 October | Св. свещеномъченик Киприан и св. мъченица Юстина | Ст҃а́гѡ сщ҃енномч҃нка кѷпрїа́на, и҆ ст҃ы́ѧ мч҃нцы і҆ꙋсті́ны | Trebnik, two headings of the day |
+| 9 November | Преп. Матрона и Теоктиста | Прпⷣбныѧ ма́тере на́шеѧ матрѡ́ны, и҆ прпⷣбныѧ ѳеокті́сты, ꙗ҆́же ѿ ле́звы | Trebnik, two headings of the day |
+| 17 December | Св. пророк Даниил и св. 3-ма отроци Ананий, Азарий и Мисаил | Ст҃а́гѡ прⷪ҇ро́ка данїи́ла, и҆ ст҃ы́хъ трїе́хъ ѻ҆трокѡ́въ, а҆на́нїи, а҆за́рїи и҆ мїсаи́ла | Trebnik, two headings of the day |
+
+**Taken from another day.** The books keep the same saint on a different date.
+
+| Date | Our Bulgarian text | Church Slavonic now | Date in the book |
+| --- | --- | --- | --- |
+| 11 February | Св. мъченик Георги Софийски, Нови | Ст҃а́гѡ великомч҃нка геѡ́ргїа но́вагѡ, пострада́вшагѡ ѿ царѧ̀ сели́ма тꙋ́рскагѡ | 26 May, Trebnik. It says that George the New suffered under Sultan Selim, so he is the one who died in 1515. Section 3 has the three Georges of Sofia. The one of 26 May here, George the Newest, is therefore left without a name. |
+| 6 May | Св. великомъченик Георги Победоносец | Ст҃а́гѡ сла́внагѡ великомч҃нка, побѣдоно́сца и҆ чꙋдотво́рца геѡ́ргїа | 23 April, Trebnik |
+| 11 June | Св. Лука Симферополски | Ст҃и́телѧ лꙋкѝ, и҆сповѣ́дника, а҆рхїепⷭ҇кпа сѷмферо́польскагѡ и҆ кры́мскагѡ | 29 May, Supplementary Menaion |
+| 24 September | Св. Силуан Атонски | Прпⷣбнагѡ ѻ҆тца̀ на́шегѡ сїлꙋа́на а҆ѳѡ́нскагѡ | 11 September, Supplementary Menaion |
+| 28 October | Св. Димитрий, митрополит Ростовски | Па́мѧть и҆́же во ст҃ы́хъ ѻ҆тца̀ на́шегѡ дими́трїа, митрополі́та росто́вскагѡ | 21 September, Typikon. The heading itself begins with „Па́мѧть“ (memory). |
+
+**The book names fewer than we do.** I kept its heading and added nobody.
+
+| Date | Our Bulgarian text | Church Slavonic now | What is missing |
+| --- | --- | --- | --- |
+| 5 January | Преп. Синклитикия и Аполинария | Прпⷣбныѧ сѷгклитїкі́и | Only Syncletica |
+| 15 January | Преп. Гавриил Лесновски, Прохор Пшински, Павел Тивейски и Йоан Колибар | Прпⷣбныхъ ѻ҆тє́цъ на́шихъ па́ѵла ѳиве́йскагѡ и҆ і҆ѡа́нна кꙋ́щника | Only Paul of Thebes and John the Hut-dweller |
+| 19 February | Св. апостоли Архип и Филимон от 70-те и св. мъченица и равноапостолна Апфия | Ст҃а́гѡ а҆пⷭ҇ла а҆рхі́ппа | Only Archippus |
+| 10 March | Св. мъченици Кодрат и Галина | Ст҃а́гѡ мч҃нка кодра́та, и҆ и҆̀же съ ни́мъ | “And those with him” for Galina |
+| 24 April | Св. мъченик Сава Стратилат Римски и 70 воини с него | Ст҃а́гѡ мч҃нка са́ввы стратила́та | Without the 70 soldiers |
+| 3 June | Мъченици Лукилиан, Клавдий, Ипатий, Павел, Дионисий и мъченица Павла Девица | Ст҃а́гѡ мч҃нка лꙋкїллїа́на, и҆ и҆̀же съ ни́мъ | “And those with him” for the rest |
+| 8 June | Пренасяне мощите на св. великомъченик Теодор Стратилат | Ст҃а́гѡ великомч҃нка ѳео́дѡра стратила́та | Only the saint, not the translation of his relics |
+| 18 June | Св. мъченици Леонтий, Ипатий и Теодул | Ст҃а́гѡ мч҃нка лео́нтїа | Only Leontius |
+| 26 July | Св. свещеномъченик Ермолай, Ермил и Ермократ Никомидийски | Ст҃а́гѡ сщ҃енномч҃нка є҆рмола́а, и҆ и҆̀же съ ни́мъ | “And those with him” for Hermippus and Hermocrates |
+| 30 July | Св. апостоли от 70-те Сила, Силуан, Крискент, Епенет и Андроник | Ст҃ы́хъ а҆пⷭ҇лъ, сі́лы и҆ сїлꙋа́на, и҆ и҆̀же съ ни́ми | “And those with them” for the other three |
+| 21 August | Св. мъченици Васа Хелеспонтска и Васа Солунска | Ст҃ы́ѧ мч҃нцы ва́ссы | Only one Bassa. The book does not say which |
+| 1 September | Св. мъченици Айтала и Амун дякони | Ст҃а́гѡ мч҃нка а҆їѳала̀ | Only Aeithalas |
+| 28 October | Св. мъченици Терентий, Неонила и чедата им | Ст҃ы́хъ мч҃нкъ тере́нтїа и҆ неоні́лы | Without their children |
+| 18 November | Св. мъченици Платон, Роман дякон и Варул отрок | Ст҃ы́хъ мч҃нкъ платѡ́на и҆ рѡма́на | Without the child Barulas |
+| 21 December | Св. мъченица Юлиания и пострадали с нея 500 мъже и 130 жени в Никомидия | Ст҃ы́ѧ мч҃нцы і҆ꙋлїані́и, ꙗ҆́же въ нїкомиді́и | Without the 500 men and 130 women |
+
+The same holds for some movable days. The headings do not name the subject of the 2nd, 4th and 5th Sundays of Lent (St Gregory Palamas, St John of the Ladder, St Mary of Egypt) or the event of a day of Holy Week, and Akathist Saturday does not name the icon.
+
+**Doubtful.**
+
+| Date | Our Bulgarian text | Church Slavonic now | The doubt |
+| --- | --- | --- | --- |
+| 10 February | Св. свещеномъченик Харалампий Чудотворец | Ст҃а́гѡ мч҃нка харала́мпїа | The books call him a martyr, the calendar a hieromartyr. |
+| 7 April | Преп. Георги, епископ Митилински | Прпⷣбнагѡ ѻ҆тца̀ на́шегѡ геѡ́ргїа є҆пⷭ҇кпа мелїті́йскагѡ | The Trebnik has „мелїті́йскагѡ“, the Typikon, the Menaion and the Apostle „мелїті́нскагѡ“, which is Melitene. The calendar says Mytilene. I kept the Trebnik’s form. |
+| 29 May | Св. мъченица Теодосия девица | Ст҃ы́ѧ прпⷣбномч҃нцы ѳеодо́сїи дѣви́цы | The books call her a venerable martyr, so they mean the nun of Constantinople. Another Theodosia, a virgin martyr of Tyre, is also kept on this day, and the calendar’s „мъченица … девица“ would fit her too. |
+| 19 June | Св. Йоан Шанхайски | Ст҃и́телѧ і҆ѡа́нна, а҆рхїепⷭ҇кпа шанха́йскагѡ и҆ санъ-франци́сскагѡ | The scan of the Supplementary Menaion had a space inside „і҆ѡа́нна“ and a wrong sign in „санъ-франци́сскагѡ“. I corrected both. The names from this book (also St Luke on 11 June and St Silouan on 24 September) come from a scan that nobody has proofread. |
+
+**Left without a name.** 273 of the 770 have none. [FEASTS.md](FEASTS.md) shows a dash for each.
+
+- Most Bulgarian saints: among them Naum and Clement of Ohrid, Boris-Michael, Tsar Peter, Euthymius and Theodosius of Tarnovo, the saints of Zograf, Sophronius of Vratsa, the martyrs of Sofia and Seraphim of Sofia. These books do not have them. A Bulgarian Menaion or their printed services would give most of these names.
+- St John of Rila has one on 19 October. The days of his repose (18 August) and of the return of his relics (1 July) are not in the books.
+- Newer saints and saints whom the books do not keep.
+- 5 January, Prophet Micah: the books have a Micah on 14 August, who is not surely the same. 5 March, Martyrs Conon of Isauria and John the Bulgarian: the books have another Conon, the Gardener.
+- Movable days: the last days before a fast, the beginnings of the Dormition and Nativity fasts, the leave-takings of Thomas Sunday, the Myrrh-bearing Women, the Paralytic, the Samaritan Woman, the Blind Man and Pentecost, Holy Sophia, the Sunday of All Bulgarian Saints, the martyrs of Dorostol and the Archangel memorial Saturday.
+- Numbered Sundays, because the Russian books count them differently, and the national days.
+
 ## Sources
 
 - The Patriarchate’s calendars, 2009–2026: <https://bg-patriarshia.bg/calendar>
@@ -279,3 +384,4 @@ I could not settle these. They are the ones to ask a priest or a church historia
 - [Rayko of Shumen](https://www.bta.bg/bg/orthodox_calendar/1125051-chestvame-pametta-na-svetite-machenitsi-isidor-hioski-i-rayko-shumenski), BTA
 - [Christos the Gardener](https://en.wikipedia.org/wiki/Saint_Christos_the_Arvanid)
 - Points in section 5 and the literal meanings in section 6 are general knowledge, not checked against a source.
+- Church Slavonic service books: [cu-md-sandbox](https://github.com/slavonic/cu-md-sandbox), digitized mostly by orthlib.ru and Ponomar Technologies. The books can be read in the [Ponomar library](https://www.ponomar.net/maktabah/)
