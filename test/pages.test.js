@@ -15,16 +15,25 @@ test('the pages take their fonts from this repository, with the licence beside t
     assert.ok(files.length >= 8, page);
     for (const f of files) assert.ok(existsSync(join(__dirname, '..', dirname(page), f)), `${page}: ${f}`);
   }
-  assert.match(read('fonts/OFL.txt'), /SIL OPEN FONT LICENSE Version 1\.1/i);
+  for (const f of ['OFL.txt', 'OFL-Ponomar.txt']) assert.match(read('fonts/' + f), /SIL OPEN FONT LICENSE Version 1\.1/i);
 });
 
 test('the fonts have every character of the names', () => {
   const ranges = [...read('index.html').matchAll(/font-family:"Sofia Sans";[^}]*unicode-range:([^}]*)}/g)].flatMap(m => m[1].split(','))
     .map(r => r.replace('U+', '').split('-').map(h => parseInt(h, 16))).map(([a, b = a]) => [a, b]);
   const missing = new Set();
-  const text = JSON.stringify([2024, 2026, 2027, 2028].map(y => cal.year(y)));
+  const text = JSON.stringify([2024, 2026, 2027, 2028].map(y => cal.year(y)), (key, v) => key === 'cu' ? undefined : v); // Church Slavonic has a font of its own
   for (const c of text) if (!ranges.some(([a, b]) => c.codePointAt(0) >= a && c.codePointAt(0) <= b)) missing.add(c);
   assert.deepEqual([...missing], []);
+});
+
+test('the page shows the Church Slavonic names, marked as such, in one whole font', () => {
+  const html = read('index.html'), faces = [...html.matchAll(/@font-face\{font-family:Ponomar;[^}]*\}/g)].map(m => m[0]);
+  assert.equal(faces.length, 1); // in two files the marks above the letters lose their place
+  assert.ok(!faces[0].includes('unicode-range'));
+  assert.match(html, /\[lang=cu\]\{font-family:Ponomar,/);
+  assert.match(html, /<p id="slavonic" lang="cu"><\/p>/);
+  assert.match(html, /<span lang="cu">\$\{esc\(o\.name\.cu\)\}<\/span>/);
 });
 
 test('every fast has a sign of its own in the month, so that colour is not the only mark', () => {
