@@ -3,7 +3,7 @@
 // That is twice the 1200 by 630 that Facebook asks for at least, so that they stay sharp on phones and other dense screens.
 //
 //   node social/make.js 2028     the calendar and the printed sheet of 2028, and puts them on the pages of this repository
-//   node social/make.js sites    the pictures without a year, for the other sites, whose repositories are beside this one
+//   node social/make.js sites    the pictures without a year, for the other sites, whose repositories are beside this one; "sites matins" draws only that one
 //
 // Facebook keeps a picture under its address, so a changed picture needs a new name: raise VERSION. The old one stays: old posts still show it.
 // It needs Playwright with Chromium (npm install --no-save playwright && npx playwright install chromium), which nothing else here does.
@@ -13,8 +13,8 @@ const { createServer } = require('node:http');
 const { deflateSync, inflateSync, crc32 } = require('node:zlib');
 const { chromium } = require('playwright');
 
-const VERSION = 2;
-const root = resolve(__dirname, '..'), what = process.argv[2], year = +what;
+const VERSION = 2, NEWER = { matins: 3 }; // NEWER: the pictures that were changed alone since then
+const root = resolve(__dirname, '..'), what = process.argv[2], only = process.argv[3], year = +what;
 if (what !== 'sites' && !Number.isInteger(year)) { console.error('Which year? For example: node social/make.js 2028'); process.exit(1); }
 const PICTURES = what === 'sites'
   ? [['home', 'bg', '../cherkva.github.io/social'], ['home', 'en', '../cherkva.github.io/social'], ['typikon', 'bg', '../typikon/site/social'], ['epistle', 'bg', '../epistle/site/social'], ...['liturgy', 'vespers', 'matins', 'hours', 'gospel', 'old-testament', 'psalter', 'hymns'].map(card => [card, 'bg', '../cherkva.github.io/social']),
@@ -51,7 +51,7 @@ function pack(png) {
   });
   await new Promise(done => server.listen(0, 'localhost', done));
   const site = `http://localhost:${server.address().port}`, browser = await chromium.launch();
-  for (const [card, lang, folder, suffix = ''] of PICTURES) {
+  for (const [card, lang, folder, suffix = ''] of PICTURES.filter(([card]) => !only || card === only)) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
     // The wheel and the sheet are the ones on the pages themselves.
     let wheel, sheet;
@@ -62,7 +62,7 @@ function pack(png) {
     }
     await page.goto(`${site}/social/cards.html`);
     await page.evaluate(o => draw(o), { card, lang, year, wheel, sheet });
-    const file = join(root, folder, `${card}-${lang}${suffix}-v${VERSION}.png`);
+    const file = join(root, folder, `${card}-${lang}${suffix}-v${NEWER[card] ?? VERSION}.png`);
     mkdirSync(join(root, folder), { recursive: true });
     writeFileSync(file, pack(await page.screenshot())); await page.close();
     console.log(file);
